@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <img src={logo} alt="The Metric Lab" className="h-9 w-auto" />
+              <img src={logo} alt="The Metric Lab" className="h-12 w-auto" />
             </div>
             <p className="text-muted-foreground text-sm max-w-md">
               Building the future with AI agents and intelligent automation. We help businesses scale with custom AI solutions.
