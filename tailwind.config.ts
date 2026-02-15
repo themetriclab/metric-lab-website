@@ -62,9 +62,9 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
         neon: {
-          green: "hsl(var(--neon-green))",
-          purple: "hsl(var(--neon-purple))",
-          pink: "hsl(var(--neon-pink))",
+          blue: "hsl(var(--neon-blue))",
+          cyan: "hsl(var(--neon-cyan))",
+          light: "hsl(var(--neon-light))",
         },
         glass: {
           DEFAULT: "hsl(var(--glass))",

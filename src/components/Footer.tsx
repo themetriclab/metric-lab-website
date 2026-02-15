@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import logo from "@/assets/logo.png";
 
 export default function Footer() {
   return (
@@ -7,10 +8,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-                <span className="font-heading font-bold text-primary-foreground text-sm">ML</span>
-              </div>
-              <span className="font-heading font-semibold text-lg text-foreground">Metric Lab</span>
+              <img src={logo} alt="The Metric Lab" className="h-9 w-auto" />
             </div>
             <p className="text-muted-foreground text-sm max-w-md">
               Building the future with AI agents and intelligent automation. We help businesses scale with custom AI solutions.

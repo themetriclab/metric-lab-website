@@ -84,7 +84,7 @@ export default function ContactPage() {
                   </div>
                   <button
                     type="submit"
-                    className="w-full px-8 py-4 rounded-lg bg-primary text-primary-foreground font-heading font-semibold hover:opacity-90 transition-opacity glow-green flex items-center justify-center gap-2"
+                    className="w-full px-8 py-4 rounded-lg bg-primary text-primary-foreground font-heading font-semibold hover:opacity-90 transition-opacity glow-blue flex items-center justify-center gap-2"
                   >
                     Send Message <Send className="w-4 h-4" />
                   </button>
