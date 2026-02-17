@@ -11,7 +11,7 @@ export default function Footer() {
               <img src={logo} alt="The Metric Lab" className="h-12 w-auto" />
             </div>
             <p className="text-muted-foreground text-sm max-w-md">
-              Building the future with AI agents and intelligent automation. We help businesses scale with custom AI solutions.
+              AI automations that work while you sleep. We help businesses save time, reduce costs, and operate more efficiently using custom-built AI systems.
             </p>
           </div>
 
@@ -33,7 +33,7 @@ export default function Footer() {
           <div>
             <h4 className="font-heading font-semibold text-foreground mb-4">Services</h4>
             <div className="flex flex-col gap-2">
-              {["AI Agents", "Automation", "Consulting", "Integration"].map((item) => (
+              {["AI Receptionist", "Workflow Automation", "Lead Intake", "Custom AI Builds", "AI Chatbot", "Lead Outreach"].map((item) => (
                 <span key={item} className="text-sm text-muted-foreground">{item}</span>
               ))}
             </div>
@@ -42,12 +42,11 @@ export default function Footer() {
 
         <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Metric Lab. All rights reserved.
+            © {new Date().getFullYear()} The Metric Lab. All rights reserved.
           </p>
-          <div className="flex gap-6">
-            <span className="text-xs text-muted-foreground hover:text-primary cursor-pointer transition-colors">Privacy</span>
-            <span className="text-xs text-muted-foreground hover:text-primary cursor-pointer transition-colors">Terms</span>
-          </div>
+          <p className="text-xs text-muted-foreground">
+            themetriclab@gmail.com
+          </p>
         </div>
       </div>
     </footer>
