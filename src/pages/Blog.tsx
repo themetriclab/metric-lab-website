@@ -1,55 +1,54 @@
 import { motion } from "framer-motion";
-import { Calendar, ArrowRight, Clock } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Calendar, Clock } from "lucide-react";
 
 const posts = [
   {
-    slug: "future-of-ai-agents",
-    title: "The Future of AI Agents in Enterprise",
-    excerpt: "How autonomous AI agents are reshaping business operations and what it means for the next decade.",
-    date: "Feb 10, 2026",
+    slug: "ai-receptionist-benefits",
+    title: "Why Every Business Needs an AI Receptionist in 2026",
+    excerpt: "Discover how AI receptionists are revolutionizing customer service — answering calls 24/7, booking appointments, and never missing a lead.",
+    date: "Feb 12, 2026",
     readTime: "5 min",
-    category: "AI Trends",
+    category: "AI Automation",
   },
   {
-    slug: "automation-roi",
-    title: "Measuring ROI on AI Automation",
-    excerpt: "A practical framework for calculating the return on investment from AI-powered automation projects.",
-    date: "Jan 28, 2026",
+    slug: "workflow-automation-guide",
+    title: "The Complete Guide to Workflow Automation for Small Businesses",
+    excerpt: "Learn how to automate scheduling, reminders, follow-ups, and payments to eliminate manual work and reduce costly mistakes.",
+    date: "Feb 5, 2026",
     readTime: "7 min",
-    category: "Strategy",
+    category: "Workflow",
   },
   {
-    slug: "building-custom-agents",
-    title: "Building Custom AI Agents: A Technical Overview",
-    excerpt: "Under the hood of our agent architecture — from LLM orchestration to tool-calling patterns.",
-    date: "Jan 15, 2026",
-    readTime: "10 min",
-    category: "Engineering",
-  },
-  {
-    slug: "ai-customer-support",
-    title: "AI-Powered Customer Support That Actually Works",
-    excerpt: "Lessons learned deploying AI agents for customer-facing workflows across 20+ companies.",
-    date: "Jan 5, 2026",
+    slug: "lead-intake-automation",
+    title: "How Automated Lead Intake Can Double Your Conversion Rate",
+    excerpt: "Faster response times mean higher conversions. See how automated lead capture sends prospects straight to your CRM instantly.",
+    date: "Jan 28, 2026",
     readTime: "6 min",
-    category: "Case Study",
+    category: "Lead Generation",
   },
   {
-    slug: "data-pipeline-automation",
-    title: "Automating Data Pipelines with Intelligent Agents",
-    excerpt: "How we reduced data processing time by 90% for a Fortune 500 client using AI orchestration.",
-    date: "Dec 20, 2025",
+    slug: "ai-chatbot-vs-live-chat",
+    title: "AI Chatbot vs Live Chat: Which Is Right for Your Website?",
+    excerpt: "Compare the pros and cons of AI chatbots and live chat support — and learn why a smart hybrid approach wins every time.",
+    date: "Jan 20, 2026",
+    readTime: "5 min",
+    category: "AI Chatbots",
+  },
+  {
+    slug: "outbound-ai-outreach",
+    title: "AI-Powered Outreach: Automating Email & Text Campaigns That Convert",
+    excerpt: "How to use AI-driven messaging to contact prospects instantly, personalize every interaction, and follow up automatically.",
+    date: "Jan 10, 2026",
     readTime: "8 min",
-    category: "Case Study",
+    category: "Outreach",
   },
   {
-    slug: "ethical-ai-automation",
-    title: "Ethics in AI Automation: Our Approach",
-    excerpt: "Building responsible AI systems that are transparent, fair, and aligned with human values.",
-    date: "Dec 10, 2025",
-    readTime: "4 min",
-    category: "Company",
+    slug: "custom-ai-builds",
+    title: "When Off-the-Shelf Isn't Enough: The Case for Custom AI Builds",
+    excerpt: "From internal ops to outbound calling agents — learn when it makes sense to invest in a fully tailored AI system for your business.",
+    date: "Dec 28, 2025",
+    readTime: "6 min",
+    category: "Custom Builds",
   },
 ];
 
@@ -76,7 +75,7 @@ export default function BlogPage() {
               <span className="gradient-text">Blog</span>
             </h1>
             <p className="text-xl text-muted-foreground">
-              Insights on AI agents, automation, and the future of work from our team.
+              Insights on AI automation, workflow optimization, and strategies to help your business grow.
             </p>
           </motion.div>
 

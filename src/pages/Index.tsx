@@ -1,36 +1,52 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Bot, Zap, Brain, Workflow, ArrowRight, Sparkles, Shield, TrendingUp } from "lucide-react";
+import { Phone, Workflow, UserCheck, Wrench, MessageSquare, Mail, ArrowRight, Sparkles, Shield, TrendingUp } from "lucide-react";
 import { TubesBackground } from "@/components/ui/neon-flow";
 
 const services = [
   {
-    icon: Bot,
-    title: "AI Agents",
-    description: "Custom intelligent agents that handle complex tasks, make decisions, and learn from interactions.",
+    icon: Phone,
+    title: "AI Receptionist & Call Handling",
+    description: "An AI receptionist that answers instantly 24/7, handles customer questions, books appointments, qualifies leads, routes calls, and blocks spam — saving you money and ensuring no leads are ever missed.",
+    cta: "Learn More",
   },
   {
     icon: Workflow,
     title: "Workflow Automation",
-    description: "End-to-end automation pipelines that eliminate manual processes and boost efficiency.",
+    description: "Automate your scheduling, reminders, follow-ups, payments, onboarding, and internal alerts so your operations run themselves. Cut down on manual work, prevent mistakes, and reduce no-shows.",
+    cta: "Automate This",
   },
   {
-    icon: Brain,
-    title: "AI Consulting",
-    description: "Strategic guidance on integrating AI into your business for maximum impact and ROI.",
+    icon: UserCheck,
+    title: "Lead Intake Automation",
+    description: "Capture every lead instantly with automated intake that collects required details and sends them straight to your CRM, email, phone, or booking system. Faster responses mean higher conversions.",
+    cta: "Capture More Leads",
   },
   {
-    icon: Zap,
-    title: "Custom Integrations",
-    description: "Seamlessly connect AI capabilities with your existing tools and infrastructure.",
+    icon: Wrench,
+    title: "Custom AI Builds",
+    description: "We build fully tailored AI systems — from internal operations and client communication to complex multi-step processes or even outbound calling AI agents. Custom automation removes bottlenecks and lowers labor costs.",
+    cta: "Build Something Custom",
+  },
+  {
+    icon: MessageSquare,
+    title: "AI Website Chatbot",
+    description: "Give your website a smart 24/7 AI chatbot that instantly answers questions, guides visitors, qualifies leads, books appointments, and connects to your real data — fully custom and integrated with your tools.",
+    cta: "Add a Chatbot",
+  },
+  {
+    icon: Mail,
+    title: "AI-Powered Lead Outreach",
+    description: "Automate your email and text outreach using AI-driven messages that contact prospects instantly, personalize every interaction, and follow up automatically — nurturing warm leads without manual effort.",
+    cta: "Explore Outreach",
   },
 ];
 
 const stats = [
-  { value: "50+", label: "AI Agents Deployed" },
-  { value: "98%", label: "Client Satisfaction" },
-  { value: "10x", label: "Average ROI" },
-  { value: "24/7", label: "Agent Uptime" },
+  { value: "50+", label: "AI Workflows Automated" },
+  { value: "1,000+ hrs", label: "Saved for Clients" },
+  { value: "10+", label: "Industries Served" },
+  { value: "24/7", label: "Industry-trained AI Responses" },
 ];
 
 const fadeUp = {
@@ -66,13 +82,13 @@ export default function HomePage() {
               </motion.div>
 
               <h1 className="text-5xl md:text-7xl font-heading font-bold text-foreground mb-6 leading-tight">
-                Intelligent AI Agents
+                AI Automations That
                 <br />
-                <span className="gradient-text">for Your Business</span>
+                <span className="gradient-text">Work While You Sleep</span>
               </h1>
 
               <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-                Metric Lab builds custom AI agents and automation solutions that transform how businesses operate, scale, and compete.
+                The Metric Lab builds custom AI automation and workflow systems that help businesses save time, reduce costs, and operate more efficiently.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -80,7 +96,7 @@ export default function HomePage() {
                   to="/contact"
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-heading font-semibold hover:opacity-90 transition-opacity glow-blue"
                 >
-                  Get Started <ArrowRight className="w-4 h-4" />
+                  Explore AI Solutions <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to="/about"
@@ -128,14 +144,14 @@ export default function HomePage() {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
-              Our <span className="gradient-text">Services</span>
+              Everything You Need to <span className="gradient-text">Automate, Streamline, and Grow</span>
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto">
-              We deliver end-to-end AI solutions tailored to your unique business needs.
+              From AI receptionists to custom automation builds — we handle everything so you can focus on growing your business.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {services.map((service, i) => (
               <motion.div
                 key={service.title}
@@ -144,20 +160,26 @@ export default function HomePage() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 variants={fadeUp}
-                className="glass-card rounded-xl p-8 hover:border-primary/30 transition-colors group"
+                className="glass-card rounded-xl p-8 hover:border-primary/30 transition-colors group flex flex-col"
               >
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:glow-blue transition-shadow">
                   <service.icon className="w-6 h-6 text-primary" />
                 </div>
-                <h3 className="font-heading font-semibold text-xl text-foreground mb-2">{service.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{service.description}</p>
+                <h3 className="font-heading font-semibold text-xl text-foreground mb-3">{service.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed flex-1">{service.description}</p>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-primary hover:underline"
+                >
+                  {service.cta} <ArrowRight className="w-3 h-3" />
+                </Link>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
+      {/* Our Service / CTA */}
       <section className="py-24 bg-card border-t border-border">
         <div className="container mx-auto px-4 text-center">
           <motion.div
@@ -169,16 +191,16 @@ export default function HomePage() {
           >
             <Shield className="w-12 h-12 text-primary mx-auto mb-6" />
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
-              Ready to <span className="gradient-text">Automate</span>?
+              Transform Your Business with <span className="gradient-text">Proven AI Automation</span>
             </h2>
-            <p className="text-muted-foreground max-w-xl mx-auto mb-8">
-              Let's discuss how AI agents can transform your operations and drive measurable results.
+            <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
+              Our service is designed to help your business save time, reduce costs, and operate more efficiently using advanced AI automations. From workflow design to full system setup and ongoing optimization, we handle everything — so you can focus on running and growing your business.
             </p>
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-heading font-semibold hover:opacity-90 transition-opacity glow-blue"
             >
-              Book a Consultation <ArrowRight className="w-4 h-4" />
+              Contact Us <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>
         </div>

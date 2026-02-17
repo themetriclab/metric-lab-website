@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, MapPin, Send } from "lucide-react";
+import { Mail, MapPin, Send, Phone } from "lucide-react";
 import { useState } from "react";
 
 export default function ContactPage() {
@@ -21,10 +21,10 @@ export default function ContactPage() {
             className="max-w-3xl mb-16"
           >
             <h1 className="text-5xl md:text-6xl font-heading font-bold text-foreground mb-6">
-              Get in <span className="gradient-text">Touch</span>
+              <span className="gradient-text">Contact Us</span>
             </h1>
             <p className="text-xl text-muted-foreground">
-              Ready to explore what AI can do for your business? Let's start a conversation.
+              Fill out the form below so we can understand your needs and suggest the best automations for your business.
             </p>
           </motion.div>
 
@@ -41,22 +41,32 @@ export default function ContactPage() {
                     <Send className="w-8 h-8 text-primary" />
                   </div>
                   <h3 className="font-heading font-bold text-2xl text-foreground mb-2">Message Sent!</h3>
-                  <p className="text-muted-foreground">We'll get back to you within 24 hours.</p>
+                  <p className="text-muted-foreground">We'll review your information and get back to you shortly with a custom automation strategy.</p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">Name</label>
+                      <label className="block text-sm font-medium text-foreground mb-2">Full Name *</label>
                       <input
                         type="text"
                         required
                         className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition"
-                        placeholder="Your name"
+                        placeholder="Your full name"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-foreground mb-2">Email</label>
+                      <label className="block text-sm font-medium text-foreground mb-2">Business Name</label>
+                      <input
+                        type="text"
+                        className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition"
+                        placeholder="Optional"
+                      />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Email Address *</label>
                       <input
                         type="email"
                         required
@@ -64,29 +74,64 @@ export default function ContactPage() {
                         placeholder="you@company.com"
                       />
                     </div>
+                    <div>
+                      <label className="block text-sm font-medium text-foreground mb-2">Phone Number *</label>
+                      <input
+                        type="tel"
+                        required
+                        className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition"
+                        placeholder="Your phone number"
+                      />
+                    </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Company</label>
-                    <input
-                      type="text"
-                      className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition"
-                      placeholder="Your company"
-                    />
+                    <label className="block text-sm font-medium text-foreground mb-2">What type of automations are you interested in? *</label>
+                    <div className="space-y-2">
+                      {[
+                        "AI receptionist / call handling",
+                        "Email & text automation",
+                        "Workflow automation (bookings, reminders, follow-ups)",
+                        "Lead intake automation",
+                        "AI website chatbot",
+                        "Something custom",
+                      ].map((option) => (
+                        <label key={option} className="flex items-center gap-3 text-sm text-muted-foreground cursor-pointer">
+                          <input type="checkbox" className="rounded border-border bg-muted text-primary focus:ring-primary/50" />
+                          <span>{option}</span>
+                        </label>
+                      ))}
+                    </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Message</label>
+                    <label className="block text-sm font-medium text-foreground mb-2">What is your biggest challenge right now?</label>
                     <textarea
-                      rows={5}
-                      required
+                      rows={3}
                       className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition resize-none"
-                      placeholder="Tell us about your project..."
+                      placeholder="e.g. missed calls, slow response times, too much manual work..."
                     />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Briefly describe the outcome you're hoping for</label>
+                    <textarea
+                      rows={3}
+                      className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition resize-none"
+                      placeholder="e.g. book more appointments, reduce workload, streamline communication..."
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">How soon are you looking to get started?</label>
+                    <select className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition">
+                      <option value="">Select a timeline</option>
+                      <option value="1-3-weeks">Within 1–3 weeks</option>
+                      <option value="2-months">Within 2 months</option>
+                      <option value="exploring">Just exploring options</option>
+                    </select>
                   </div>
                   <button
                     type="submit"
                     className="w-full px-8 py-4 rounded-lg bg-primary text-primary-foreground font-heading font-semibold hover:opacity-90 transition-opacity glow-blue flex items-center justify-center gap-2"
                   >
-                    Send Message <Send className="w-4 h-4" />
+                    Submit <Send className="w-4 h-4" />
                   </button>
                 </form>
               )}
@@ -100,8 +145,7 @@ export default function ContactPage() {
               className="space-y-6"
             >
               {[
-                { icon: Mail, title: "Email", value: "hello@metriclab.ai" },
-                { icon: MapPin, title: "Location", value: "San Francisco, CA" },
+                { icon: Mail, title: "Email", value: "themetriclab@gmail.com" },
               ].map((item) => (
                 <div key={item.title} className="glass-card rounded-xl p-6 flex items-start gap-4">
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
@@ -115,11 +159,20 @@ export default function ContactPage() {
               ))}
 
               <div className="glass-card rounded-xl p-6">
-                <h4 className="font-heading font-semibold text-foreground mb-3">Office Hours</h4>
-                <div className="space-y-1 text-sm text-muted-foreground">
-                  <p>Monday – Friday: 9:00 AM – 6:00 PM PST</p>
-                  <p>Saturday – Sunday: Closed</p>
+                <h4 className="font-heading font-semibold text-foreground mb-3">What Happens Next?</h4>
+                <div className="space-y-3 text-sm text-muted-foreground">
+                  <p>1. We review your form and understand your needs</p>
+                  <p>2. We design a customized automation strategy</p>
+                  <p>3. We build, set up, and optimize your AI systems</p>
+                  <p>4. You focus on running and growing your business</p>
                 </div>
+              </div>
+
+              <div className="glass-card rounded-xl p-6">
+                <h4 className="font-heading font-semibold text-foreground mb-3">Available 24/7</h4>
+                <p className="text-sm text-muted-foreground">
+                  Our AI systems work around the clock. Fill out the form and we'll get back to you as soon as possible with a plan tailored to your business.
+                </p>
               </div>
             </motion.div>
           </div>

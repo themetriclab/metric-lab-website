@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { Users, Target, Lightbulb, Award } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Target, Lightbulb, Users, Award, ArrowRight, Clock, Zap, Shield } from "lucide-react";
 
 const values = [
-  { icon: Target, title: "Mission-Driven", description: "We exist to make AI accessible and impactful for businesses of every size." },
-  { icon: Lightbulb, title: "Innovation First", description: "We stay at the cutting edge, constantly exploring new AI capabilities." },
-  { icon: Users, title: "Client-Centric", description: "Every solution is custom-built around your specific challenges and goals." },
-  { icon: Award, title: "Excellence", description: "We deliver enterprise-grade quality with startup-level agility and speed." },
+  { icon: Clock, title: "24/7 Availability", description: "Our AI solutions work around the clock — answering calls, capturing leads, and running workflows while you sleep." },
+  { icon: Zap, title: "Efficiency First", description: "We eliminate manual bottlenecks so your team can focus on what matters: growing the business." },
+  { icon: Users, title: "Client-Centric", description: "Every automation is custom-built around your specific challenges, goals, and existing systems." },
+  { icon: Shield, title: "Proven Results", description: "1,000+ hours saved for clients across 10+ industries with reliable, battle-tested AI workflows." },
 ];
 
 const fadeUp = {
@@ -29,10 +30,10 @@ export default function AboutPage() {
             className="max-w-3xl"
           >
             <h1 className="text-5xl md:text-6xl font-heading font-bold text-foreground mb-6">
-              About <span className="gradient-text">Metric Lab</span>
+              About <span className="gradient-text">The Metric Lab</span>
             </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
-              We're a team of AI engineers, data scientists, and automation experts building the next generation of intelligent business systems. Founded with the belief that AI should work for you — not the other way around.
+              We're an AI automation company that helps businesses save time, reduce costs, and scale operations using custom-built AI systems. From AI receptionists to full workflow automation — we handle it all so you can focus on growth.
             </p>
           </motion.div>
         </div>
@@ -47,17 +48,17 @@ export default function AboutPage() {
               variants={fadeUp} custom={0}
             >
               <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-6">
-                Our <span className="gradient-text">Story</span>
+                Our <span className="gradient-text">Mission</span>
               </h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>
-                  Metric Lab was born from a simple observation: businesses were drowning in repetitive tasks while powerful AI technology sat underutilized in research labs.
+                  At The Metric Lab, we believe that every business — from local service companies to growing enterprises — should have access to powerful AI automation without the complexity.
                 </p>
                 <p>
-                  We bridge that gap. Our team takes cutting-edge AI models and transforms them into practical, deployable agents that handle real business workflows — from customer support to data analysis, from lead generation to compliance monitoring.
+                  We design and build custom AI systems that automate repetitive tasks, streamline communication, and keep your entire operation running smoothly. Whether it's an AI receptionist handling calls 24/7, automated lead intake, or multi-step workflow automation, we tailor everything to fit your business.
                 </p>
                 <p>
-                  Today, we serve companies across industries, helping them unlock the full potential of AI-powered automation.
+                  Our goal is simple: help you work smarter, respond faster, and grow without adding overhead.
                 </p>
               </div>
             </motion.div>
@@ -68,10 +69,10 @@ export default function AboutPage() {
             >
               <div className="grid grid-cols-2 gap-6">
                 {[
-                  { value: "2022", label: "Founded" },
-                  { value: "30+", label: "Team Members" },
-                  { value: "100+", label: "Projects Delivered" },
-                  { value: "15+", label: "Industries Served" },
+                  { value: "50+", label: "AI Workflows Automated" },
+                  { value: "1,000+", label: "Hours Saved" },
+                  { value: "10+", label: "Industries Served" },
+                  { value: "24/7", label: "AI Availability" },
                 ].map((stat) => (
                   <div key={stat.label} className="text-center">
                     <p className="text-3xl font-heading font-bold gradient-text">{stat.value}</p>
@@ -92,7 +93,7 @@ export default function AboutPage() {
             variants={fadeUp} custom={0}
             className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-12 text-center"
           >
-            Our <span className="gradient-text">Values</span>
+            Why Choose <span className="gradient-text">The Metric Lab</span>
           </motion.h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((value, i) => (
@@ -111,6 +112,29 @@ export default function AboutPage() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-24 bg-card border-t border-border">
+        <div className="container mx-auto px-4 text-center">
+          <motion.div
+            initial="hidden" whileInView="visible" viewport={{ once: true }}
+            variants={fadeUp} custom={0}
+          >
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
+              Ready to <span className="gradient-text">Get Started</span>?
+            </h2>
+            <p className="text-muted-foreground max-w-xl mx-auto mb-8">
+              Fill out our quick intake form so we can understand your goals, challenges, and current processes — then we'll design a customized automation strategy that delivers real results.
+            </p>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-heading font-semibold hover:opacity-90 transition-opacity glow-blue"
+            >
+              Contact Us <ArrowRight className="w-4 h-4" />
+            </Link>
+          </motion.div>
         </div>
       </section>
     </div>
