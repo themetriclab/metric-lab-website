@@ -96,6 +96,25 @@
     background-image: linear-gradient(135deg, hsl(199 90% 60%), hsl(207 90% 54%), hsl(207 80% 70%));
   }
 
+  .marquee-icon-glow {
+    display: flex;
+    color: hsl(207 90% 64%);
+    filter: drop-shadow(0 0 6px hsl(207 90% 54% / 0.4));
+    animation: icon-pulse 3s ease-in-out infinite;
+  }
+
+  .marquee-text-gradient {
+    background: linear-gradient(135deg, hsl(199 90% 70%), hsl(207 90% 64%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  @keyframes icon-pulse {
+    0%, 100% { filter: drop-shadow(0 0 4px hsl(207 90% 54% / 0.3)); }
+    50% { filter: drop-shadow(0 0 10px hsl(199 90% 60% / 0.6)); }
+  }
+
   @keyframes marquee {
     0% { transform: translateX(0); }
     100% { transform: translateX(-33.333%); }
