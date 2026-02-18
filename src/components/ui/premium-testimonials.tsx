@@ -9,7 +9,7 @@ const testimonials = [
     company: "Harrington Plumbing & Heating",
     initials: "JH",
     rating: 5,
-    text: "Honestly, I used to dread missing calls when we were out on jobs. Now the AI picks up every single one and I don't have to worry about it. I've actually got my evenings back — I'd recommend this to any tradesman who's tired of doing everything themselves.",
+    text: "I used to dread missing calls when we were out on jobs. Now the AI picks up every single one and I don't have to worry about it. I don't need to be answering calls at 9pm anymore. I've actually got my evenings back and I'd recommend this to any tradesman who's tired of doing everything themselves.",
     results: ["More free time", "Never miss a lead", "Highly recommend"]
   },
   {
@@ -18,7 +18,7 @@ const testimonials = [
     company: "Mitchell Electrical Services",
     initials: "SM",
     rating: 5,
-    text: "Before this, chasing up quotes was a nightmare — things just slipped through the cracks. Now it all happens automatically and I can actually focus on running the business. If you're in the trades and want to stop losing leads, just get in touch with these guys.",
+    text: "Having to listen back through voicemails was a pain, and needing to check my calendar to see if I was available was not convenient. Now it all happens automatically and I can actually focus on running the business. If you're in the trades and want to stop losing leads, just get in touch with these guys.",
     results: ["Stress-free follow-ups", "Focus on the work", "Would recommend"]
   },
   {
@@ -27,7 +27,7 @@ const testimonials = [
     company: "Cooper Roofing & Exteriors",
     initials: "DC",
     rating: 5,
-    text: "I wasn't sure about AI at first, but it's been brilliant. The chatbot handles enquiries while we're up on a roof, and the scheduling just takes care of itself. Best decision I've made for the business — any trades company looking to save time needs this.",
+    text: "I wasn't sure about AI at first, but it's been brilliant. The chatbot handles enquiries while we're up on a roof, and the scheduling just takes care of itself. Best decision I've made for the business. Any trades company looking to save time needs this.",
     results: ["Saves hours weekly", "Captures every enquiry", "Game changer"]
   },
 ];
