@@ -160,7 +160,7 @@ export default function HomePage() {
                 className="text-center"
               >
                 <p className="text-4xl md:text-5xl font-heading font-bold gradient-text mb-2">
-                  <AnimatedCounter end={stat.value} suffix={stat.suffix} />
+                  <AnimatedCounter end={stat.value} suffix={stat.suffix} duration={3500} />
                 </p>
                 <p className="text-sm text-muted-foreground">{stat.label}</p>
               </motion.div>
