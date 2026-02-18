@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { Phone, Workflow, UserCheck, Wrench, MessageSquare, Mail, ArrowRight, Sparkles, Shield, TrendingUp } from "lucide-react";
 import { TubesBackground } from "@/components/ui/neon-flow";
+import { GlowingEffect } from "@/components/ui/glowing-effect";
 
 function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -185,19 +186,29 @@ export default function HomePage() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 variants={fadeUp}
-                className="glass-card rounded-xl p-8 hover:border-primary/30 transition-colors group flex flex-col"
+                className="relative rounded-xl group flex flex-col"
               >
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:glow-blue transition-shadow">
-                  <service.icon className="w-6 h-6 text-primary" />
+                <GlowingEffect
+                  spread={40}
+                  glow
+                  disabled={false}
+                  proximity={64}
+                  inactiveZone={0.01}
+                  borderWidth={2}
+                />
+                <div className="relative glass-card rounded-xl p-8 flex flex-col h-full">
+                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:glow-blue transition-shadow">
+                    <service.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="font-heading font-semibold text-xl text-foreground mb-3">{service.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed flex-1">{service.description}</p>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-primary hover:underline"
+                  >
+                    {service.cta} <ArrowRight className="w-3 h-3" />
+                  </Link>
                 </div>
-                <h3 className="font-heading font-semibold text-xl text-foreground mb-3">{service.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed flex-1">{service.description}</p>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-primary hover:underline"
-                >
-                  {service.cta} <ArrowRight className="w-3 h-3" />
-                </Link>
               </motion.div>
             ))}
           </div>
