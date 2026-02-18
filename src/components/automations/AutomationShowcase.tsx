@@ -32,6 +32,9 @@ import {
   Eye,
   RefreshCw,
   Bot,
+  GitBranch,
+  PhoneCall,
+  User,
 } from "lucide-react";
 import AutomationFlow, {
   type FlowNode,
@@ -44,26 +47,58 @@ import { cn } from "@/lib/utils";
    ============================ */
 
 const receptionistNodes: FlowNode[] = [
-  { id: "call", x: 10, y: 168, w: 125, h: 44, label: "Incoming Call", icon: <Phone size={16} />, type: "start" },
-  { id: "ai", x: 195, y: 160, w: 120, h: 60, label: "AI Agent", icon: <Brain size={16} />, type: "ai" },
-  { id: "qualify", x: 385, y: 168, w: 130, h: 44, label: "Qualify Lead", icon: <ClipboardCheck size={16} />, type: "process" },
-  { id: "crm", x: 585, y: 78, w: 125, h: 44, label: "CRM Update", icon: <Database size={16} />, type: "output" },
-  { id: "faq", x: 585, y: 148, w: 130, h: 44, label: "Answer FAQs", icon: <MessageCircle size={16} />, type: "process" },
-  { id: "book", x: 585, y: 218, w: 135, h: 44, label: "Book Meeting", icon: <Calendar size={16} />, type: "process" },
-  { id: "calendar", x: 785, y: 218, w: 115, h: 44, label: "Calendar", icon: <CalendarCheck size={16} />, type: "output" },
-  { id: "emailOwner", x: 385, y: 48, w: 155, h: 44, label: "Email Owner (Rec.)", icon: <Mail size={16} />, type: "output" },
-  { id: "emailConfirm", x: 785, y: 78, w: 145, h: 44, label: "Email Confirm", icon: <Send size={16} />, type: "output" },
+  // Primary flow
+  { id: "call", x: 10, y: 160, w: 130, h: 48, label: "Incoming Call", icon: <PhoneCall size={16} />, type: "start" },
+  { id: "ai", x: 185, y: 150, w: 165, h: 68, label: "AI Receptionist Answers", icon: <Brain size={16} />, type: "ai", subtext: "Responds instantly, 24/7" },
+  { id: "intent", x: 400, y: 155, w: 160, h: 58, label: "Understands Caller Intent", icon: <GitBranch size={16} />, type: "process", rotatingSubtext: ["New customer inquiry", "Existing customer", "Booking request", "Question", "Emergency"] },
+
+  // Branch 1: New Lead (top)
+  { id: "capture", x: 620, y: 20, w: 145, h: 44, label: "Capture Lead Details", icon: <User size={16} />, type: "process", subtext: "name, phone, service" },
+  { id: "crm", x: 800, y: 20, w: 120, h: 44, label: "Save to CRM", icon: <Database size={16} />, type: "output" },
+  { id: "notify", x: 955, y: 2, w: 165, h: 44, label: "Notify Business Owner", icon: <Bell size={16} />, type: "output", subtext: "instant call summary" },
+  { id: "sendConf", x: 955, y: 58, w: 185, h: 44, label: "Send Confirmation to Caller", icon: <Send size={16} />, type: "output" },
+
+  // Branch 2: Appointment Booking (middle)
+  { id: "checkCal", x: 620, y: 148, w: 135, h: 44, label: "Check Calendar", icon: <Calendar size={16} />, type: "process" },
+  { id: "bookAppt", x: 790, y: 148, w: 140, h: 44, label: "Book Appointment", icon: <CalendarCheck size={16} />, type: "process" },
+  { id: "updateCal", x: 965, y: 128, w: 135, h: 44, label: "Update Calendar", icon: <Calendar size={16} />, type: "output" },
+  { id: "sendBook", x: 965, y: 184, w: 185, h: 44, label: "Send Booking Confirmation", icon: <Mail size={16} />, type: "output" },
+
+  // Branch 3: FAQ (bottom)
+  { id: "answerQ", x: 620, y: 280, w: 175, h: 44, label: "Answer Questions Instantly", icon: <MessageCircle size={16} />, type: "process" },
+  { id: "callerHelp", x: 830, y: 280, w: 120, h: 44, label: "Caller Helped", icon: <CheckCircle size={16} />, type: "output" },
+
+  // Convergence
+  { id: "done", x: 1180, y: 152, w: 175, h: 60, label: "Call Handled Successfully", icon: <CheckCircle size={16} />, type: "output", rotatingSubtext: ["Lead captured", "Appointment booked", "Question answered"] },
 ];
 
 const receptionistEdges: FlowEdge[] = [
-  { id: "r1", d: "M 135 190 L 195 190", duration: 2, delay: 0 },
-  { id: "r2", d: "M 315 190 C 350 190 350 70 385 70", duration: 2.5, delay: 0.8, label: "Recording", labelX: 340, labelY: 115 },
-  { id: "r3", d: "M 315 190 L 385 190", duration: 2, delay: 1.2 },
-  { id: "r4", d: "M 515 190 C 550 190 550 100 585 100", duration: 2.5, delay: 2.2 },
-  { id: "r5", d: "M 515 190 C 550 190 550 170 585 170", duration: 2.5, delay: 2.5 },
-  { id: "r6", d: "M 515 190 C 550 190 550 240 585 240", duration: 2.5, delay: 2.8 },
-  { id: "r7", d: "M 720 240 L 785 240", duration: 2, delay: 3.5 },
-  { id: "r8", d: "M 900 240 C 920 240 920 100 900 100 L 785 100", duration: 2.2, delay: 4.5, label: "Client & Owner", labelX: 855, labelY: 175 },
+  // Primary
+  { id: "r1", d: "M 140 184 L 185 184", duration: 2, delay: 0 },
+  { id: "r2", d: "M 350 184 L 400 184", duration: 2, delay: 0.8 },
+
+  // Branch splits from intent
+  { id: "r3", d: "M 560 175 C 590 175 590 42 620 42", duration: 2.5, delay: 1.8, label: "New Lead", labelX: 590, labelY: 95 },
+  { id: "r4", d: "M 560 184 L 620 170", duration: 2, delay: 2.0, label: "Booking", labelX: 590, labelY: 175 },
+  { id: "r5", d: "M 560 195 C 590 195 590 302 620 302", duration: 2.5, delay: 2.2, label: "FAQ", labelX: 590, labelY: 260 },
+
+  // Branch 1: Lead
+  { id: "r6", d: "M 765 42 L 800 42", duration: 1.8, delay: 3 },
+  { id: "r7", d: "M 920 42 C 940 42 940 24 955 24", duration: 2, delay: 3.8 },
+  { id: "r8", d: "M 920 42 C 940 42 940 80 955 80", duration: 2, delay: 4.0 },
+
+  // Branch 2: Booking
+  { id: "r9", d: "M 755 170 L 790 170", duration: 1.8, delay: 3.2 },
+  { id: "r10", d: "M 930 170 C 950 170 950 150 965 150", duration: 2, delay: 4.2 },
+  { id: "r11", d: "M 930 170 C 950 170 950 206 965 206", duration: 2, delay: 4.4 },
+
+  // Branch 3: FAQ
+  { id: "r12", d: "M 795 302 L 830 302", duration: 1.8, delay: 3.4 },
+
+  // Convergence
+  { id: "r13", d: "M 1140 80 C 1160 80 1160 180 1180 180", duration: 2.5, delay: 5.0 },
+  { id: "r14", d: "M 1150 206 C 1165 206 1165 185 1180 185", duration: 2.5, delay: 5.3 },
+  { id: "r15", d: "M 950 302 C 1060 302 1060 190 1180 190", duration: 2.8, delay: 5.6 },
 ];
 
 const workflowNodes: FlowNode[] = [
@@ -186,7 +221,7 @@ const serviceFlows = [
     icon: <Phone size={14} />,
     nodes: receptionistNodes,
     edges: receptionistEdges,
-    viewBox: "0 0 950 300",
+    viewBox: "0 0 1380 360",
   },
   {
     id: "workflow",
