@@ -1,7 +1,30 @@
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 import { Phone, Workflow, UserCheck, Wrench, MessageSquare, Mail, ArrowRight, Sparkles, Shield, TrendingUp } from "lucide-react";
 import { TubesBackground } from "@/components/ui/neon-flow";
+
+function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number; suffix?: string; duration?: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!isInView) return;
+    let start = 0;
+    const startTime = performance.now();
+    const step = (now: number) => {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+      const current = Math.round(eased * end);
+      setCount(current);
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, [isInView, end, duration]);
+
+  return <span ref={ref}>{count.toLocaleString()}{suffix}</span>;
+}
 
 const services = [
   {
@@ -43,10 +66,10 @@ const services = [
 ];
 
 const stats = [
-  { value: "50+", label: "AI Workflows Automated" },
-  { value: "1,000+ hrs", label: "Saved for Clients" },
-  { value: "10+", label: "Industries Served" },
-  { value: "24/7", label: "Industry-trained AI Responses" },
+  { value: 50, suffix: "+", label: "AI Workflows Automated" },
+  { value: 1000, suffix: "+ hrs", label: "Saved for Clients" },
+  { value: 10, suffix: "+", label: "Industries Served" },
+  { value: 24, suffix: "/7", label: "Industry-trained AI Responses" },
 ];
 
 const fadeUp = {
@@ -124,7 +147,9 @@ export default function HomePage() {
                 variants={fadeUp}
                 className="text-center"
               >
-                <p className="text-4xl md:text-5xl font-heading font-bold gradient-text mb-2">{stat.value}</p>
+                <p className="text-4xl md:text-5xl font-heading font-bold gradient-text mb-2">
+                  <AnimatedCounter end={stat.value} suffix={stat.suffix} />
+                </p>
                 <p className="text-sm text-muted-foreground">{stat.label}</p>
               </motion.div>
             ))}
