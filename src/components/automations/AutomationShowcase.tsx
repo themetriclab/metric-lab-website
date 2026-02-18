@@ -45,27 +45,23 @@ import { cn } from "@/lib/utils";
 
 const receptionistNodes: FlowNode[] = [
   { id: "call", x: 10, y: 148, w: 125, h: 44, label: "Incoming Call", icon: <Phone size={16} />, type: "start" },
-  { id: "ai", x: 205, y: 140, w: 120, h: 60, label: "AI Agent", icon: <Brain size={16} />, type: "ai" },
-  { id: "record", x: 400, y: 38, w: 130, h: 44, label: "Call Recording", icon: <Mic size={16} />, type: "process" },
-  { id: "qualify", x: 400, y: 148, w: 130, h: 44, label: "Qualify Lead", icon: <ClipboardCheck size={16} />, type: "process" },
-  { id: "book", x: 400, y: 258, w: 135, h: 44, label: "Book Meeting", icon: <Calendar size={16} />, type: "process" },
-  { id: "email1", x: 610, y: 38, w: 135, h: 44, label: "Email to Owner", icon: <Mail size={16} />, type: "output" },
-  { id: "crm", x: 610, y: 148, w: 125, h: 44, label: "CRM Update", icon: <Database size={16} />, type: "output" },
-  { id: "calendar", x: 615, y: 258, w: 115, h: 44, label: "Calendar", icon: <CalendarCheck size={16} />, type: "process" },
-  { id: "clientEmail", x: 790, y: 235, w: 100, h: 38, label: "Client", icon: <Send size={16} />, type: "output" },
-  { id: "ownerEmail", x: 790, y: 288, w: 100, h: 38, label: "Owner", icon: <Send size={16} />, type: "output" },
+  { id: "ai", x: 195, y: 140, w: 120, h: 60, label: "AI Agent", icon: <Brain size={16} />, type: "ai" },
+  { id: "qualify", x: 385, y: 148, w: 130, h: 44, label: "Qualify Lead", icon: <ClipboardCheck size={16} />, type: "process" },
+  { id: "crm", x: 585, y: 88, w: 125, h: 44, label: "CRM Update", icon: <Database size={16} />, type: "output" },
+  { id: "book", x: 585, y: 198, w: 135, h: 44, label: "Book Meeting", icon: <Calendar size={16} />, type: "process" },
+  { id: "calendar", x: 785, y: 198, w: 115, h: 44, label: "Calendar", icon: <CalendarCheck size={16} />, type: "output" },
+  { id: "emailOwner", x: 385, y: 38, w: 155, h: 44, label: "Email Owner (Rec.)", icon: <Mail size={16} />, type: "output" },
+  { id: "emailConfirm", x: 785, y: 88, w: 145, h: 44, label: "Email Confirm", icon: <Send size={16} />, type: "output" },
 ];
 
 const receptionistEdges: FlowEdge[] = [
-  { id: "r1", d: "M 135 170 L 205 170", duration: 2, delay: 0 },
-  { id: "r2", d: "M 325 170 C 362 170 362 60 400 60", duration: 2.5, delay: 0.8 },
-  { id: "r3", d: "M 325 170 L 400 170", duration: 2, delay: 1.2 },
-  { id: "r4", d: "M 325 170 C 362 170 362 280 400 280", duration: 2.5, delay: 1.6 },
-  { id: "r5", d: "M 530 60 L 610 60", duration: 2, delay: 2 },
-  { id: "r6", d: "M 530 170 L 610 170", duration: 2, delay: 2.5 },
-  { id: "r7", d: "M 535 280 L 615 280", duration: 2, delay: 3 },
-  { id: "r8", d: "M 730 280 C 755 280 760 254 790 254", duration: 1.8, delay: 4 },
-  { id: "r9", d: "M 730 280 C 755 280 760 307 790 307", duration: 1.8, delay: 4.5 },
+  { id: "r1", d: "M 135 170 L 195 170", duration: 2, delay: 0 },
+  { id: "r2", d: "M 315 170 C 350 170 350 60 385 60", duration: 2.5, delay: 0.8, label: "Recording", labelX: 340, labelY: 100 },
+  { id: "r3", d: "M 315 170 L 385 170", duration: 2, delay: 1.2 },
+  { id: "r4", d: "M 515 170 C 550 170 550 110 585 110", duration: 2.5, delay: 2.2 },
+  { id: "r5", d: "M 515 170 C 550 170 550 220 585 220", duration: 2.5, delay: 2.6 },
+  { id: "r6", d: "M 720 220 L 785 220", duration: 2, delay: 3.5 },
+  { id: "r7", d: "M 900 220 C 920 220 920 110 900 110 L 785 110", duration: 2.2, delay: 4.5, label: "Client & Owner", labelX: 855, labelY: 165 },
 ];
 
 const workflowNodes: FlowNode[] = [
@@ -92,20 +88,24 @@ const workflowEdges: FlowEdge[] = [
 const leadIntakeNodes: FlowNode[] = [
   { id: "form", x: 10, y: 148, w: 125, h: 44, label: "Web Form", icon: <FileText size={16} />, type: "start" },
   { id: "ai", x: 205, y: 140, w: 130, h: 60, label: "AI Qualifier", icon: <Brain size={16} />, type: "ai" },
-  { id: "qualified", x: 410, y: 68, w: 120, h: 44, label: "Qualified", icon: <UserCheck size={16} />, type: "process" },
-  { id: "notready", x: 410, y: 228, w: 120, h: 44, label: "Not Ready", icon: <XCircle size={16} />, type: "process" },
-  { id: "crm", x: 610, y: 38, w: 110, h: 44, label: "CRM", icon: <Database size={16} />, type: "output" },
-  { id: "salesalert", x: 610, y: 98, w: 130, h: 44, label: "Sales Alert", icon: <Bell size={16} />, type: "output" },
-  { id: "nurture", x: 610, y: 228, w: 145, h: 44, label: "Nurture Emails", icon: <Mail size={16} />, type: "output" },
+  { id: "qualified", x: 410, y: 120, w: 120, h: 44, label: "Qualified", icon: <UserCheck size={16} />, type: "process" },
+  { id: "notready", x: 410, y: 268, w: 120, h: 44, label: "Not Ready", icon: <XCircle size={16} />, type: "process" },
+  { id: "crm", x: 610, y: 40, w: 110, h: 44, label: "CRM", icon: <Database size={16} />, type: "output" },
+  { id: "outreach", x: 610, y: 110, w: 155, h: 44, label: "Outreach (AI Agent)", icon: <Bot size={16} />, type: "process" },
+  { id: "emailClient", x: 610, y: 180, w: 140, h: 44, label: "Email Client", icon: <Mail size={16} />, type: "output" },
+  { id: "notifyTeam", x: 610, y: 250, w: 155, h: 44, label: "Notify Team", icon: <Bell size={16} />, type: "output" },
+  { id: "nurture", x: 610, y: 330, w: 145, h: 44, label: "Nurture Emails", icon: <Mail size={16} />, type: "output" },
 ];
 
 const leadIntakeEdges: FlowEdge[] = [
   { id: "l1", d: "M 135 170 L 205 170", duration: 2, delay: 0 },
-  { id: "l2", d: "M 335 170 C 372 170 372 90 410 90", duration: 2.5, delay: 0.8, label: "✓ Yes", labelX: 375, labelY: 115 },
-  { id: "l3", d: "M 335 170 C 372 170 372 250 410 250", duration: 2.5, delay: 1.4, label: "✗ No", labelX: 375, labelY: 235 },
-  { id: "l4", d: "M 530 90 C 565 90 575 60 610 60", duration: 2, delay: 2.2 },
-  { id: "l5", d: "M 530 90 C 565 90 575 120 610 120", duration: 2, delay: 2.8 },
-  { id: "l6", d: "M 530 250 L 610 250", duration: 2, delay: 2.5 },
+  { id: "l2", d: "M 335 170 C 372 170 372 142 410 142", duration: 2.5, delay: 0.8, label: "✓ Yes", labelX: 375, labelY: 140 },
+  { id: "l3", d: "M 335 170 C 372 170 372 290 410 290", duration: 2.5, delay: 1.4, label: "✗ No", labelX: 375, labelY: 260 },
+  { id: "l4", d: "M 530 142 C 565 142 575 62 610 62", duration: 2, delay: 2.2 },
+  { id: "l5", d: "M 530 142 C 565 142 575 132 610 132", duration: 2, delay: 2.6 },
+  { id: "l6", d: "M 530 142 C 565 142 575 202 610 202", duration: 2, delay: 3.0 },
+  { id: "l7", d: "M 530 142 C 565 142 575 272 610 272", duration: 2, delay: 3.4 },
+  { id: "l8", d: "M 530 290 L 610 352", duration: 2, delay: 2.5 },
 ];
 
 const customAINodes: FlowNode[] = [
@@ -135,7 +135,9 @@ const chatbotNodes: FlowNode[] = [
   { id: "escalate", x: 415, y: 258, w: 120, h: 44, label: "Escalate", icon: <UserPlus size={16} />, type: "process" },
   { id: "resolved", x: 630, y: 38, w: 120, h: 44, label: "Resolved", icon: <CheckCircle size={16} />, type: "output" },
   { id: "confirm", x: 630, y: 148, w: 140, h: 44, label: "Confirmations", icon: <Send size={16} />, type: "output" },
-  { id: "agent", x: 630, y: 258, w: 120, h: 44, label: "Live Agent", icon: <Users size={16} />, type: "output" },
+  { id: "emailOwner", x: 620, y: 218, w: 140, h: 44, label: "Email Owner", icon: <Mail size={16} />, type: "output" },
+  { id: "agent", x: 620, y: 268, w: 120, h: 44, label: "Live Agent", icon: <Users size={16} />, type: "output" },
+  { id: "callback", x: 620, y: 318, w: 155, h: 44, label: "Request Callback", icon: <Phone size={16} />, type: "output" },
 ];
 
 const chatbotEdges: FlowEdge[] = [
@@ -145,7 +147,9 @@ const chatbotEdges: FlowEdge[] = [
   { id: "b4", d: "M 340 170 C 377 170 377 280 415 280", duration: 2.5, delay: 1.8 },
   { id: "b5", d: "M 550 60 L 630 60", duration: 2, delay: 2.2 },
   { id: "b6", d: "M 550 170 L 630 170", duration: 2, delay: 2.6 },
-  { id: "b7", d: "M 535 280 L 630 280", duration: 2, delay: 3 },
+  { id: "b7", d: "M 535 280 C 575 280 575 240 620 240", duration: 2, delay: 3 },
+  { id: "b8", d: "M 535 280 C 575 280 575 290 620 290", duration: 2, delay: 3.4 },
+  { id: "b9", d: "M 535 280 C 575 280 575 340 620 340", duration: 2, delay: 3.8 },
 ];
 
 const outreachNodes: FlowNode[] = [
@@ -180,6 +184,7 @@ const serviceFlows = [
     icon: <Phone size={14} />,
     nodes: receptionistNodes,
     edges: receptionistEdges,
+    viewBox: "0 0 950 300",
   },
   {
     id: "workflow",
@@ -187,6 +192,7 @@ const serviceFlows = [
     icon: <Cog size={14} />,
     nodes: workflowNodes,
     edges: workflowEdges,
+    viewBox: "0 0 900 340",
   },
   {
     id: "leadintake",
@@ -194,6 +200,7 @@ const serviceFlows = [
     icon: <UserCheck size={14} />,
     nodes: leadIntakeNodes,
     edges: leadIntakeEdges,
+    viewBox: "0 0 900 390",
   },
   {
     id: "custom",
@@ -201,6 +208,7 @@ const serviceFlows = [
     icon: <Wrench size={14} />,
     nodes: customAINodes,
     edges: customAIEdges,
+    viewBox: "0 0 900 340",
   },
   {
     id: "chatbot",
@@ -208,6 +216,7 @@ const serviceFlows = [
     icon: <MessageSquare size={14} />,
     nodes: chatbotNodes,
     edges: chatbotEdges,
+    viewBox: "0 0 900 380",
   },
   {
     id: "outreach",
@@ -215,6 +224,7 @@ const serviceFlows = [
     icon: <Mail size={14} />,
     nodes: outreachNodes,
     edges: outreachEdges,
+    viewBox: "0 0 900 340",
   },
 ];
 
@@ -260,7 +270,7 @@ export default function AutomationShowcase() {
             <AutomationFlow
               nodes={active.nodes}
               edges={active.edges}
-              viewBox="0 0 900 340"
+              viewBox={active.viewBox || "0 0 900 340"}
             />
           </motion.div>
         </AnimatePresence>
@@ -283,6 +293,11 @@ export default function AutomationShowcase() {
             <span className="w-2 h-2 rounded-full bg-[#3b82f6] shadow-[0_0_8px_#3b82f6]" /> Data Flow
           </span>
         </div>
+
+        {/* Customization note */}
+        <p className="text-center text-xs text-muted-foreground mt-4 italic">
+          All AI automations will be fully customized to your business workflow.
+        </p>
       </div>
     </div>
   );

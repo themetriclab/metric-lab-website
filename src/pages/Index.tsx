@@ -228,7 +228,7 @@ export default function HomePage() {
             className="text-center mb-12"
           >
             <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
-              See How Our <span className="gradient-text">Automations Work</span>
+              See How Your <span className="gradient-text">Automation Could Work</span>
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto">
               Explore the visual flow of each AI-powered automation — from trigger to result.
