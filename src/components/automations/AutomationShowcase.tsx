@@ -151,26 +151,49 @@ const workflowEdges: FlowEdge[] = [
 ];
 
 const leadIntakeNodes: FlowNode[] = [
-  { id: "form", x: 10, y: 148, w: 125, h: 44, label: "Web Form", icon: <FileText size={16} />, type: "start" },
-  { id: "ai", x: 205, y: 140, w: 130, h: 60, label: "AI Qualifier", icon: <Brain size={16} />, type: "ai" },
-  { id: "qualified", x: 410, y: 120, w: 120, h: 44, label: "Qualified", icon: <UserCheck size={16} />, type: "process" },
-  { id: "notready", x: 410, y: 268, w: 120, h: 44, label: "Not Ready", icon: <XCircle size={16} />, type: "process" },
-  { id: "crm", x: 610, y: 40, w: 110, h: 44, label: "CRM", icon: <Database size={16} />, type: "output" },
-  { id: "outreach", x: 610, y: 110, w: 155, h: 44, label: "Outreach (AI Agent)", icon: <Bot size={16} />, type: "process" },
-  { id: "emailClient", x: 610, y: 180, w: 140, h: 44, label: "Email Client", icon: <Mail size={16} />, type: "output" },
-  { id: "notifyTeam", x: 610, y: 250, w: 155, h: 44, label: "Notify Team", icon: <Bell size={16} />, type: "output" },
-  { id: "nurture", x: 610, y: 330, w: 145, h: 44, label: "Nurture Emails", icon: <Mail size={16} />, type: "output" },
+  // Primary flow
+  { id: "lead", x: 10, y: 160, w: 150, h: 48, label: "New Lead Received", icon: <FileText size={16} />, type: "start", rotatingSubtext: ["Website form submitted", "Inbound call received", "Customer inquiry received", "Quote request submitted"] },
+  { id: "ai", x: 210, y: 150, w: 175, h: 68, label: "AI Lead Intake Assistant", icon: <Brain size={16} />, type: "ai", subtext: "Captures and analyzes lead information instantly" },
+  { id: "qualify", x: 440, y: 155, w: 130, h: 58, label: "Qualify Lead", icon: <GitBranch size={16} />, type: "process", rotatingSubtext: ["Evaluates service needs", "Checks location and job type", "Determines lead priority"] },
+
+  // Path A: Qualified (top)
+  { id: "qualified", x: 640, y: 30, w: 130, h: 44, label: "Lead Qualified", icon: <UserCheck size={16} />, type: "process", subtext: "Ready for follow-up" },
+  { id: "crmA", x: 820, y: -10, w: 120, h: 44, label: "Save to CRM", icon: <Database size={16} />, type: "output", subtext: "Lead stored automatically" },
+  { id: "notifyA", x: 820, y: 46, w: 170, h: 44, label: "Notify Business Owner", icon: <Bell size={16} />, type: "output", subtext: "Instant lead alert" },
+  { id: "assignA", x: 820, y: 102, w: 140, h: 44, label: "Assign to Team", icon: <Users size={16} />, type: "output", subtext: "Ready for follow-up" },
+  { id: "respondA", x: 820, y: 158, w: 175, h: 44, label: "Send Response to Lead", icon: <Send size={16} />, type: "output", rotatingSubtext: ["Confirmation email sent", "Follow-up message sent"] },
+
+  // Path B: Not Ready (bottom)
+  { id: "notReady", x: 640, y: 280, w: 130, h: 44, label: "Not Ready Yet", icon: <XCircle size={16} />, type: "process", subtext: "Requires nurturing" },
+  { id: "nurtureB", x: 820, y: 265, w: 185, h: 44, label: "Add to Nurture Sequence", icon: <Mail size={16} />, type: "output", subtext: "Automated follow-ups scheduled" },
+  { id: "storeB", x: 820, y: 325, w: 170, h: 44, label: "Store Lead for Future", icon: <Database size={16} />, type: "output" },
+
+  // Convergence
+  { id: "done", x: 1060, y: 152, w: 200, h: 60, label: "Lead Processed Automatically", icon: <CheckCircle size={16} />, type: "output", rotatingSubtext: ["Ready for follow-up", "Stored and organized", "Business notified instantly", "No leads missed"] },
 ];
 
 const leadIntakeEdges: FlowEdge[] = [
-  { id: "l1", d: "M 135 170 L 205 170", duration: 2, delay: 0 },
-  { id: "l2", d: "M 335 170 C 372 170 372 142 410 142", duration: 2.5, delay: 0.8, label: "✓ Yes", labelX: 375, labelY: 140 },
-  { id: "l3", d: "M 335 170 C 372 170 372 290 410 290", duration: 2.5, delay: 1.4, label: "✗ No", labelX: 375, labelY: 260 },
-  { id: "l4", d: "M 530 142 C 565 142 575 62 610 62", duration: 2, delay: 2.2 },
-  { id: "l5", d: "M 530 142 C 565 142 575 132 610 132", duration: 2, delay: 2.6 },
-  { id: "l6", d: "M 530 142 C 565 142 575 202 610 202", duration: 2, delay: 3.0 },
-  { id: "l7", d: "M 530 142 C 565 142 575 272 610 272", duration: 2, delay: 3.4 },
-  { id: "l8", d: "M 530 290 L 610 352", duration: 2, delay: 2.5 },
+  // Primary
+  { id: "l1", d: "M 160 184 L 210 184", duration: 2, delay: 0 },
+  { id: "l2", d: "M 385 184 L 440 184", duration: 2, delay: 0.8 },
+
+  // Branch splits
+  { id: "l3", d: "M 570 175 C 605 175 605 52 640 52", duration: 2.5, delay: 1.8, label: "✓ Qualified", labelX: 605, labelY: 100 },
+  { id: "l4", d: "M 570 195 C 605 195 605 302 640 302", duration: 2.5, delay: 2.0, label: "✗ Not Ready", labelX: 605, labelY: 260 },
+
+  // Path A outputs
+  { id: "l5", d: "M 770 52 C 795 52 795 12 820 12", duration: 2, delay: 2.8 },
+  { id: "l6", d: "M 770 52 C 795 52 795 68 820 68", duration: 2, delay: 3.1 },
+  { id: "l7", d: "M 770 52 C 795 52 795 124 820 124", duration: 2, delay: 3.4 },
+  { id: "l8", d: "M 770 52 C 795 52 795 180 820 180", duration: 2, delay: 3.7 },
+
+  // Path B outputs
+  { id: "l9", d: "M 770 302 C 795 302 795 287 820 287", duration: 2, delay: 2.8 },
+  { id: "l10", d: "M 770 302 C 795 302 795 347 820 347", duration: 2, delay: 3.1 },
+
+  // Convergence
+  { id: "l11", d: "M 995 180 C 1025 180 1025 180 1060 180", duration: 2.5, delay: 4.5 },
+  { id: "l12", d: "M 1005 347 C 1030 347 1030 190 1060 190", duration: 2.8, delay: 4.2 },
 ];
 
 const customAINodes: FlowNode[] = [
@@ -265,7 +288,7 @@ const serviceFlows = [
     icon: <UserCheck size={14} />,
     nodes: leadIntakeNodes,
     edges: leadIntakeEdges,
-    viewBox: "0 0 900 390",
+    viewBox: "0 0 1290 400",
   },
   {
     id: "custom",
