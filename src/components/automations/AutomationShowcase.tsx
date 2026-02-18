@@ -234,28 +234,71 @@ const customAIEdges: FlowEdge[] = [
 ];
 
 const chatbotNodes: FlowNode[] = [
-  { id: "visitor", x: 10, y: 148, w: 140, h: 44, label: "Website Visitor", icon: <MessageSquare size={16} />, type: "start" },
-  { id: "ai", x: 220, y: 140, w: 120, h: 60, label: "AI Chatbot", icon: <Bot size={16} />, type: "ai" },
-  { id: "answer", x: 415, y: 38, w: 135, h: 44, label: "Instant Answer", icon: <MessageCircle size={16} />, type: "process" },
-  { id: "bookmeeting", x: 415, y: 148, w: 135, h: 44, label: "Book Meeting", icon: <Calendar size={16} />, type: "process" },
-  { id: "escalate", x: 415, y: 258, w: 120, h: 44, label: "Escalate", icon: <UserPlus size={16} />, type: "process" },
-  { id: "resolved", x: 630, y: 38, w: 120, h: 44, label: "Resolved", icon: <CheckCircle size={16} />, type: "output" },
-  { id: "confirm", x: 630, y: 148, w: 140, h: 44, label: "Confirmations", icon: <Send size={16} />, type: "output" },
-  { id: "emailOwner", x: 620, y: 218, w: 140, h: 44, label: "Email Owner", icon: <Mail size={16} />, type: "output" },
-  { id: "agent", x: 620, y: 268, w: 120, h: 44, label: "Live Agent", icon: <Users size={16} />, type: "output" },
-  { id: "callback", x: 620, y: 318, w: 155, h: 44, label: "Request Callback", icon: <Phone size={16} />, type: "output" },
+  // Primary
+  { id: "visitor", x: 10, y: 185, w: 145, h: 48, label: "Website Visitor", icon: <MessageSquare size={16} />, type: "start", rotatingSubtext: ["Visitor browsing services", "Potential customer on website", "Customer viewing service page", "New visitor arrives"] },
+  { id: "ai", x: 205, y: 175, w: 160, h: 68, label: "AI Chatbot Responds", icon: <Bot size={16} />, type: "ai", subtext: "Engages instantly and starts conversation" },
+
+  // Path A: Answer Questions (top)
+  { id: "understandQ", x: 430, y: 10, w: 160, h: 44, label: "Understands Question", icon: <MessageCircle size={16} />, type: "process", rotatingSubtext: ["Service questions", "Pricing questions", "Availability questions"] },
+  { id: "instantAns", x: 630, y: -5, w: 130, h: 44, label: "Instant Answer", icon: <CheckCircle size={16} />, type: "output" },
+  { id: "resolved", x: 630, y: 50, w: 145, h: 44, label: "Question Resolved", icon: <CheckCircle size={16} />, type: "output", subtext: "Visitor gets immediate help" },
+
+  // Path B: Capture Lead (upper-middle)
+  { id: "captureLead", x: 430, y: 110, w: 155, h: 44, label: "Capture Lead Details", icon: <User size={16} />, type: "process", rotatingSubtext: ["Name", "Phone number", "Service needed"] },
+  { id: "saveLead", x: 630, y: 95, w: 110, h: 44, label: "Save Lead", icon: <Database size={16} />, type: "output" },
+  { id: "notifyOwnerB", x: 780, y: 80, w: 170, h: 44, label: "Notify Business Owner", icon: <Bell size={16} />, type: "output" },
+  { id: "sendConfB", x: 780, y: 136, w: 195, h: 44, label: "Send Confirmation to Visitor", icon: <Send size={16} />, type: "output" },
+
+  // Path C: Book Appointment (lower-middle)
+  { id: "checkAvail", x: 430, y: 210, w: 145, h: 44, label: "Check Availability", icon: <Calendar size={16} />, type: "process" },
+  { id: "bookAppt", x: 615, y: 195, w: 140, h: 44, label: "Book Appointment", icon: <CalendarCheck size={16} />, type: "output" },
+  { id: "updateCalC", x: 795, y: 195, w: 135, h: 44, label: "Update Calendar", icon: <Calendar size={16} />, type: "output" },
+  { id: "sendBookC", x: 795, y: 250, w: 190, h: 44, label: "Send Booking Confirmation", icon: <Mail size={16} />, type: "output" },
+
+  // Path D: Escalate (bottom)
+  { id: "escalate", x: 430, y: 315, w: 155, h: 44, label: "Escalate to Human", icon: <UserPlus size={16} />, type: "process" },
+  { id: "notifyTeamD", x: 630, y: 300, w: 125, h: 44, label: "Notify Team", icon: <Bell size={16} />, type: "output" },
+  { id: "liveAgent", x: 795, y: 290, w: 160, h: 44, label: "Connect to Live Agent", icon: <Users size={16} />, type: "output" },
+  { id: "callback", x: 795, y: 346, w: 155, h: 44, label: "Request Callback", icon: <Phone size={16} />, type: "output" },
+
+  // Convergence
+  { id: "done", x: 1030, y: 178, w: 195, h: 60, label: "Conversation Completed", icon: <CheckCircle size={16} />, type: "output", rotatingSubtext: ["Visitor helped", "Lead captured", "Appointment booked", "Request handled"] },
 ];
 
 const chatbotEdges: FlowEdge[] = [
-  { id: "b1", d: "M 150 170 L 220 170", duration: 2, delay: 0 },
-  { id: "b2", d: "M 340 170 C 377 170 377 60 415 60", duration: 2.5, delay: 0.8 },
-  { id: "b3", d: "M 340 170 L 415 170", duration: 2, delay: 1.3 },
-  { id: "b4", d: "M 340 170 C 377 170 377 280 415 280", duration: 2.5, delay: 1.8 },
-  { id: "b5", d: "M 550 60 L 630 60", duration: 2, delay: 2.2 },
-  { id: "b6", d: "M 550 170 L 630 170", duration: 2, delay: 2.6 },
-  { id: "b7", d: "M 535 280 C 575 280 575 240 620 240", duration: 2, delay: 3 },
-  { id: "b8", d: "M 535 280 C 575 280 575 290 620 290", duration: 2, delay: 3.4 },
-  { id: "b9", d: "M 535 280 C 575 280 575 340 620 340", duration: 2, delay: 3.8 },
+  // Primary
+  { id: "b1", d: "M 155 209 L 205 209", duration: 2, delay: 0 },
+
+  // Branch splits
+  { id: "b2", d: "M 365 195 C 395 195 395 32 430 32", duration: 2.5, delay: 1.0, label: "FAQ", labelX: 398, labelY: 100 },
+  { id: "b3", d: "M 365 203 C 395 203 395 132 430 132", duration: 2.3, delay: 1.2, label: "Lead", labelX: 398, labelY: 165 },
+  { id: "b4", d: "M 365 215 C 395 215 395 232 430 232", duration: 2.3, delay: 1.4, label: "Book", labelX: 398, labelY: 225 },
+  { id: "b5", d: "M 365 225 C 395 225 395 337 430 337", duration: 2.5, delay: 1.6, label: "Escalate", labelX: 395, labelY: 295 },
+
+  // Path A
+  { id: "b6", d: "M 590 32 C 610 32 610 17 630 17", duration: 1.8, delay: 2.2 },
+  { id: "b7", d: "M 590 32 C 610 32 610 72 630 72", duration: 1.8, delay: 2.5 },
+
+  // Path B
+  { id: "b8", d: "M 585 132 L 630 117", duration: 1.8, delay: 2.4 },
+  { id: "b9", d: "M 740 117 C 760 117 760 102 780 102", duration: 2, delay: 3.2 },
+  { id: "b10", d: "M 740 117 C 760 117 760 158 780 158", duration: 2, delay: 3.4 },
+
+  // Path C
+  { id: "b11", d: "M 575 232 L 615 217", duration: 1.8, delay: 2.6 },
+  { id: "b12", d: "M 755 217 L 795 217", duration: 1.8, delay: 3.4 },
+  { id: "b13", d: "M 755 217 C 775 217 775 272 795 272", duration: 2, delay: 3.6 },
+
+  // Path D
+  { id: "b14", d: "M 585 337 L 630 322", duration: 1.8, delay: 2.8 },
+  { id: "b15", d: "M 755 322 C 775 322 775 312 795 312", duration: 2, delay: 3.6 },
+  { id: "b16", d: "M 755 322 C 775 322 775 368 795 368", duration: 2, delay: 3.8 },
+
+  // Convergence
+  { id: "b17", d: "M 775 72 C 900 72 900 200 1030 200", duration: 2.5, delay: 4.2 },
+  { id: "b18", d: "M 975 158 C 1000 158 1000 205 1030 205", duration: 2.5, delay: 4.4 },
+  { id: "b19", d: "M 985 272 C 1005 272 1005 212 1030 212", duration: 2.5, delay: 4.6 },
+  { id: "b20", d: "M 955 368 C 990 368 990 218 1030 218", duration: 2.8, delay: 4.8 },
 ];
 
 const outreachNodes: FlowNode[] = [
@@ -322,7 +365,7 @@ const serviceFlows = [
     icon: <MessageSquare size={14} />,
     nodes: chatbotNodes,
     edges: chatbotEdges,
-    viewBox: "0 0 900 380",
+    viewBox: "0 0 1260 410",
   },
   {
     id: "outreach",
