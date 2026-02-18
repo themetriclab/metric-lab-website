@@ -1,5 +1,4 @@
-import { useEffect, useRef } from "react";
-import { Calendar, Mail, CreditCard, Phone, Zap, Globe, BarChart3, MessageSquare, Send, Users } from "lucide-react";
+import { Calendar, Mail, CreditCard, Phone, Zap, Globe, BarChart3, MessageSquare, Send, Users, CalendarCheck } from "lucide-react";
 
 const integrations = [
   { name: "Google Calendar", icon: <Calendar className="w-5 h-5" /> },
@@ -12,6 +11,7 @@ const integrations = [
   { name: "GoHighLevel", icon: <BarChart3 className="w-5 h-5" /> },
   { name: "Slack", icon: <MessageSquare className="w-5 h-5" /> },
   { name: "HubSpot", icon: <Users className="w-5 h-5" /> },
+  { name: "Cal.com", icon: <CalendarCheck className="w-5 h-5" /> },
 ];
 
 export function LogoMarquee() {
@@ -29,10 +29,14 @@ export function LogoMarquee() {
           {[...integrations, ...integrations, ...integrations].map((item, i) => (
             <div
               key={`${item.name}-${i}`}
-              className="flex items-center gap-2 px-6 shrink-0 text-muted-foreground/60 hover:text-muted-foreground transition-colors"
+              className="group flex items-center gap-2.5 px-7 shrink-0 transition-all duration-300"
             >
-              {item.icon}
-              <span className="text-sm font-medium whitespace-nowrap">{item.name}</span>
+              <span className="marquee-icon-glow">
+                {item.icon}
+              </span>
+              <span className="text-sm font-semibold whitespace-nowrap marquee-text-gradient">
+                {item.name}
+              </span>
             </div>
           ))}
         </div>
