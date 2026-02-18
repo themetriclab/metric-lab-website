@@ -7,6 +7,7 @@ import { LogoMarquee } from "@/components/LogoMarquee";
 import { TubesBackground } from "@/components/ui/neon-flow";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
 import AutomationShowcase from "@/components/automations/AutomationShowcase";
+import { AuroraBackground } from "@/components/ui/aurora-background";
 
 function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -88,9 +89,10 @@ const fadeUp = {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen relative">
+      <AuroraBackground />
       {/* Hero */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative h-screen flex items-center justify-center overflow-hidden z-10">
         <TubesBackground className="absolute inset-0" enableClickInteraction>
           <div className="flex items-center justify-center h-full px-4">
             <motion.div
@@ -109,13 +111,13 @@ export default function HomePage() {
                 <span className="text-sm text-muted-foreground">AI-Powered Automation</span>
               </motion.div>
 
-              <h1 className="text-5xl md:text-7xl font-heading font-bold text-foreground mb-6 leading-tight">
+              <h1 className="text-5xl md:text-7xl font-heading font-bold text-foreground mb-6 leading-tight animate-float">
                 AI Automations That
                 <br />
                 <span className="gradient-text">Work While You Sleep</span>
               </h1>
 
-              <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
+              <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto animate-float-delayed">
                 The Metric Lab builds custom AI automation and workflow systems that help businesses save time, reduce costs, and operate more efficiently.
               </p>
 
@@ -139,14 +141,14 @@ export default function HomePage() {
       </section>
 
       {/* Logo Marquee */}
-      <section className="py-10 bg-card border-b border-border">
+      <section className="relative z-10 py-10 bg-card/80 backdrop-blur-sm border-b border-border">
         <div className="container mx-auto px-4">
           <LogoMarquee />
         </div>
       </section>
 
       {/* Stats */}
-      <section className="py-20 border-y border-border bg-card">
+      <section className="relative z-10 py-20 border-y border-border bg-card/80 backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, i) => (
@@ -170,7 +172,7 @@ export default function HomePage() {
       </section>
 
       {/* Services */}
-      <section className="py-24 bg-background">
+      <section className="relative z-10 py-24 bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto px-4">
           <motion.div
             initial="hidden"
@@ -229,13 +231,13 @@ export default function HomePage() {
       {/* Automation Flows Showcase */}
 
       {/* Reviews */}
-      <section className="py-24 bg-background border-t border-border">
+      <section className="relative z-10 py-24 bg-background/80 backdrop-blur-sm border-t border-border">
         <div className="container mx-auto px-4">
           <PremiumTestimonials />
         </div>
       </section>
 
-      <section className="py-24 bg-card border-t border-border">
+      <section className="relative z-10 py-24 bg-card/80 backdrop-blur-sm border-t border-border">
         <div className="container mx-auto px-4">
           <motion.div
             initial="hidden"
@@ -264,7 +266,7 @@ export default function HomePage() {
           </motion.div>
         </div>
       </section>
-      <section className="py-24 bg-card border-t border-border">
+      <section className="relative z-10 py-24 bg-card/80 backdrop-blur-sm border-t border-border">
         <div className="container mx-auto px-4 text-center">
           <motion.div
             initial="hidden"
