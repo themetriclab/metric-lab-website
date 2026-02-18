@@ -118,8 +118,14 @@ const GlowingEffect = memo(
       };
     }, [handleMove, disabled]);
 
+    const gradient =
+      variant === "white"
+        ? `repeating-conic-gradient(from calc(var(--start) * 1deg), #fff 0%, #fff 5%, transparent 5%, transparent 40%, #fff 50%)`
+        : `repeating-conic-gradient(from calc(var(--start) * 1deg), #5B8DEF 0%, #0CD7FF 5%, transparent 5%, transparent 40%, #5B8DEF 50%)`;
+
     return (
       <>
+        {/* Inactive border */}
         <div
           className={cn(
             "pointer-events-none absolute -inset-px hidden rounded-[inherit] border opacity-0 transition-opacity",
@@ -128,47 +134,43 @@ const GlowingEffect = memo(
             disabled && "!block"
           )}
         />
+        {/* Active glow container */}
         <div
           ref={containerRef}
-          style={
-            {
-              "--blur": `${blur}px`,
-              "--spread": spread,
-              "--start": "0",
-              "--active": "0",
-              "--glowingeffect-border-width": `${borderWidth}px`,
-              "--repeating-conic-gradient-times": "5",
-              "--gradient":
-                variant === "white"
-                  ? `repeating-conic-gradient(
-                      from calc(var(--start) * 1deg),
-                      #fff 0%,
-                      #fff 5%,
-                      transparent 5%,
-                      transparent 40%,
-                      #fff 50%
-                    )`
-                  : `repeating-conic-gradient(
-                      from calc(var(--start) * 1deg),
-                      #5B8DEF 0%,
-                      #0CD7FF 5%,
-                      transparent 5%,
-                      transparent 40%,
-                      #5B8DEF 50%
-                    )`,
-            } as React.CSSProperties
-          }
+          style={{
+            "--start": "0",
+            "--active": "0",
+          } as React.CSSProperties}
           className={cn(
-            "pointer-events-none absolute -inset-px rounded-[inherit] opacity-[var(--active)] transition-opacity duration-300",
-            "after:content-[''] after:pointer-events-none after:absolute after:inset-[var(--glowingeffect-border-width)] after:rounded-[inherit] after:bg-background",
-            "before:content-[''] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit]",
-            "before:bg-[var(--gradient)] before:bg-no-repeat",
-            "after:bg-background",
-            blur > 0 && "blur-[var(--blur)]",
-            className,
-            disabled && "!hidden"
+            "pointer-events-none absolute -inset-px rounded-[inherit] transition-opacity duration-300",
+            disabled && "!hidden",
+            className
           )}
-        />
+        >
+          {/* Gradient border layer */}
+          <div
+            style={{
+              position: "absolute",
+              inset: 0,
+              borderRadius: "inherit",
+              background: gradient,
+              opacity: "var(--active)" as any,
+              filter: blur > 0 ? `blur(${blur}px)` : undefined,
+              transition: "opacity 0.3s",
+            }}
+          />
+          {/* Inner mask to create border effect */}
+          <div
+            style={{
+              position: "absolute",
+              inset: borderWidth,
+              borderRadius: "inherit",
+              background: "hsl(var(--background))",
+              opacity: "var(--active)" as any,
+              transition: "opacity 0.3s",
+            }}
+          />
+        </div>
       </>
     );
   }
