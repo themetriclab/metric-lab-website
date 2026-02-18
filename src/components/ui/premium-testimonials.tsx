@@ -7,31 +7,28 @@ const testimonials = [
     name: "James Harrington",
     role: "Owner",
     company: "Harrington Plumbing & Heating",
-    avatar: "",
     initials: "JH",
     rating: 5,
-    text: "We were losing calls left and right during busy seasons. Since The Metric Lab set up our AI receptionist, every single call gets answered and leads go straight into our system. We've booked 30% more jobs without hiring anyone new.",
-    results: ["30% more bookings", "Zero missed calls", "No extra hires"]
+    text: "Honestly, I used to dread missing calls when we were out on jobs. Now the AI picks up every single one and I don't have to worry about it. I've actually got my evenings back — I'd recommend this to any tradesman who's tired of doing everything themselves.",
+    results: ["More free time", "Never miss a lead", "Highly recommend"]
   },
   {
     name: "Sarah Mitchell",
     role: "Managing Director",
     company: "Mitchell Electrical Services",
-    avatar: "",
     initials: "SM",
     rating: 5,
-    text: "The automated follow-ups and lead intake have been a game changer. Before, we'd forget to chase up quotes — now the AI handles it all. Our close rate has nearly doubled and the team can focus on the actual work.",
-    results: ["2x close rate", "Automated follow-ups", "Team productivity"]
+    text: "Before this, chasing up quotes was a nightmare — things just slipped through the cracks. Now it all happens automatically and I can actually focus on running the business. If you're in the trades and want to stop losing leads, just get in touch with these guys.",
+    results: ["Stress-free follow-ups", "Focus on the work", "Would recommend"]
   },
   {
     name: "Dan Cooper",
     role: "Founder",
     company: "Cooper Roofing & Exteriors",
-    avatar: "",
     initials: "DC",
     rating: 5,
-    text: "I was skeptical about AI, but these guys built something completely tailored to how we operate. From the chatbot on our website to the automated scheduling, it just works. Best investment we've made this year.",
-    results: ["Custom AI build", "Automated scheduling", "Best ROI this year"]
+    text: "I wasn't sure about AI at first, but it's been brilliant. The chatbot handles enquiries while we're up on a roof, and the scheduling just takes care of itself. Best decision I've made for the business — any trades company looking to save time needs this.",
+    results: ["Saves hours weekly", "Captures every enquiry", "Game changer"]
   },
 ];
 
