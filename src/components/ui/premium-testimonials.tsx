@@ -30,6 +30,15 @@ const testimonials = [
     text: "I wasn't sure about AI at first, but it's been brilliant. The chatbot handles enquiries while we're up on a roof, and the scheduling just takes care of itself. Best decision I've made for the business. Any trades company looking to save time needs this.",
     results: ["Saves hours weekly", "Captures every enquiry", "Game changer"]
   },
+  {
+    name: "Tom Brennan",
+    role: "Business Owner",
+    company: "",
+    initials: "TB",
+    rating: 5,
+    text: "Erik and the team built me an automation that creates trending and SEO optimized blog posts for my website. It's been a massive help. I never had the time to sit down and write content, and now it just gets done for me. Really impressed with what they put together.",
+    results: ["Automated content", "SEO optimized", "Saves time"]
+  },
 ];
 
 export function PremiumTestimonials() {
@@ -146,9 +155,11 @@ export function PremiumTestimonials() {
                     <p className="text-xs text-muted-foreground text-center md:text-left">
                       {testimonials[currentIndex].role}
                     </p>
-                    <p className="text-xs text-primary mt-0.5 text-center md:text-left">
-                      {testimonials[currentIndex].company}
-                    </p>
+                    {testimonials[currentIndex].company && (
+                      <p className="text-xs text-primary mt-0.5 text-center md:text-left">
+                        {testimonials[currentIndex].company}
+                      </p>
+                    )}
 
                     {/* Stars */}
                     <div className="flex gap-1 mt-3">
