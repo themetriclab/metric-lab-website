@@ -10,6 +10,8 @@ export interface FlowNode {
   label: string;
   icon: React.ReactNode;
   type: "start" | "ai" | "process" | "output";
+  subtext?: string;
+  rotatingSubtext?: string[];
 }
 
 export interface FlowEdge {
@@ -117,6 +119,7 @@ const AutomationFlow: React.FC<AutomationFlowProps> = ({
       {nodes.map((node) => {
         const color = nodeColors[node.type];
         const bg = nodeBg[node.type];
+        const hasSubtext = node.subtext || node.rotatingSubtext;
         return (
           <g key={node.id}>
             <rect
@@ -139,29 +142,89 @@ const AutomationFlow: React.FC<AutomationFlowProps> = ({
               <div
                 style={{
                   display: "flex",
+                  flexDirection: "column",
                   alignItems: "center",
                   justifyContent: "center",
                   height: "100%",
-                  gap: "6px",
+                  gap: hasSubtext ? "1px" : "6px",
                   padding: "0 8px",
                 }}
               >
-                <div style={{ flexShrink: 0, color, width: 16, height: 16 }}>
-                  {node.icon}
+                <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                  <div style={{ flexShrink: 0, color, width: 16, height: 16 }}>
+                    {node.icon}
+                  </div>
+                  <span
+                    style={{
+                      fontSize: "11px",
+                      color: "#eef1f5",
+                      whiteSpace: "nowrap",
+                      fontFamily: "'Space Grotesk', sans-serif",
+                      fontWeight: node.type === "ai" ? 600 : 400,
+                    }}
+                  >
+                    {node.label}
+                  </span>
                 </div>
-                <span
-                  style={{
-                    fontSize: "11px",
-                    color: "#eef1f5",
-                    whiteSpace: "nowrap",
-                    fontFamily: "'Space Grotesk', sans-serif",
-                    fontWeight: node.type === "ai" ? 600 : 400,
-                  }}
-                >
-                  {node.label}
-                </span>
+                {node.subtext && (
+                  <span
+                    style={{
+                      fontSize: "8px",
+                      color: "#6b7a8d",
+                      whiteSpace: "nowrap",
+                      fontFamily: "'Space Grotesk', sans-serif",
+                    }}
+                  >
+                    {node.subtext}
+                  </span>
+                )}
               </div>
             </foreignObject>
+
+            {/* Rotating subtext below the node */}
+            {node.rotatingSubtext && node.rotatingSubtext.length > 0 && (
+              <foreignObject
+                x={node.x - 10}
+                y={node.y + node.h + 2}
+                width={node.w + 20}
+                height={20}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    overflow: "hidden",
+                    height: "100%",
+                    alignItems: "center",
+                  }}
+                >
+                  <div className="rotating-subtext-container" style={{ position: "relative", height: 14, width: "100%", textAlign: "center" }}>
+                    {node.rotatingSubtext.map((text, i) => (
+                      <span
+                        key={text}
+                        className="rotating-subtext-item"
+                        style={{
+                          position: "absolute",
+                          left: 0,
+                          right: 0,
+                          fontSize: "8px",
+                          color: "#8b9cb5",
+                          fontFamily: "'Space Grotesk', sans-serif",
+                          fontStyle: "italic",
+                          whiteSpace: "nowrap",
+                          textAlign: "center",
+                          animation: `rotateSubtext ${node.rotatingSubtext!.length * 2.5}s ${i * 2.5}s infinite`,
+                          opacity: 0,
+                        }}
+                      >
+                        {text}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </foreignObject>
+            )}
+
             {/* Pulse ring on AI node */}
             {node.type === "ai" && (
               <rect
