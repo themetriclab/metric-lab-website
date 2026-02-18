@@ -102,24 +102,52 @@ const receptionistEdges: FlowEdge[] = [
 ];
 
 const workflowNodes: FlowNode[] = [
-  { id: "trigger", x: 10, y: 148, w: 130, h: 44, label: "Trigger Event", icon: <Zap size={16} />, type: "start" },
-  { id: "ai", x: 210, y: 140, w: 120, h: 60, label: "AI Engine", icon: <Brain size={16} />, type: "ai" },
-  { id: "task", x: 405, y: 38, w: 140, h: 44, label: "Create Task", icon: <ClipboardCheck size={16} />, type: "process" },
-  { id: "remind", x: 405, y: 148, w: 140, h: 44, label: "Auto Reminders", icon: <Bell size={16} />, type: "process" },
-  { id: "track", x: 405, y: 258, w: 140, h: 44, label: "Track Progress", icon: <BarChart3 size={16} />, type: "process" },
-  { id: "assign", x: 625, y: 38, w: 130, h: 44, label: "Assign Team", icon: <Users size={16} />, type: "output" },
-  { id: "notify", x: 625, y: 148, w: 140, h: 44, label: "Send Notifications", icon: <Send size={16} />, type: "output" },
-  { id: "complete", x: 625, y: 258, w: 130, h: 44, label: "Complete", icon: <CheckCircle size={16} />, type: "output" },
+  // Primary flow
+  { id: "trigger", x: 10, y: 160, w: 150, h: 48, label: "New Event Detected", icon: <Zap size={16} />, type: "start", rotatingSubtext: ["New lead form submitted", "Customer sends email", "New job request received", "Client books service"] },
+  { id: "ai", x: 210, y: 150, w: 175, h: 68, label: "AI Automation Engine", icon: <Brain size={16} />, type: "ai", subtext: "Understands and processes the request" },
+
+  // Branch 1: Task Creation (top)
+  { id: "createTask", x: 460, y: 20, w: 130, h: 44, label: "Create Task", icon: <ClipboardCheck size={16} />, type: "process", subtext: "Automatically generates task" },
+  { id: "assignTeam", x: 630, y: 20, w: 130, h: 44, label: "Assign to Team", icon: <Users size={16} />, type: "output", subtext: "Routes to correct person" },
+  { id: "notifyTeam", x: 800, y: 20, w: 145, h: 44, label: "Send Notification", icon: <Bell size={16} />, type: "output", subtext: "Instant alert sent" },
+
+  // Branch 2: CRM & Lead Management (middle)
+  { id: "extractInfo", x: 460, y: 155, w: 175, h: 44, label: "Extract Customer Details", icon: <User size={16} />, type: "process" },
+  { id: "updateCRM", x: 675, y: 135, w: 155, h: 44, label: "Update CRM Record", icon: <Database size={16} />, type: "output" },
+  { id: "notifyOwner", x: 675, y: 195, w: 130, h: 44, label: "Notify Owner", icon: <Bell size={16} />, type: "output", subtext: "Lead summary delivered" },
+
+  // Branch 3: Customer Response (bottom)
+  { id: "genResponse", x: 460, y: 290, w: 155, h: 44, label: "Generate Response", icon: <MessageCircle size={16} />, type: "process" },
+  { id: "sendReply", x: 660, y: 290, w: 185, h: 44, label: "Send Reply to Customer", icon: <Send size={16} />, type: "output" },
+
+  // Convergence
+  { id: "done", x: 990, y: 152, w: 180, h: 60, label: "Workflow Completed", icon: <CheckCircle size={16} />, type: "output", rotatingSubtext: ["Task created and assigned", "CRM updated", "Customer responded to", "Process handled automatically"] },
 ];
 
 const workflowEdges: FlowEdge[] = [
-  { id: "w1", d: "M 140 170 L 210 170", duration: 2, delay: 0 },
-  { id: "w2", d: "M 330 170 C 367 170 367 60 405 60", duration: 2.5, delay: 0.8 },
-  { id: "w3", d: "M 330 170 L 405 170", duration: 2, delay: 1.2 },
-  { id: "w4", d: "M 330 170 C 367 170 367 280 405 280", duration: 2.5, delay: 1.6 },
-  { id: "w5", d: "M 545 60 L 625 60", duration: 2, delay: 2.2 },
-  { id: "w6", d: "M 545 170 L 625 170", duration: 2, delay: 2.6 },
-  { id: "w7", d: "M 545 280 L 625 280", duration: 2, delay: 3 },
+  // Primary
+  { id: "w1", d: "M 160 184 L 210 184", duration: 2, delay: 0 },
+
+  // Branch splits from AI engine
+  { id: "w2", d: "M 385 175 C 420 175 420 42 460 42", duration: 2.5, delay: 1.0, label: "Tasks", labelX: 420, labelY: 95 },
+  { id: "w3", d: "M 385 184 L 460 177", duration: 2, delay: 1.2, label: "CRM", labelX: 420, labelY: 178 },
+  { id: "w4", d: "M 385 195 C 420 195 420 312 460 312", duration: 2.5, delay: 1.4, label: "Reply", labelX: 420, labelY: 265 },
+
+  // Branch 1: Task
+  { id: "w5", d: "M 590 42 L 630 42", duration: 1.8, delay: 2.2 },
+  { id: "w6", d: "M 760 42 L 800 42", duration: 1.8, delay: 3.0 },
+
+  // Branch 2: CRM
+  { id: "w7", d: "M 635 177 C 655 177 655 157 675 157", duration: 2, delay: 2.4 },
+  { id: "w8", d: "M 635 177 C 655 177 655 217 675 217", duration: 2, delay: 2.6 },
+
+  // Branch 3: Response
+  { id: "w9", d: "M 615 312 L 660 312", duration: 1.8, delay: 2.6 },
+
+  // Convergence
+  { id: "w10", d: "M 945 42 C 965 42 965 180 990 180", duration: 2.5, delay: 3.8 },
+  { id: "w11", d: "M 830 217 C 900 217 900 185 990 185", duration: 2.5, delay: 3.6 },
+  { id: "w12", d: "M 845 312 C 910 312 910 190 990 190", duration: 2.8, delay: 3.4 },
 ];
 
 const leadIntakeNodes: FlowNode[] = [
@@ -229,7 +257,7 @@ const serviceFlows = [
     icon: <Cog size={14} />,
     nodes: workflowNodes,
     edges: workflowEdges,
-    viewBox: "0 0 900 340",
+    viewBox: "0 0 1200 360",
   },
   {
     id: "leadintake",
