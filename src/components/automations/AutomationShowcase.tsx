@@ -197,22 +197,40 @@ const leadIntakeEdges: FlowEdge[] = [
 ];
 
 const customAINodes: FlowNode[] = [
-  { id: "req", x: 10, y: 148, w: 130, h: 44, label: "Requirements", icon: <Sparkles size={16} />, type: "start" },
-  { id: "design", x: 185, y: 140, w: 115, h: 60, label: "AI Design", icon: <Brain size={16} />, type: "ai" },
-  { id: "build", x: 350, y: 148, w: 120, h: 44, label: "Development", icon: <Code size={16} />, type: "process" },
-  { id: "test", x: 520, y: 148, w: 110, h: 44, label: "Testing", icon: <TestTube2 size={16} />, type: "process" },
-  { id: "deploy", x: 680, y: 148, w: 110, h: 44, label: "Deploy", icon: <Rocket size={16} />, type: "output" },
-  { id: "monitor", x: 680, y: 68, w: 110, h: 44, label: "Monitor", icon: <Activity size={16} />, type: "output" },
-  { id: "iterate", x: 520, y: 68, w: 110, h: 44, label: "Iterate", icon: <RefreshCw size={16} />, type: "process" },
+  // Primary flow
+  { id: "req", x: 10, y: 160, w: 155, h: 48, label: "Client Requirements", icon: <Sparkles size={16} />, type: "start", rotatingSubtext: ["Business automation request", "Custom AI system needed", "Unique workflow requirements", "New automation opportunity"] },
+  { id: "design", x: 215, y: 150, w: 180, h: 68, label: "Design Custom AI System", icon: <Brain size={16} />, type: "ai", subtext: "Architecture tailored to business needs" },
+  { id: "build", x: 450, y: 155, w: 185, h: 58, label: "Build Custom Components", icon: <Code size={16} />, type: "process", rotatingSubtext: ["Develop automation logic", "Create AI workflows", "Configure integrations", "Build custom behaviors"] },
+
+  // Branch A
+  { id: "integrate", x: 700, y: 15, w: 180, h: 44, label: "Connect Business Systems", icon: <Cog size={16} />, type: "output", rotatingSubtext: ["CRM integration", "Calendar integration", "Email integration", "API integrations"] },
+  // Branch B
+  { id: "automate", x: 700, y: 100, w: 150, h: 44, label: "Automate Tasks", icon: <Zap size={16} />, type: "output", rotatingSubtext: ["Task automation", "Workflow automation", "Process automation"] },
+  // Branch C
+  { id: "agents", x: 700, y: 185, w: 155, h: 44, label: "Deploy AI Agents", icon: <Bot size={16} />, type: "output", rotatingSubtext: ["Voice agents", "Chat agents", "Internal assistants"] },
+  // Branch D
+  { id: "actions", x: 700, y: 270, w: 190, h: 44, label: "Execute Automated Actions", icon: <Send size={16} />, type: "output", rotatingSubtext: ["Send emails", "Route requests", "Process data", "Trigger workflows"] },
+
+  // Convergence
+  { id: "done", x: 960, y: 135, w: 210, h: 60, label: "Custom AI System Deployed", icon: <Rocket size={16} />, type: "output", rotatingSubtext: ["Fully operational", "Automating business processes", "Tailored to business needs", "Running continuously"] },
 ];
 
 const customAIEdges: FlowEdge[] = [
-  { id: "c1", d: "M 140 170 L 185 170", duration: 1.8, delay: 0 },
-  { id: "c2", d: "M 300 170 L 350 170", duration: 1.8, delay: 0.7 },
-  { id: "c3", d: "M 470 170 L 520 170", duration: 1.8, delay: 1.4 },
-  { id: "c4", d: "M 630 170 L 680 170", duration: 1.8, delay: 2.1 },
-  { id: "c5", d: "M 790 170 C 810 170 810 90 790 90 L 680 90", duration: 2.5, delay: 3 },
-  { id: "c6", d: "M 520 90 C 490 90 490 148 520 148", duration: 2, delay: 4 },
+  // Primary
+  { id: "c1", d: "M 165 184 L 215 184", duration: 2, delay: 0 },
+  { id: "c2", d: "M 395 184 L 450 184", duration: 2, delay: 0.8 },
+
+  // Branch splits
+  { id: "c3", d: "M 635 170 C 665 170 665 37 700 37", duration: 2.5, delay: 1.8 },
+  { id: "c4", d: "M 635 178 C 665 178 665 122 700 122", duration: 2.2, delay: 2.0 },
+  { id: "c5", d: "M 635 190 C 665 190 665 207 700 207", duration: 2.2, delay: 2.2 },
+  { id: "c6", d: "M 635 198 C 665 198 665 292 700 292", duration: 2.5, delay: 2.4 },
+
+  // Convergence
+  { id: "c7", d: "M 880 37 C 920 37 920 160 960 160", duration: 2.5, delay: 3.2 },
+  { id: "c8", d: "M 850 122 C 905 122 905 163 960 163", duration: 2.5, delay: 3.4 },
+  { id: "c9", d: "M 855 207 C 905 207 905 168 960 168", duration: 2.5, delay: 3.6 },
+  { id: "c10", d: "M 890 292 C 925 292 925 173 960 173", duration: 2.5, delay: 3.8 },
 ];
 
 const chatbotNodes: FlowNode[] = [
@@ -296,7 +314,7 @@ const serviceFlows = [
     icon: <Wrench size={14} />,
     nodes: customAINodes,
     edges: customAIEdges,
-    viewBox: "0 0 900 340",
+    viewBox: "0 0 1200 340",
   },
   {
     id: "chatbot",
