@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { Phone, Workflow, UserCheck, Wrench, MessageSquare, Mail, ArrowRight, Sparkles, Shield, TrendingUp } from "lucide-react";
 import { PremiumTestimonials } from "@/components/ui/premium-testimonials";
+import { LogoMarquee } from "@/components/LogoMarquee";
 import { TubesBackground } from "@/components/ui/neon-flow";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
 import AutomationShowcase from "@/components/automations/AutomationShowcase";
@@ -135,6 +136,13 @@ export default function HomePage() {
             </motion.div>
           </div>
         </TubesBackground>
+      </section>
+
+      {/* Logo Marquee */}
+      <section className="py-10 bg-card border-b border-border">
+        <div className="container mx-auto px-4">
+          <LogoMarquee />
+        </div>
       </section>
 
       {/* Stats */}

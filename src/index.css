@@ -95,4 +95,13 @@
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(135deg, hsl(199 90% 60%), hsl(207 90% 54%), hsl(207 80% 70%));
   }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-33.333%); }
+  }
+
+  .animate-marquee {
+    animation: marquee 25s linear infinite;
+  }
 }
