@@ -302,24 +302,71 @@ const chatbotEdges: FlowEdge[] = [
 ];
 
 const outreachNodes: FlowNode[] = [
-  { id: "list", x: 10, y: 148, w: 130, h: 44, label: "Prospect List", icon: <Target size={16} />, type: "start" },
-  { id: "ai", x: 210, y: 140, w: 140, h: 60, label: "AI Personalize", icon: <Brain size={16} />, type: "ai" },
-  { id: "email", x: 425, y: 38, w: 140, h: 44, label: "Email Campaign", icon: <Mail size={16} />, type: "process" },
-  { id: "sms", x: 425, y: 148, w: 135, h: 44, label: "SMS Outreach", icon: <MessageCircle size={16} />, type: "process" },
-  { id: "calls", x: 425, y: 258, w: 135, h: 44, label: "Call Sequence", icon: <Phone size={16} />, type: "process" },
-  { id: "opens", x: 645, y: 38, w: 130, h: 44, label: "Track Opens", icon: <Eye size={16} />, type: "output" },
-  { id: "replies", x: 645, y: 148, w: 135, h: 44, label: "Track Replies", icon: <BarChart3 size={16} />, type: "output" },
-  { id: "convert", x: 645, y: 258, w: 140, h: 44, label: "Conversions", icon: <CheckCircle size={16} />, type: "output" },
+  // Primary
+  { id: "list", x: 10, y: 200, w: 140, h: 48, label: "Prospect List", icon: <Target size={16} />, type: "start", rotatingSubtext: ["Target audience identified", "Lead list imported", "Prospects segmented", "Outreach list ready"] },
+  { id: "ai", x: 200, y: 190, w: 165, h: 68, label: "AI Personalizes Outreach", icon: <Brain size={16} />, type: "ai", subtext: "Tailors messaging per prospect" },
+
+  // Path A: Email (top)
+  { id: "email", x: 430, y: 10, w: 170, h: 44, label: "Send Personalized Email", icon: <Mail size={16} />, type: "process" },
+  { id: "trackOpens", x: 640, y: -5, w: 120, h: 44, label: "Track Opens", icon: <Eye size={16} />, type: "output" },
+  { id: "trackRepliesA", x: 640, y: 50, w: 125, h: 44, label: "Track Replies", icon: <BarChart3 size={16} />, type: "output" },
+  { id: "newLeadA", x: 810, y: 20, w: 155, h: 44, label: "New Lead Generated", icon: <UserPlus size={16} />, type: "output" },
+
+  // Path B: SMS (upper-mid)
+  { id: "sms", x: 430, y: 120, w: 165, h: 44, label: "Send Personalized SMS", icon: <MessageCircle size={16} />, type: "process" },
+  { id: "trackRepliesB", x: 640, y: 120, w: 125, h: 44, label: "Track Replies", icon: <BarChart3 size={16} />, type: "output" },
+  { id: "convoStarted", x: 810, y: 120, w: 165, h: 44, label: "Conversation Started", icon: <MessageSquare size={16} />, type: "output" },
+
+  // Path C: AI Call (lower-mid)
+  { id: "aiCall", x: 430, y: 230, w: 155, h: 44, label: "AI Voice Outreach", icon: <PhoneCall size={16} />, type: "process" },
+  { id: "callDone", x: 630, y: 215, w: 130, h: 44, label: "Call Completed", icon: <CheckCircle size={16} />, type: "output" },
+  { id: "interest", x: 630, y: 270, w: 140, h: 44, label: "Interest Detected", icon: <Sparkles size={16} />, type: "output" },
+  { id: "qualLead", x: 810, y: 240, w: 140, h: 44, label: "Qualified Lead", icon: <UserCheck size={16} />, type: "output" },
+
+  // Path D: Multi-Step (bottom)
+  { id: "sequence", x: 430, y: 340, w: 185, h: 44, label: "Launch Outreach Sequence", icon: <RefreshCw size={16} />, type: "process", rotatingSubtext: ["Email + SMS sequence", "Multi-touch campaign"] },
+  { id: "followUp", x: 655, y: 330, w: 135, h: 44, label: "Follow-Up Sent", icon: <Send size={16} />, type: "output" },
+  { id: "response", x: 655, y: 385, w: 155, h: 44, label: "Response Received", icon: <Mail size={16} />, type: "output" },
+  { id: "meetingBooked", x: 850, y: 355, w: 140, h: 44, label: "Meeting Booked", icon: <CalendarCheck size={16} />, type: "output" },
+
+  // Convergence
+  { id: "done", x: 1040, y: 190, w: 200, h: 60, label: "New Opportunity Created", icon: <CheckCircle size={16} />, type: "output", rotatingSubtext: ["Lead generated", "Conversation started", "Meeting booked", "Revenue opportunity created"] },
 ];
 
 const outreachEdges: FlowEdge[] = [
-  { id: "o1", d: "M 140 170 L 210 170", duration: 2, delay: 0 },
-  { id: "o2", d: "M 350 170 C 387 170 387 60 425 60", duration: 2.5, delay: 0.8 },
-  { id: "o3", d: "M 350 170 L 425 170", duration: 2, delay: 1.2 },
-  { id: "o4", d: "M 350 170 C 387 170 387 280 425 280", duration: 2.5, delay: 1.6 },
-  { id: "o5", d: "M 565 60 L 645 60", duration: 2, delay: 2.2 },
-  { id: "o6", d: "M 560 170 L 645 170", duration: 2, delay: 2.6 },
-  { id: "o7", d: "M 560 280 L 645 280", duration: 2, delay: 3 },
+  // Primary
+  { id: "o1", d: "M 150 224 L 200 224", duration: 2, delay: 0 },
+
+  // Branch splits
+  { id: "o2", d: "M 365 210 C 395 210 395 32 430 32", duration: 2.5, delay: 1.0, label: "Email", labelX: 398, labelY: 108 },
+  { id: "o3", d: "M 365 218 C 395 218 395 142 430 142", duration: 2.3, delay: 1.2, label: "SMS", labelX: 398, labelY: 178 },
+  { id: "o4", d: "M 365 230 C 395 230 395 252 430 252", duration: 2.3, delay: 1.4, label: "Call", labelX: 398, labelY: 242 },
+  { id: "o5", d: "M 365 240 C 395 240 395 362 430 362", duration: 2.5, delay: 1.6, label: "Sequence", labelX: 393, labelY: 310 },
+
+  // Path A
+  { id: "o6", d: "M 600 32 C 620 32 620 17 640 17", duration: 1.8, delay: 2.2 },
+  { id: "o7", d: "M 600 32 C 620 32 620 72 640 72", duration: 1.8, delay: 2.4 },
+  { id: "o8", d: "M 765 72 C 790 72 790 42 810 42", duration: 1.8, delay: 3.2 },
+
+  // Path B
+  { id: "o9", d: "M 595 142 L 640 142", duration: 1.8, delay: 2.4 },
+  { id: "o10", d: "M 765 142 L 810 142", duration: 1.8, delay: 3.2 },
+
+  // Path C
+  { id: "o11", d: "M 585 252 C 607 252 607 237 630 237", duration: 1.8, delay: 2.6 },
+  { id: "o12", d: "M 585 252 C 607 252 607 292 630 292", duration: 1.8, delay: 2.8 },
+  { id: "o13", d: "M 770 292 C 790 292 790 262 810 262", duration: 1.8, delay: 3.6 },
+
+  // Path D
+  { id: "o14", d: "M 615 362 C 635 362 635 352 655 352", duration: 1.8, delay: 2.8 },
+  { id: "o15", d: "M 615 362 C 635 362 635 407 655 407", duration: 1.8, delay: 3.0 },
+  { id: "o16", d: "M 810 407 C 830 407 830 377 850 377", duration: 1.8, delay: 3.8 },
+
+  // Convergence
+  { id: "o17", d: "M 965 42 C 1000 42 1000 212 1040 212", duration: 2.5, delay: 4.0 },
+  { id: "o18", d: "M 975 142 C 1005 142 1005 216 1040 216", duration: 2.5, delay: 4.2 },
+  { id: "o19", d: "M 950 262 C 995 262 995 222 1040 222", duration: 2.5, delay: 4.4 },
+  { id: "o20", d: "M 990 377 C 1015 377 1015 228 1040 228", duration: 2.8, delay: 4.6 },
 ];
 
 /* ============================
@@ -373,7 +420,7 @@ const serviceFlows = [
     icon: <Mail size={14} />,
     nodes: outreachNodes,
     edges: outreachEdges,
-    viewBox: "0 0 900 340",
+    viewBox: "0 0 1280 450",
   },
 ];
 
