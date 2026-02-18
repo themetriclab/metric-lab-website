@@ -182,7 +182,7 @@ export default function HomePage() {
             custom={0}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4 animate-float">
               Everything You Need to <span className="gradient-text">Automate, Streamline, and Grow</span>
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto">
@@ -213,7 +213,7 @@ export default function HomePage() {
                   <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:glow-blue transition-shadow">
                     <service.icon className="w-6 h-6 text-primary" />
                   </div>
-                  <h3 className="font-heading font-semibold text-xl text-foreground mb-3">{service.title}</h3>
+                  <h3 className="font-heading font-semibold text-xl text-foreground mb-3 animate-float">{service.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed flex-1">{service.description}</p>
                   <Link
                     to="/contact"
@@ -247,7 +247,7 @@ export default function HomePage() {
             custom={0}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4 animate-float">
               See How Your <span className="gradient-text">Automation Could Work</span>
             </h2>
             <p className="text-muted-foreground max-w-xl mx-auto">
@@ -276,7 +276,7 @@ export default function HomePage() {
             custom={0}
           >
             <Shield className="w-12 h-12 text-primary mx-auto mb-6" />
-            <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4 animate-float">
               Transform Your Business with <span className="gradient-text">Proven AI Automation</span>
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
