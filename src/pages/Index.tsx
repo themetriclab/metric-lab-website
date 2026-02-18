@@ -1,7 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
-import { Phone, Workflow, UserCheck, Wrench, MessageSquare, Mail, ArrowRight, Sparkles, Shield, TrendingUp } from "lucide-react";
+import { Phone, Workflow, UserCheck, Wrench, MessageSquare, Mail, ArrowRight, Sparkles, Shield, TrendingUp, Star } from "lucide-react";
 import { TubesBackground } from "@/components/ui/neon-flow";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
 import AutomationShowcase from "@/components/automations/AutomationShowcase";
@@ -64,6 +64,27 @@ const services = [
     title: "AI-Powered Lead Outreach",
     description: "Automate your email and text outreach using AI-driven messages that contact prospects instantly, personalize every interaction, and follow up automatically — nurturing warm leads without manual effort.",
     cta: "Explore Outreach",
+  },
+];
+
+const reviews = [
+  {
+    name: "James Harrington",
+    business: "Harrington Plumbing & Heating",
+    review: "We were losing calls left and right during busy seasons. Since The Metric Lab set up our AI receptionist, every single call gets answered and leads go straight into our system. We've booked 30% more jobs without hiring anyone new.",
+    initials: "JH",
+  },
+  {
+    name: "Sarah Mitchell",
+    business: "Mitchell Electrical Services",
+    review: "The automated follow-ups and lead intake have been a game changer. Before, we'd forget to chase up quotes — now the AI handles it all. Our close rate has nearly doubled and the team can focus on the actual work.",
+    initials: "SM",
+  },
+  {
+    name: "Dan Cooper",
+    business: "Cooper Roofing & Exteriors",
+    review: "I was skeptical about AI, but these guys built something completely tailored to how we operate. From the chatbot on our website to the automated scheduling, it just works. Best investment we've made this year.",
+    initials: "DC",
   },
 ];
 
@@ -217,6 +238,60 @@ export default function HomePage() {
       </section>
 
       {/* Automation Flows Showcase */}
+
+      {/* Reviews */}
+      <section className="py-24 bg-background border-t border-border">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
+              What Our <span className="gradient-text">Clients Say</span>
+            </h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              Real results from real businesses we've helped automate.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            {reviews.map((review, i) => (
+              <motion.div
+                key={review.name}
+                custom={i + 1}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUp}
+                className="glass-card rounded-xl p-8 flex flex-col"
+              >
+                <div className="flex gap-1 mb-4">
+                  {[...Array(5)].map((_, s) => (
+                    <Star key={s} className="w-5 h-5 fill-primary text-primary" />
+                  ))}
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed flex-1 mb-6">
+                  "{review.review}"
+                </p>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-sm font-heading font-semibold text-primary">
+                    {review.initials}
+                  </div>
+                  <div>
+                    <p className="text-sm font-heading font-semibold text-foreground">{review.name}</p>
+                    <p className="text-xs text-muted-foreground">{review.business}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="py-24 bg-card border-t border-border">
         <div className="container mx-auto px-4">
           <motion.div
