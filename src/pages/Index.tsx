@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Phone, Workflow, UserCheck, Wrench, MessageSquare, Mail, ArrowRight, Sparkles, Shield, TrendingUp } from "lucide-react";
 import { TubesBackground } from "@/components/ui/neon-flow";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
+import AutomationShowcase from "@/components/automations/AutomationShowcase";
 
 function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -215,7 +216,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Our Service / CTA */}
+      {/* Automation Flows Showcase */}
+      <section className="py-24 bg-card border-t border-border">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="text-center mb-12"
+          >
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4">
+              See How Our <span className="gradient-text">Automations Work</span>
+            </h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              Explore the visual flow of each AI-powered automation — from trigger to result.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={1}
+          >
+            <AutomationShowcase />
+          </motion.div>
+        </div>
+      </section>
       <section className="py-24 bg-card border-t border-border">
         <div className="container mx-auto px-4 text-center">
           <motion.div
