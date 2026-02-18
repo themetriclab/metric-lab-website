@@ -396,7 +396,7 @@ const serviceFlows = [
     icon: <UserCheck size={14} />,
     nodes: leadIntakeNodes,
     edges: leadIntakeEdges,
-    viewBox: "0 0 1290 400",
+    viewBox: "-10 -25 1310 430",
   },
   {
     id: "custom",
@@ -412,7 +412,7 @@ const serviceFlows = [
     icon: <MessageSquare size={14} />,
     nodes: chatbotNodes,
     edges: chatbotEdges,
-    viewBox: "0 0 1260 410",
+    viewBox: "-10 -20 1280 430",
   },
   {
     id: "outreach",
@@ -420,7 +420,7 @@ const serviceFlows = [
     icon: <Mail size={14} />,
     nodes: outreachNodes,
     edges: outreachEdges,
-    viewBox: "0 0 1280 450",
+    viewBox: "-10 -20 1300 470",
   },
 ];
 
