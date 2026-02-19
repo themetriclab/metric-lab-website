@@ -8,6 +8,7 @@ import { TubesBackground } from "@/components/ui/neon-flow";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
 import AutomationShowcase from "@/components/automations/AutomationShowcase";
 import { AuroraBackground } from "@/components/ui/aurora-background";
+import { GradientButton } from "@/components/ui/gradient-button";
 
 function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -122,18 +123,16 @@ export default function HomePage() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-heading font-semibold hover:opacity-90 transition-opacity glow-blue"
-                >
-                  Explore AI Solutions <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/about"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg glass-card text-foreground font-heading font-medium hover:border-primary/50 transition-colors"
-                >
-                  Learn More
-                </Link>
+                <GradientButton asChild>
+                  <Link to="/contact" className="gap-2">
+                    Explore AI Solutions <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </GradientButton>
+                <GradientButton variant="variant" asChild>
+                  <Link to="/about" className="gap-2">
+                    Learn More
+                  </Link>
+                </GradientButton>
               </div>
             </motion.div>
           </div>
@@ -282,12 +281,11 @@ export default function HomePage() {
             <p className="text-muted-foreground max-w-2xl mx-auto mb-8">
               Our service is designed to help your business save time, reduce costs, and operate more efficiently using advanced AI automations. From workflow design to full system setup and ongoing optimization, we handle everything — so you can focus on running and growing your business.
             </p>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-heading font-semibold hover:opacity-90 transition-opacity glow-blue"
-            >
-              Contact Us <ArrowRight className="w-4 h-4" />
-            </Link>
+            <GradientButton asChild>
+              <Link to="/contact" className="gap-2">
+                Contact Us <ArrowRight className="w-4 h-4" />
+              </Link>
+            </GradientButton>
           </motion.div>
         </div>
       </section>
