@@ -39,7 +39,7 @@ export function TubesBackground({
           tubes: {
             colors: ["#1a237e", "#00897b", "#0d47a1", "#00bfa5"],
             lights: {
-              intensity: 100,
+              intensity: 150,
               colors: ["#1565c0", "#00897b", "#283593", "#00bcd4", "#2e7d32"]
             }
           }
