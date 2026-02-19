@@ -2,6 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { GradientButton } from "@/components/ui/gradient-button";
 import logo from "@/assets/logo.png";
 
 const navItems = [
@@ -35,12 +36,9 @@ export default function Navbar() {
               {item.label}
             </Link>
           ))}
-          <Link
-            to="/contact"
-            className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity glow-blue"
-          >
-            Get Started
-          </Link>
+          <GradientButton asChild className="min-w-0 px-5 py-2 text-sm">
+            <Link to="/contact">Get Started</Link>
+          </GradientButton>
         </div>
 
         {/* Mobile toggle */}
