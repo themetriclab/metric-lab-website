@@ -37,10 +37,10 @@ export function TubesBackground({
 
         const app = TubesCursor(canvasRef.current, {
           tubes: {
-            colors: ["#00c853", "#00bfa5", "#2979ff"],
+            colors: ["#1a237e", "#00695c", "#0d47a1"],
             lights: {
-              intensity: 200,
-              colors: ["#69f0ae", "#00e5ff", "#40c4ff", "#1de9b6"]
+              intensity: 80,
+              colors: ["#1565c0", "#00897b", "#283593", "#004d40"]
             }
           }
         });
