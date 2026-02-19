@@ -1,17 +1,17 @@
 import { Calendar, Mail, CreditCard, Phone, Zap, Globe, BarChart3, MessageSquare, Send, Users, CalendarCheck } from "lucide-react";
 
 const integrations = [
-  { name: "Google Calendar", icon: <Calendar className="w-7 h-7" /> },
-  { name: "Gmail", icon: <Mail className="w-7 h-7" /> },
-  { name: "Stripe", icon: <CreditCard className="w-7 h-7" /> },
-  { name: "Twilio", icon: <Phone className="w-7 h-7" /> },
-  { name: "Zapier", icon: <Zap className="w-7 h-7" /> },
-  { name: "Outlook", icon: <Send className="w-7 h-7" /> },
-  { name: "WordPress", icon: <Globe className="w-7 h-7" /> },
-  { name: "GoHighLevel", icon: <BarChart3 className="w-7 h-7" /> },
-  { name: "Slack", icon: <MessageSquare className="w-7 h-7" /> },
-  { name: "HubSpot", icon: <Users className="w-7 h-7" /> },
-  { name: "Cal.com", icon: <CalendarCheck className="w-7 h-7" /> },
+  { name: "Google Calendar", icon: <Calendar className="w-6 h-6" /> },
+  { name: "Gmail", icon: <Mail className="w-6 h-6" /> },
+  { name: "Stripe", icon: <CreditCard className="w-6 h-6" /> },
+  { name: "Twilio", icon: <Phone className="w-6 h-6" /> },
+  { name: "Zapier", icon: <Zap className="w-6 h-6" /> },
+  { name: "Outlook", icon: <Send className="w-6 h-6" /> },
+  { name: "WordPress", icon: <Globe className="w-6 h-6" /> },
+  { name: "GoHighLevel", icon: <BarChart3 className="w-6 h-6" /> },
+  { name: "Slack", icon: <MessageSquare className="w-6 h-6" /> },
+  { name: "HubSpot", icon: <Users className="w-6 h-6" /> },
+  { name: "Cal.com", icon: <CalendarCheck className="w-6 h-6" /> },
 ];
 
 export function LogoMarquee() {

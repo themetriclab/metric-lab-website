@@ -139,6 +139,9 @@
 
   .animate-marquee {
     animation: marquee 10s linear infinite;
+    will-change: transform;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
   }
 
   @keyframes rotateSubtext {
