@@ -1,17 +1,17 @@
 import { Calendar, Mail, CreditCard, Phone, Zap, Globe, BarChart3, MessageSquare, Send, Users, CalendarCheck } from "lucide-react";
 
 const integrations = [
-  { name: "Google Calendar", icon: <Calendar className="w-5 h-5" /> },
-  { name: "Gmail", icon: <Mail className="w-5 h-5" /> },
-  { name: "Stripe", icon: <CreditCard className="w-5 h-5" /> },
-  { name: "Twilio", icon: <Phone className="w-5 h-5" /> },
-  { name: "Zapier", icon: <Zap className="w-5 h-5" /> },
-  { name: "Outlook", icon: <Send className="w-5 h-5" /> },
-  { name: "WordPress", icon: <Globe className="w-5 h-5" /> },
-  { name: "GoHighLevel", icon: <BarChart3 className="w-5 h-5" /> },
-  { name: "Slack", icon: <MessageSquare className="w-5 h-5" /> },
-  { name: "HubSpot", icon: <Users className="w-5 h-5" /> },
-  { name: "Cal.com", icon: <CalendarCheck className="w-5 h-5" /> },
+  { name: "Google Calendar", icon: <Calendar className="w-7 h-7" /> },
+  { name: "Gmail", icon: <Mail className="w-7 h-7" /> },
+  { name: "Stripe", icon: <CreditCard className="w-7 h-7" /> },
+  { name: "Twilio", icon: <Phone className="w-7 h-7" /> },
+  { name: "Zapier", icon: <Zap className="w-7 h-7" /> },
+  { name: "Outlook", icon: <Send className="w-7 h-7" /> },
+  { name: "WordPress", icon: <Globe className="w-7 h-7" /> },
+  { name: "GoHighLevel", icon: <BarChart3 className="w-7 h-7" /> },
+  { name: "Slack", icon: <MessageSquare className="w-7 h-7" /> },
+  { name: "HubSpot", icon: <Users className="w-7 h-7" /> },
+  { name: "Cal.com", icon: <CalendarCheck className="w-7 h-7" /> },
 ];
 
 export function LogoMarquee() {
@@ -26,7 +26,7 @@ export function LogoMarquee() {
         <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-card to-transparent z-10 pointer-events-none" />
 
         <div className="flex animate-marquee">
-          {[...integrations, ...integrations, ...integrations].map((item, i) => (
+          {[...integrations, ...integrations, ...integrations, ...integrations].map((item, i) => (
             <div
               key={`${item.name}-${i}`}
               className="group flex items-center gap-2.5 px-7 shrink-0 transition-all duration-300"
@@ -34,7 +34,7 @@ export function LogoMarquee() {
               <span className="marquee-icon-glow">
                 {item.icon}
               </span>
-              <span className="text-sm font-semibold whitespace-nowrap marquee-text-gradient">
+              <span className="text-base font-semibold whitespace-nowrap marquee-text-gradient">
                 {item.name}
               </span>
             </div>
