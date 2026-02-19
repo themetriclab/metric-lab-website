@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Mail, MapPin, Send, Phone } from "lucide-react";
 import { useState } from "react";
+import { GradientButton } from "@/components/ui/gradient-button";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -127,12 +128,9 @@ export default function ContactPage() {
                       <option value="exploring">Just exploring options</option>
                     </select>
                   </div>
-                  <button
-                    type="submit"
-                    className="w-full px-8 py-4 rounded-lg bg-primary text-primary-foreground font-heading font-semibold hover:opacity-90 transition-opacity glow-blue flex items-center justify-center gap-2"
-                  >
+                  <GradientButton type="submit" className="w-full gap-2">
                     Submit <Send className="w-4 h-4" />
-                  </button>
+                  </GradientButton>
                 </form>
               )}
             </motion.div>

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Target, Lightbulb, Users, Award, ArrowRight, Clock, Zap, Shield } from "lucide-react";
+import { GradientButton } from "@/components/ui/gradient-button";
 
 const values = [
   { icon: Clock, title: "24/7 Availability", description: "Our AI solutions work around the clock — answering calls, capturing leads, and running workflows while you sleep." },
@@ -128,12 +129,11 @@ export default function AboutPage() {
             <p className="text-muted-foreground max-w-xl mx-auto mb-8">
               Fill out our quick intake form so we can understand your goals, challenges, and current processes — then we'll design a customized automation strategy that delivers real results.
             </p>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-heading font-semibold hover:opacity-90 transition-opacity glow-blue"
-            >
-              Contact Us <ArrowRight className="w-4 h-4" />
-            </Link>
+            <GradientButton asChild>
+              <Link to="/contact" className="gap-2">
+                Contact Us <ArrowRight className="w-4 h-4" />
+              </Link>
+            </GradientButton>
           </motion.div>
         </div>
       </section>
