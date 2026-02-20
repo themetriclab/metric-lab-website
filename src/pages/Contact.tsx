@@ -1,14 +1,65 @@
 import { motion } from "framer-motion";
-import { Mail, MapPin, Send, Phone } from "lucide-react";
+import { Mail, Send, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { GradientButton } from "@/components/ui/gradient-button";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+
+const automationOptions = [
+  "AI receptionist / call handling",
+  "Email & text automation",
+  "Workflow automation (bookings, reminders, follow-ups)",
+  "Lead intake automation",
+  "AI website chatbot",
+  "Something custom",
+];
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [fullName, setFullName] = useState("");
+  const [businessName, setBusinessName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [selectedAutomations, setSelectedAutomations] = useState<string[]>([]);
+  const [challenge, setChallenge] = useState("");
+  const [outcome, setOutcome] = useState("");
+  const [timeline, setTimeline] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const toggleAutomation = (option: string) => {
+    setSelectedAutomations((prev) =>
+      prev.includes(option) ? prev.filter((a) => a !== option) : [...prev, option]
+    );
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setLoading(true);
+
+    try {
+      const { data, error } = await supabase.functions.invoke("send-contact-email", {
+        body: {
+          fullName,
+          businessName,
+          email,
+          phone,
+          automations: selectedAutomations,
+          challenge,
+          outcome,
+          timeline,
+        },
+      });
+
+      if (error) throw error;
+
+      setSubmitted(true);
+      toast.success("Message sent successfully!");
+    } catch (err: any) {
+      console.error("Submit error:", err);
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -52,6 +103,8 @@ export default function ContactPage() {
                       <input
                         type="text"
                         required
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
                         className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition"
                         placeholder="Your full name"
                       />
@@ -60,6 +113,8 @@ export default function ContactPage() {
                       <label className="block text-sm font-medium text-foreground mb-2">Business Name</label>
                       <input
                         type="text"
+                        value={businessName}
+                        onChange={(e) => setBusinessName(e.target.value)}
                         className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition"
                         placeholder="Optional"
                       />
@@ -71,6 +126,8 @@ export default function ContactPage() {
                       <input
                         type="email"
                         required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                         className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition"
                         placeholder="you@company.com"
                       />
@@ -80,6 +137,8 @@ export default function ContactPage() {
                       <input
                         type="tel"
                         required
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
                         className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition"
                         placeholder="Your phone number"
                       />
@@ -88,16 +147,14 @@ export default function ContactPage() {
                   <div>
                     <label className="block text-sm font-medium text-foreground mb-2">What type of automations are you interested in? *</label>
                     <div className="space-y-2">
-                      {[
-                        "AI receptionist / call handling",
-                        "Email & text automation",
-                        "Workflow automation (bookings, reminders, follow-ups)",
-                        "Lead intake automation",
-                        "AI website chatbot",
-                        "Something custom",
-                      ].map((option) => (
+                      {automationOptions.map((option) => (
                         <label key={option} className="flex items-center gap-3 text-sm text-muted-foreground cursor-pointer">
-                          <input type="checkbox" className="rounded border-border bg-muted text-primary focus:ring-primary/50" />
+                          <input
+                            type="checkbox"
+                            checked={selectedAutomations.includes(option)}
+                            onChange={() => toggleAutomation(option)}
+                            className="rounded border-border bg-muted text-primary focus:ring-primary/50"
+                          />
                           <span>{option}</span>
                         </label>
                       ))}
@@ -107,6 +164,8 @@ export default function ContactPage() {
                     <label className="block text-sm font-medium text-foreground mb-2">What is your biggest challenge right now?</label>
                     <textarea
                       rows={3}
+                      value={challenge}
+                      onChange={(e) => setChallenge(e.target.value)}
                       className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition resize-none"
                       placeholder="e.g. missed calls, slow response times, too much manual work..."
                     />
@@ -115,21 +174,28 @@ export default function ContactPage() {
                     <label className="block text-sm font-medium text-foreground mb-2">Briefly describe the outcome you're hoping for</label>
                     <textarea
                       rows={3}
+                      value={outcome}
+                      onChange={(e) => setOutcome(e.target.value)}
                       className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition resize-none"
                       placeholder="e.g. book more appointments, reduce workload, streamline communication..."
                     />
                   </div>
                   <div>
                     <label className="block text-sm font-medium text-foreground mb-2">How soon are you looking to get started?</label>
-                    <select className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition">
+                    <select
+                      value={timeline}
+                      onChange={(e) => setTimeline(e.target.value)}
+                      className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition"
+                    >
                       <option value="">Select a timeline</option>
-                      <option value="1-3-weeks">Within 1–3 weeks</option>
-                      <option value="2-months">Within 2 months</option>
-                      <option value="exploring">Just exploring options</option>
+                      <option value="Within 1–3 weeks">Within 1–3 weeks</option>
+                      <option value="Within 2 months">Within 2 months</option>
+                      <option value="Just exploring options">Just exploring options</option>
                     </select>
                   </div>
-                  <GradientButton type="submit" className="w-full gap-2">
-                    Submit <Send className="w-4 h-4" />
+                  <GradientButton type="submit" className="w-full gap-2" disabled={loading}>
+                    {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                    {loading ? "Sending..." : "Submit"}
                   </GradientButton>
                 </form>
               )}
