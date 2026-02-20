@@ -55,7 +55,7 @@ serve(async (req) => {
         Authorization: `Bearer ${RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Contact Form <onboarding@resend.dev>",
+        from: "Contact Form <contact@themetriclab.com>",
         to: ["themetriclab@gmail.com"],
         subject: `New Lead: ${formData.fullName}${formData.businessName ? ` - ${formData.businessName}` : ""}`,
         html: emailHtml,
