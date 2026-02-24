@@ -1,0 +1,23 @@
+# The Metric Lab
+
+## About
+The Metric Lab is an AI automation company that helps businesses save time, reduce costs, and operate more efficiently using custom-built AI systems.
+
+## Services
+- AI Receptionist & Call Handling: 24/7 AI-powered call answering, appointment booking, lead qualification, and spam blocking.
+- Workflow Automation: Automated scheduling, reminders, follow-ups, payments, onboarding, and internal alerts.
+- Lead Intake Automation: Instant lead capture with automated intake sent to CRM, email, phone, or booking systems.
+- Custom AI Builds: Fully tailored AI systems for internal operations, client communication, and complex multi-step processes.
+- AI Website Chatbot: Smart 24/7 chatbot that answers questions, qualifies leads, and books appointments.
+- AI-Powered Lead Outreach: Automated email and text outreach with personalized AI-driven messaging.
+
+## Contact
+- Email: themetriclab@gmail.com
+- Website: https://themetriclab.ca
+- Contact Form: https://themetriclab.ca/contact
+
+## Pages
+- Home: https://themetriclab.ca/
+- About: https://themetriclab.ca/about
+- Blog: https://themetriclab.ca/blog
+- Contact: https://themetriclab.ca/contact
