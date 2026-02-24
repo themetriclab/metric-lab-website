@@ -238,6 +238,19 @@ export default function ContactPage() {
                   Our AI systems work around the clock. Fill out the form and we'll get back to you as soon as possible with a plan tailored to your business.
                 </p>
               </div>
+
+              <div className="glass-card rounded-xl p-6">
+                <h4 className="font-heading font-semibold text-foreground mb-3">Why Work With Us?</h4>
+                <p className="text-sm text-muted-foreground mb-3">
+                  At The Metric Lab, we specialize in building custom AI automation systems that transform how businesses operate. Whether you're a local service company dealing with missed calls, a growing enterprise drowning in manual tasks, or a team looking to streamline lead management — we've got you covered.
+                </p>
+                <p className="text-sm text-muted-foreground mb-3">
+                  We've automated over 50 workflows across more than 10 industries, saving our clients thousands of hours. Our solutions include AI receptionists that answer calls 24/7, workflow automations that handle scheduling and follow-ups, intelligent chatbots that qualify leads on your website, and AI-powered outreach campaigns that nurture prospects automatically.
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  Every system we build is tailored to your specific business needs, integrated with your existing tools, and designed to deliver measurable results from day one. No cookie-cutter templates — just smart, reliable automation that works while you sleep.
+                </p>
+              </div>
             </motion.div>
           </div>
         </div>
