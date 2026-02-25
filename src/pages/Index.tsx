@@ -10,6 +10,7 @@ import AutomationShowcase from "@/components/automations/AutomationShowcase";
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import { GradientButton } from "@/components/ui/gradient-button";
 import AIAdoptionChart from "@/components/AIAdoptionChart";
+import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 
 function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -202,8 +203,9 @@ export default function HomePage() {
       </section>
 
       {/* Services */}
-      <section className="relative z-10 py-24 bg-background/80 backdrop-blur-sm">
-        <div className="container mx-auto px-4">
+      <section className="relative z-10 py-24 bg-background/80 backdrop-blur-sm overflow-hidden">
+        <AISwarmBackground />
+        <div className="container mx-auto px-4 relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
