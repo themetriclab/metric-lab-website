@@ -1,45 +1,97 @@
 import { Link } from "react-router-dom";
+import { Mail, Phone, MapPin } from "lucide-react";
 import logo from "@/assets/logo.png";
+import { TextHoverEffect, FooterBackgroundGradient } from "@/components/ui/hover-footer";
 
 export default function Footer() {
+  const footerLinks = [
+    {
+      title: "Pages",
+      links: [
+        { label: "Home", href: "/" },
+        { label: "About", href: "/about" },
+        { label: "Blog", href: "/blog" },
+        { label: "Contact", href: "/contact" },
+      ],
+    },
+    {
+      title: "Services",
+      links: [
+        { label: "AI Receptionist", href: "/contact" },
+        { label: "Workflow Automation", href: "/contact" },
+        { label: "Lead Intake", href: "/contact" },
+        { label: "Custom AI Builds", href: "/contact" },
+        { label: "AI Chatbot", href: "/contact" },
+        { label: "Lead Outreach", href: "/contact" },
+      ],
+    },
+  ];
+
+  const contactInfo = [
+    {
+      icon: <Mail size={18} className="text-primary" />,
+      text: "themetriclab@gmail.com",
+      href: "mailto:themetriclab@gmail.com",
+    },
+    {
+      icon: <MapPin size={18} className="text-primary" />,
+      text: "Canada",
+    },
+  ];
+
   return (
-    <footer className="border-t border-border bg-card">
-      <div className="container mx-auto px-4 py-12">
+    <footer className="relative border-t border-border bg-card overflow-hidden">
+      <div className="relative z-10 container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="md:col-span-2">
+          {/* Brand */}
+          <div>
             <div className="flex items-center gap-2 mb-4">
               <img src={logo} alt="The Metric Lab" className="h-12 w-auto" />
             </div>
-            <p className="text-muted-foreground text-sm max-w-md">
+            <p className="text-sm text-muted-foreground max-w-xs">
               AI automations that work while you sleep. We help businesses save time, reduce costs, and operate more efficiently using custom-built AI systems.
             </p>
           </div>
 
-          <div>
-            <h4 className="font-heading font-semibold text-foreground mb-4">Pages</h4>
-            <div className="flex flex-col gap-2">
-              {["Home", "About", "Blog", "Contact"].map((item) => (
-                <Link
-                  key={item}
-                  to={item === "Home" ? "/" : `/${item.toLowerCase()}`}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
-                >
-                  {item}
-                </Link>
-              ))}
+          {/* Link sections */}
+          {footerLinks.map((section) => (
+            <div key={section.title}>
+              <h4 className="font-heading font-semibold text-foreground mb-4">{section.title}</h4>
+              <div className="flex flex-col gap-2">
+                {section.links.map((link) => (
+                  <Link
+                    key={link.label}
+                    to={link.href}
+                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
+          ))}
 
+          {/* Contact */}
           <div>
-            <h4 className="font-heading font-semibold text-foreground mb-4">Services</h4>
-            <div className="flex flex-col gap-2">
-              {["AI Receptionist", "Workflow Automation", "Lead Intake", "Custom AI Builds", "AI Chatbot", "Lead Outreach"].map((item) => (
-                <span key={item} className="text-sm text-muted-foreground">{item}</span>
+            <h4 className="font-heading font-semibold text-foreground mb-4">Contact Us</h4>
+            <div className="flex flex-col gap-3">
+              {contactInfo.map((item, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  {item.icon}
+                  {item.href ? (
+                    <a href={item.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                      {item.text}
+                    </a>
+                  ) : (
+                    <span className="text-sm text-muted-foreground">{item.text}</span>
+                  )}
+                </div>
               ))}
             </div>
           </div>
         </div>
 
+        {/* Divider */}
         <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} The Metric Lab. All rights reserved.
@@ -49,6 +101,13 @@ export default function Footer() {
           </p>
         </div>
       </div>
+
+      {/* Text hover effect */}
+      <div className="relative z-10 h-[12rem] flex items-center justify-center -mt-4">
+        <TextHoverEffect text="METRIC LAB" />
+      </div>
+
+      <FooterBackgroundGradient />
     </footer>
   );
 }
