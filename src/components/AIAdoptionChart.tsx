@@ -74,43 +74,42 @@ export default function AIAdoptionChart() {
 
   return (
     <div ref={ref}>
-      <AnimatedCard className="max-w-4xl mx-auto">
-        <CardVisual className="h-[400px] p-4 pt-6">
-          {/* Gradient overlays */}
-          <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent pointer-events-none z-10 rounded-xl" />
-          <div className="absolute top-0 left-0 w-32 h-32 bg-primary/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-0 w-40 h-40 bg-accent/5 rounded-full blur-3xl" />
+      <AnimatedCard className="max-w-5xl mx-auto">
+        <CardVisual className="h-[450px] p-6 pt-8">
+          {/* Ambient glow */}
+          <div className="absolute top-0 left-0 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 right-0 w-56 h-56 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
 
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={visibleData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="aiGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(207, 90%, 54%)" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="hsl(207, 90%, 54%)" stopOpacity={0} />
+                  <stop offset="5%" stopColor="hsl(207, 90%, 54%)" stopOpacity={0.4} />
+                  <stop offset="95%" stopColor="hsl(207, 90%, 54%)" stopOpacity={0.05} />
                 </linearGradient>
                 <linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(199, 90%, 60%)" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="hsl(199, 90%, 60%)" stopOpacity={0} />
+                  <stop offset="5%" stopColor="hsl(160, 80%, 50%)" stopOpacity={0.4} />
+                  <stop offset="95%" stopColor="hsl(160, 80%, 50%)" stopOpacity={0.05} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="hsl(215, 15%, 18%)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="hsl(215, 15%, 22%)" />
               <XAxis
                 dataKey="year"
-                stroke="hsl(215, 10%, 55%)"
-                tick={{ fill: "hsl(215, 10%, 55%)", fontSize: 12 }}
+                stroke="hsl(215, 10%, 65%)"
+                tick={{ fill: "hsl(215, 10%, 65%)", fontSize: 13, fontWeight: 500 }}
               />
               <YAxis
                 yAxisId="left"
-                stroke="hsl(215, 10%, 55%)"
-                tick={{ fill: "hsl(215, 10%, 55%)", fontSize: 12 }}
+                stroke="hsl(215, 10%, 65%)"
+                tick={{ fill: "hsl(215, 10%, 65%)", fontSize: 13, fontWeight: 500 }}
                 tickFormatter={(v) => `${v}%`}
                 domain={[0, 80]}
               />
               <YAxis
                 yAxisId="right"
                 orientation="right"
-                stroke="hsl(215, 10%, 55%)"
-                tick={{ fill: "hsl(215, 10%, 55%)", fontSize: 12 }}
+                stroke="hsl(215, 10%, 65%)"
+                tick={{ fill: "hsl(215, 10%, 65%)", fontSize: 13, fontWeight: 500 }}
                 domain={[80, 240]}
               />
               <Tooltip content={<CustomTooltip />} />
@@ -122,11 +121,11 @@ export default function AIAdoptionChart() {
                 type="monotone"
                 dataKey="aiAdoption"
                 name="AI Adoption"
-                stroke="hsl(207, 90%, 54%)"
-                strokeWidth={2.5}
+                stroke="hsl(207, 90%, 60%)"
+                strokeWidth={3}
                 fill="url(#aiGradient)"
-                dot={{ fill: "hsl(207, 90%, 54%)", strokeWidth: 0, r: 4 }}
-                activeDot={{ r: 6, fill: "hsl(207, 90%, 54%)" }}
+                dot={{ fill: "hsl(207, 90%, 60%)", strokeWidth: 2, stroke: "hsl(207, 90%, 75%)", r: 5 }}
+                activeDot={{ r: 7, fill: "hsl(207, 90%, 60%)", stroke: "hsl(207, 90%, 80%)", strokeWidth: 2 }}
                 animationDuration={800}
               />
               <Area
@@ -134,11 +133,11 @@ export default function AIAdoptionChart() {
                 type="monotone"
                 dataKey="revenue"
                 name="Revenue Index"
-                stroke="hsl(199, 90%, 60%)"
-                strokeWidth={2.5}
+                stroke="hsl(160, 80%, 50%)"
+                strokeWidth={3}
                 fill="url(#revenueGradient)"
-                dot={{ fill: "hsl(199, 90%, 60%)", strokeWidth: 0, r: 4 }}
-                activeDot={{ r: 6, fill: "hsl(199, 90%, 60%)" }}
+                dot={{ fill: "hsl(160, 80%, 50%)", strokeWidth: 2, stroke: "hsl(160, 80%, 70%)", r: 5 }}
+                activeDot={{ r: 7, fill: "hsl(160, 80%, 50%)", stroke: "hsl(160, 80%, 70%)", strokeWidth: 2 }}
                 animationDuration={800}
               />
             </AreaChart>
@@ -155,7 +154,7 @@ export default function AIAdoptionChart() {
               <span className="text-xs text-muted-foreground">AI Adoption Rate (%)</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-accent" />
+              <div className="w-3 h-3 rounded-full" style={{ background: "hsl(160, 80%, 50%)" }} />
               <span className="text-xs text-muted-foreground">Revenue Index (2018 = 100)</span>
             </div>
           </div>
