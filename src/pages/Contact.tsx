@@ -4,7 +4,7 @@ import { useState } from "react";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import PathAnimation from "@/components/ui/svg-path-drawing-text-animation";
+
 
 const automationOptions = [
   "AI receptionist / call handling",
@@ -73,7 +73,9 @@ export default function ContactPage() {
             transition={{ duration: 0.6 }}
             className="max-w-3xl mb-16"
           >
-            <PathAnimation text="Contact Us" />
+            <h1 className="text-5xl md:text-6xl font-heading font-bold text-foreground mb-6">
+              <span className="gradient-text">Contact Us</span>
+            </h1>
             <p className="text-xl text-muted-foreground">
               Fill out the form below so we can understand your needs and suggest the best automations for your business.
             </p>

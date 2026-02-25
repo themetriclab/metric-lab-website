@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Target, Lightbulb, Users, Award, ArrowRight, Clock, Zap, Shield } from "lucide-react";
 import { GradientButton } from "@/components/ui/gradient-button";
-import PathAnimation from "@/components/ui/svg-path-drawing-text-animation";
 
 const values = [
   { icon: Clock, title: "24/7 Availability", description: "Our AI solutions work around the clock — answering calls, capturing leads, and running workflows while you sleep." },
@@ -31,7 +30,9 @@ export default function AboutPage() {
             transition={{ duration: 0.6 }}
             className="max-w-3xl"
           >
-            <PathAnimation text="About The Metric Lab" />
+            <h1 className="text-5xl md:text-6xl font-heading font-bold text-foreground mb-6">
+              About <span className="gradient-text">The Metric Lab</span>
+            </h1>
             <p className="text-xl text-muted-foreground leading-relaxed">
               We're an AI automation company that helps businesses save time, reduce costs, and scale operations using custom-built AI systems. From AI receptionists to full workflow automation — we handle it all so you can focus on growth.
             </p>

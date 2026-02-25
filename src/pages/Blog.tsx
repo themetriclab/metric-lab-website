@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Calendar, Clock } from "lucide-react";
-import PathAnimation from "@/components/ui/svg-path-drawing-text-animation";
+
 
 const posts = [
   {
@@ -72,7 +72,9 @@ export default function BlogPage() {
             transition={{ duration: 0.6 }}
             className="max-w-3xl mb-16"
           >
-            <PathAnimation text="Blog" />
+            <h1 className="text-5xl md:text-6xl font-heading font-bold text-foreground mb-6">
+              <span className="gradient-text">Blog</span>
+            </h1>
             <p className="text-xl text-muted-foreground">
               Insights on AI automation, workflow optimization, and strategies to help your business grow.
             </p>
