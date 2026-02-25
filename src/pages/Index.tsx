@@ -9,6 +9,7 @@ import { GlowingEffect } from "@/components/ui/glowing-effect";
 import AutomationShowcase from "@/components/automations/AutomationShowcase";
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import { GradientButton } from "@/components/ui/gradient-button";
+import AIAdoptionChart from "@/components/AIAdoptionChart";
 
 function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -167,6 +168,36 @@ export default function HomePage() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* AI Adoption Chart */}
+      <section className="relative z-10 py-24 bg-background/80 backdrop-blur-sm border-t border-border">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={0}
+            className="text-center mb-12"
+          >
+            <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-4 animate-float">
+              The Rise of <span className="gradient-text">AI in Local Business</span>
+            </h2>
+            <p className="text-muted-foreground max-w-xl mx-auto">
+              The data speaks for itself — businesses adopting AI are growing faster than ever.
+            </p>
+          </motion.div>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={1}
+          >
+            <AIAdoptionChart />
+          </motion.div>
         </div>
       </section>
 
