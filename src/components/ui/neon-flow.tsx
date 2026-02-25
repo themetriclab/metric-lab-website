@@ -70,11 +70,9 @@ export function TubesBackground({
   const handleClick = () => {
     if (!enableClickInteraction || !tubesRef.current) return;
     
-    const colors = randomColors(3);
-    const lightsColors = randomColors(4);
-    
-    tubesRef.current.tubes.setColors(colors);
-    tubesRef.current.tubes.setLightsColors(lightsColors);
+    // Reset to blue palette on click instead of random colors
+    tubesRef.current.tubes.setColors(["#1a237e", "#00897b", "#0d47a1", "#00bfa5"]);
+    tubesRef.current.tubes.setLightsColors(["#1565c0", "#00897b", "#283593", "#00bcd4", "#2e7d32"]);
   };
 
   return (
