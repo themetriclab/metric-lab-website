@@ -35,7 +35,7 @@ export default function Footer() {
     },
     {
       icon: <MapPin size={18} className="text-primary" />,
-      text: "Canada",
+      text: "North America",
     },
   ];
 
