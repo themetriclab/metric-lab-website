@@ -2,7 +2,28 @@ import { motion } from "framer-motion";
 import { Calendar, Clock } from "lucide-react";
 
 
-const posts: { slug: string; title: string; excerpt: string; date: string; readTime: string; category: string }[] = [];
+const postModules = import.meta.glob("../content/blog/*.html", { as: "raw", eager: true });
+
+const posts = Object.entries(postModules).map(([path, html]) => {
+  const slug = path.split("/").pop()?.replace(".html", "") ?? "post";
+
+  // Very simple title guess: first <h1>...</h1>
+  const h1 = (html.match(/<h1[^>]*>(.*?)<\/h1>/i) || [])[1] || slug.replace(/-/g, " ");
+  const title = h1.replace(/<[^>]+>/g, "").trim();
+
+  // Very simple excerpt: first <p>...</p>
+  const p1 = (html.match(/<p[^>]*>(.*?)<\/p>/i) || [])[1] || "";
+  const excerpt = p1.replace(/<[^>]+>/g, "").trim();
+
+  return {
+    slug,
+    title,
+    excerpt,
+    date: "",       // optional: you can add later
+    readTime: "",   // optional: you can add later
+    category: "Blog",
+  };
+});
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
