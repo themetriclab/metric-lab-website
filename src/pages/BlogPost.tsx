@@ -19,11 +19,11 @@ export default function BlogPostPage() {
   const cleanedHtml = html
     ? html
         .replace(/<style[\s\S]*?<\/style>/gi, "") // remove <style> blocks
-        .replace(/\son\w+="[^"]*"/gi, "")         // remove onClick/onLoad/etc.
+        .replace(/\son\w+="[^"]*"/gi, "") // remove onClick/onLoad/etc.
         .replace(/\son\w+='[^']*'/gi, "")
-        .replace(/\sstyle="[^"]*"/gi, "")         // remove inline styles
+        .replace(/\sstyle="[^"]*"/gi, "") // remove inline styles
         .replace(/\sstyle='[^']*'/gi, "")
-        .replace(/\sclass="[^"]*"/gi, "")         // remove classes
+        .replace(/\sclass="[^"]*"/gi, "") // remove classes
         .replace(/\sclass='[^']*'/gi, "")
     : "";
 
@@ -51,7 +51,17 @@ export default function BlogPostPage() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="prose prose-neutral max-w-none mt-8"
+          className="mt-8 text-foreground leading-relaxed
+            [&_h1]:text-4xl [&_h1]:font-heading [&_h1]:font-bold [&_h1]:mt-8 [&_h1]:mb-4
+            [&_h2]:text-3xl [&_h2]:font-heading [&_h2]:font-semibold [&_h2]:mt-8 [&_h2]:mb-4
+            [&_h3]:text-2xl [&_h3]:font-heading [&_h3]:font-semibold [&_h3]:mt-6 [&_h3]:mb-3
+            [&_p]:text-foreground [&_p]:my-4
+            [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4
+            [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6
+            [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-6
+            [&_li]:my-2
+            [&_strong]:text-foreground [&_strong]:font-semibold
+            [&_blockquote]:border-l-2 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-muted-foreground"
           dangerouslySetInnerHTML={{ __html: cleanedHtml }}
         />
       </div>
