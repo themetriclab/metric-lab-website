@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Calendar, Clock } from "lucide-react";
 
@@ -59,33 +60,34 @@ export default function BlogPage() {
 ) : (
   <div className="grid gap-6 max-w-3xl">
     {posts.map((post, i) => (
-      <motion.div
-        key={post.slug}
-        custom={i}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={fadeUp}
-        className="rounded-2xl border border-border bg-card p-6 shadow-sm"
-      >
-        <h2 className="text-2xl font-heading font-semibold text-foreground mb-2">
-          {post.title}
-        </h2>
-        {post.excerpt && (
-          <p className="text-muted-foreground mb-4">{post.excerpt}</p>
-        )}
-        <div className="flex items-center gap-4 text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-2">
-            <Calendar className="h-4 w-4" />
-            {post.date || "—"}
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <Clock className="h-4 w-4" />
-            {post.readTime || "—"}
-          </span>
-        </div>
-      </motion.div>
-    ))}
+  <Link key={post.slug} to={`/blog/${post.slug}`} className="block">
+    <motion.div
+      custom={i}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      variants={fadeUp}
+      className="rounded-2xl border border-border bg-card p-6 shadow-sm hover:border-primary/50 hover:bg-card/80 transition"
+    >
+      <h2 className="text-2xl font-heading font-semibold text-foreground mb-2">
+        {post.title}
+      </h2>
+      {post.excerpt && (
+        <p className="text-muted-foreground mb-4">{post.excerpt}</p>
+      )}
+      <div className="flex items-center gap-4 text-sm text-muted-foreground">
+        <span className="inline-flex items-center gap-2">
+          <Calendar className="h-4 w-4" />
+          {post.date || "—"}
+        </span>
+        <span className="inline-flex items-center gap-2">
+          <Clock className="h-4 w-4" />
+          {post.readTime || "—"}
+        </span>
+      </div>
+    </motion.div>
+  </Link>
+))}
   </div>
 )}
         </div>
