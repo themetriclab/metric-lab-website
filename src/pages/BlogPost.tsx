@@ -10,7 +10,11 @@ export default function BlogPostPage() {
     path.endsWith(`/${slug}.html`)
   );
 
-  const html = entry ? (entry[1] as string) : null;
+  const raw = entry ? (entry[1] as string) : null;
+
+const html = raw
+  ? (raw.match(/<body[^>]*>([\s\S]*?)<\/body>/i)?.[1] ?? raw)
+  : null;
 
   if (!html) {
     return (
