@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import ShineBorder from "../components/ui/shine-border";
 import { Calendar, Clock } from "lucide-react";
 import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 
