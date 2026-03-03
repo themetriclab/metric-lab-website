@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Calendar, Clock } from "lucide-react";
+import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 
 
 const postModules = import.meta.glob("../content/blog/*.html", { as: "raw", eager: true });
@@ -36,7 +37,8 @@ const fadeUp = {
 
 export default function BlogPage() {
   return (
-    <div className="min-h-screen pt-24">
+    <div className="min-h-screen pt-24 relative">
+      <AISwarmBackground />
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4">
           <motion.div
