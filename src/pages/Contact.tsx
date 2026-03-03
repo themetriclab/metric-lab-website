@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 import { Mail, Send, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { GradientButton } from "@/components/ui/gradient-button";
@@ -64,8 +65,9 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen pt-24">
-      <section className="py-24 bg-background">
+    <div className="min-h-screen pt-24 relative">
+      <AISwarmBackground />
+      <section className="py-24 bg-background/80 relative z-10">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
