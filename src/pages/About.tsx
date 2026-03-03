@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Target, Lightbulb, Users, Award, ArrowRight, Clock, Zap, Shield } from "lucide-react";
 import { GradientButton } from "@/components/ui/gradient-button";
+import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 
 const values = [
   { icon: Clock, title: "24/7 Availability", description: "Our AI solutions work around the clock — answering calls, capturing leads, and running workflows while you sleep." },
@@ -20,7 +21,8 @@ const fadeUp = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen pt-24">
+    <div className="min-h-screen pt-24 relative">
+      <AISwarmBackground />
       {/* Hero */}
       <section className="py-24 bg-background">
         <div className="container mx-auto px-4">
