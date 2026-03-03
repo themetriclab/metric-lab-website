@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import ShineBorder from "../components/ui/shine-border";
-import { Calendar, Clock } from "lucide-react";
 import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 
 const postModules = import.meta.glob("../content/blog/*.html", { as: "raw", eager: true });
@@ -19,8 +18,6 @@ const posts = Object.entries(postModules).map(([path, html]) => {
     slug,
     title,
     excerpt,
-    date: "",
-    readTime: "",
     category: "Blog",
   };
 });
@@ -75,19 +72,8 @@ export default function BlogPage() {
                       </h2>
 
                       {post.excerpt && (
-                        <p className="text-muted-foreground mb-4">{post.excerpt}</p>
+                        <p className="text-muted-foreground">{post.excerpt}</p>
                       )}
-
-                      <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                        <span className="inline-flex items-center gap-2">
-                          <Calendar className="h-4 w-4" />
-                          {post.date || "—"}
-                        </span>
-                        <span className="inline-flex items-center gap-2">
-                          <Clock className="h-4 w-4" />
-                          {post.readTime || "—"}
-                        </span>
-                      </div>
                     </ShineBorder>
                   </motion.div>
                 </Link>
