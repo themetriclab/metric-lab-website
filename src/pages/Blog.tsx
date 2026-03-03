@@ -59,7 +59,7 @@ export default function BlogPage() {
               <p className="text-lg text-muted-foreground">No posts yet — check back soon!</p>
             </div>
           ) : (
-            <div className="grid gap-6 max-w-3xl">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {posts.map((post, i) => (
                 <Link key={post.slug} to={`/blog/${post.slug}`} className="block">
                   <motion.div
