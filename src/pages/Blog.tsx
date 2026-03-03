@@ -4,17 +4,14 @@ import ShineBorder from "../components/ui/shine-border";
 import { Calendar, Clock } from "lucide-react";
 import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 
-
 const postModules = import.meta.glob("../content/blog/*.html", { as: "raw", eager: true });
 
 const posts = Object.entries(postModules).map(([path, html]) => {
   const slug = path.split("/").pop()?.replace(".html", "") ?? "post";
 
-  // Very simple title guess: first <h1>...</h1>
   const h1 = (html.match(/<h1[^>]*>(.*?)<\/h1>/i) || [])[1] || slug.replace(/-/g, " ");
   const title = h1.replace(/<[^>]+>/g, "").trim();
 
-  // Very simple excerpt: first <p>...</p>
   const p1 = (html.match(/<p[^>]*>(.*?)<\/p>/i) || [])[1] || "";
   const excerpt = p1.replace(/<[^>]+>/g, "").trim();
 
@@ -22,8 +19,8 @@ const posts = Object.entries(postModules).map(([path, html]) => {
     slug,
     title,
     excerpt,
-    date: "",       // optional: you can add later
-    readTime: "",   // optional: you can add later
+    date: "",
+    readTime: "",
     category: "Blog",
   };
 });
@@ -31,7 +28,8 @@ const posts = Object.entries(postModules).map(([path, html]) => {
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
   visible: (i: number) => ({
-    opacity: 1, y: 0,
+    opacity: 1,
+    y: 0,
     transition: { delay: i * 0.08, duration: 0.6, ease: "easeOut" as const },
   }),
 };
@@ -57,42 +55,45 @@ export default function BlogPage() {
           </motion.div>
 
           {posts.length === 0 ? (
-  <div className="text-center py-16">
-    <p className="text-lg text-muted-foreground">No posts yet — check back soon!</p>
-  </div>
-) : (
-  <div className="grid gap-6 max-w-3xl">
-    {posts.map((post, i) => (
-  <Link key={post.slug} to={`/blog/${post.slug}`} className="block">
-    <motion.div
-      custom={i}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      variants={fadeUp}
-      className="rounded-2xl border border-border bg-card p-6 shadow-sm hover:border-primary/50 hover:bg-card/80 transition"
-    >
-      <h2 className="text-2xl font-heading font-semibold text-foreground mb-2">
-        {post.title}
-      </h2>
-      {post.excerpt && (
-        <p className="text-muted-foreground mb-4">{post.excerpt}</p>
-      )}
-      <div className="flex items-center gap-4 text-sm text-muted-foreground">
-        <span className="inline-flex items-center gap-2">
-          <Calendar className="h-4 w-4" />
-          {post.date || "—"}
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <Clock className="h-4 w-4" />
-          {post.readTime || "—"}
-        </span>
-      </div>
-    </motion.div>
-  </Link>
-))}
-  </div>
-)}
+            <div className="text-center py-16">
+              <p className="text-lg text-muted-foreground">No posts yet — check back soon!</p>
+            </div>
+          ) : (
+            <div className="grid gap-6 max-w-3xl">
+              {posts.map((post, i) => (
+                <Link key={post.slug} to={`/blog/${post.slug}`} className="block">
+                  <motion.div
+                    custom={i}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true }}
+                    variants={fadeUp}
+                  >
+                    <ShineBorder className="hover:bg-white/10 transition">
+                      <h2 className="text-2xl font-heading font-semibold text-foreground mb-2">
+                        {post.title}
+                      </h2>
+
+                      {post.excerpt && (
+                        <p className="text-muted-foreground mb-4">{post.excerpt}</p>
+                      )}
+
+                      <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                        <span className="inline-flex items-center gap-2">
+                          <Calendar className="h-4 w-4" />
+                          {post.date || "—"}
+                        </span>
+                        <span className="inline-flex items-center gap-2">
+                          <Clock className="h-4 w-4" />
+                          {post.readTime || "—"}
+                        </span>
+                      </div>
+                    </ShineBorder>
+                  </motion.div>
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </div>
