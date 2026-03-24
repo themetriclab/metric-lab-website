@@ -1,0 +1,97 @@
+<h1>undefined: The Hidden Danger Lurking in Your Code</h1>
+<img src="https://www.mathnasium.com/storage/app/media/uploaded-files/1173/1741116348012-31200.png" alt="Cover image">
+<p>Estimated reading time: 15 minutes</p>
+<h2>Key Takeaways</h2>
+<ul>
+  <li>Undefined behavior (UB) occurs when code does something not defined by the language specification.</li>
+  <li>UB gives compilers freedom to optimize aggressively, sometimes leading to surprising or dangerous results.</li>
+  <li>It is most prevalent in low-level languages like C and C++, where performance trade-offs justify its existence.</li>
+  <li>UB can break programs in ways that are hard to diagnose and reproduce, especially after updates or changes.</li>
+  <li>Tools like sanitizers and techniques such as static analysis can help detect or reduce UB-related issues.</li>
+  <li>Understanding UB is the key to writing safer, higher-performing code.</li>
+</ul>
+<h2>Table of Contents</h2>
+<ul>
+  <li><a href="#what-is-undefined-behavior">What is Undefined Behavior?</a></li>
+  <li><a href="#why-does-it-exist">Why Does the Language Leave Things Undefined?</a></li>
+  <li><a href="#how-it-differs">How is UB Different from Other Kinds of Behavior?</a></li>
+  <li><a href="#where-it-shows-up">Where UB Shows Up Most: C and C++</a></li>
+  <li><a href="#ub-in-other-languages">UB in Other Languages</a></li>
+  <li><a href="#why-ub-is-scary">Why UB Can Be So Scary</a></li>
+  <li><a href="#tools-and-techniques">Tools and Techniques to Find UB</a></li>
+  <li><a href="#benefits-of-ub">The Benefits: Why Some UB Exists by Design</a></li>
+  <li><a href="#practical-advice">Putting It Together: Practical Advice for Developers</a></li>
+  <li><a href="#resources-to-read-next">Resources to Read Next</a></li>
+</ul>
+<h2 id="what-is-undefined-behavior">What is Undefined Behavior?</h2>
+<p>In short, undefined behavior (often called UB) happens when a program does something the language specification does not define. When code does UB, the language rules give no guarantee about what should happen next. The compiler, the runtime, or the hardware may do anything: the program might crash, give wrong answers, run fine, or act in surprising ways. For a closer look at these surprises, see our post <a href="https://themetriclab.ca/undefined-in-programming-surprises">What It Means in Programming and Why It Can Surprise You</a>.</p>
+<p>Because the language does not define the outcome, UB can even make the meaning of earlier, unrelated code change. If UB occurs in one part of a program, the compiler might assume that UB never happens and change the whole program’s behavior — possibly breaking things that seemed fine before.</p>
+<h2 id="why-does-it-exist">Why Does the Language Leave Things Undefined?</h2>
+<p>At first this sounds odd. Why would language designers leave holes? The reason is performance and portability. By saying some operations are UB, compilers can make bold choices and create faster code. If the compiler can assume UB never happens in correct programs, it can remove checks and rearrange work to run faster on many machines.</p>
+<p>This idea helped C (and later C++) become fast and portable across many CPU types and operating systems. Compilers optimize heavily and rely on UB rules to get better speed and smaller code size.</p>
+<h2 id="how-it-differs">How is UB Different from Other Kinds of Behavior?</h2>
+<p>Program behavior falls into several buckets. It is important to know the differences:</p>
+<ul>
+  <li><strong>Specification-defined:</strong> The language fully says what happens. Most normal code runs this way, and outcomes are guaranteed.</li>
+  <li><strong>Implementation-defined:</strong> The language lets compilers or the platform choose, but the choice must be documented. For example, the exact size of <em>int</em> in C or C++ may vary but must be documented.</li>
+  <li><strong>Unspecified:</strong> The language allows more than one result but does not require documentation of which is used.</li>
+  <li><strong>Undefined:</strong> No outcome is promised, allowing complete freedom for compilers to make assumptions. This is the most dangerous bucket.</li>
+</ul>
+<h2 id="where-it-shows-up">Where UB Shows Up Most: C and C++</h2>
+<p>Low-level languages like C and C++ are most vulnerable to UB due to their focus on performance and control over hardware. Declaring certain operations as UB lets compilers optimize heavily, but it also invites dangerous pitfalls.</p>
+<p>Common examples of UB in C/C++ include:</p>
+<ul>
+  <li>Signed integer overflow</li>
+  <li>Using uninitialized variables</li>
+  <li>Dereferencing a null pointer</li>
+  <li>Accessing arrays out of bounds</li>
+  <li>Shifting by a negative number or beyond the type’s size</li>
+</ul>
+<blockquote>
+  <p><strong>Example:</strong></p>
+  <p><code>int num = -1;<br>unsigned int val = 1 << num;</code></p>
+  <p>Here, shifting by a negative number is UB, and anything can happen.</p>
+</blockquote>
+<h2 id="ub-in-other-languages">UB in Other Languages</h2>
+<p>Not all languages treat undefined behavior the same:</p>
+<ul>
+  <li><strong>Rust:</strong> Designed to avoid many C-style UB issues through strong safety rules like ownership and borrowing.</li>
+  <li><strong>JavaScript:</strong> The word <em>undefined</em> in JavaScript means something well-defined: a missing or uninitialized value.</li>
+  <li><strong>Ada:</strong> Uses the term "erroneous execution," similar in spirit to UB but with its own nuances.</li>
+</ul>
+<h2 id="why-ub-is-scary">Why UB Can Be So Scary</h2>
+<p>UB is notorious for triggering unpredictable bugs. It can remain dormant for years, only to break programs after a compiler update or optimization change. Debugging UB is difficult since the program may behave in unexpected ways that contradict the source code logic.</p>
+<blockquote>
+  <p>"Nasal demons" is a folklore way to describe the unpredictability of undefined behavior: anything can happen.</p>
+</blockquote>
+<h2 id="tools-and-techniques">Tools and Techniques to Find UB</h2>
+<p>Developers can use these approaches to detect and reduce UB:</p>
+<ul>
+  <li><strong>Sanitizers:</strong> Tools like UndefinedBehaviorSanitizer (UBSan) can catch many UB issues during testing.</li>
+  <li><strong>Static analysis:</strong> Analyzes code without running it, flagging risky patterns.</li>
+  <li><strong>Language design:</strong> Languages like Rust reduce UB by design, though they may not eliminate it entirely.</li>
+  <li><strong>Testing and reviews:</strong> Stress-testing edge cases and careful code reviews can mitigate UB risks.</li>
+</ul>
+<h2 id="benefits-of-ub">The Benefits: Why Some UB Exists by Design</h2>
+<p>Though risky, UB offers trade-offs:</p>
+<ul>
+  <li><strong>Performance:</strong> By assuming UB never happens, compilers can optimize more efficiently.</li>
+  <li><strong>Portability:</strong> Allows high-performance code to work effectively across diverse hardware.</li>
+  <li><strong>Simplicity:</strong> Simplifies language definitions by leaving some behaviors undefined.</li>
+</ul>
+<h2 id="practical-advice">Putting It Together: Practical Advice for Developers</h2>
+<ul>
+  <li>Learn what counts as UB in your language and stay informed about its rules.</li>
+  <li>Use sanitizers like UBSan during testing to catch hidden issues early.</li>
+  <li>Prefer safe language features whenever possible and avoid risky constructs.</li>
+  <li>Test programs with multiple compilers and optimization levels to uncover surprises.</li>
+  <li>Debug carefully if code behaves oddly after changes; UB could be the cause.</li>
+</ul>
+<h2 id="resources-to-read-next">Resources to Read Next</h2>
+<ul>
+  <li><a href="https://en.wikipedia.org/wiki/Undefined_behavior">Wikipedia: "Undefined behavior"</a></li>
+  <li><a href="https://devblogs.microsoft.com/oldnewthing/20240802-00/?p=110091">Microsoft blog: "The Old New Thing"</a></li>
+  <li><a href="https://predr.ag/blog/falsehoods-programmers-believe-about-undefined-behavior/">"Falsehoods Programmers Believe About Undefined Behavior"</a></li>
+  <li><a href="https://raphlinus.github.io/programming/rust/2018/08/17/undefined-behavior.html">Raph Levien on UB and Rust</a></li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined">MDN Web Docs: JavaScript undefined value</a></li>
+</ul>
