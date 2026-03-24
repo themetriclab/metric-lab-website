@@ -1,0 +1,98 @@
+<h1>undefined: What It Means in Programming and Why It Can Surprise You</h1>
+<img src="https://www.mathnasium.com/storage/app/media/uploaded-files/1173/1741116348012-31200.png" alt="Cover image">
+<p>Estimated reading time: 12 minutes</p>
+
+<h2>Key Takeaways</h2>
+<ul>
+  <li>In programming, "undefined behavior" (UB) is an unpredictable result that can lead to program crashes or security issues.</li>
+  <li>Undefined behavior is common in C and C++ but not in JavaScript, which defines "undefined" as a safe value.</li>
+  <li>Key risks include runtime errors, compiler optimizations ignoring safety checks, and portability issues.</li>
+  <li>Common causes of UB in C and C++ include using uninitialized variables, dividing by zero, and accessing memory out of bounds.</li>
+  <li>Avoiding UB involves following best practices like initializing variables and staying within array bounds.</li>
+  <li>JavaScript's "undefined" represents "no value" and behaves predictably across different browsers.</li>
+</ul>
+
+<h2>Table of Contents</h2>
+<ul>
+  <li><a href="#undefined-behavior">What is "undefined behavior" (UB)?</a></li>
+  <li><a href="#key-characteristics">Key characteristics of undefined behavior</a></li>
+  <li><a href="#common-examples">Common examples of undefined behavior (in C and C++)</a></li>
+  <li><a href="#undefined-vs-other">Undefined behavior vs other kinds of behavior</a></li>
+  <li><a href="#javascript-undefined">What about "undefined" in JavaScript?</a></li>
+  <li><a href="#avoiding-trouble">How to avoid the trouble of undefined behavior</a></li>
+  <li><a href="#faq">Frequently Asked Questions</a></li>
+</ul>
+
+<h2 id="undefined-behavior">What is "undefined behavior" (UB)?</h2>
+<p>"Undefined behavior" occurs when a program does something the language rules do not explicitly define. This often arises in languages like C and C++, where UB can cause crashes, produce incorrect results, or behave unpredictably. <a href="https://en.wikipedia.org/wiki/Undefined_behavior">Learn more about undefined behavior</a>. In many modern domains, predictability is essential. This concept parallels careful planning when creating intelligent agents for AI, as discussed in <a href="https://themetriclab.ca/intelligent-agent-in-ai-explained">this article</a>.</p>
+<p>UB is a runtime issue, appearing only when problematic code paths execute, making it harder to detect during testing. For a deeper dive, <a href="https://devblogs.microsoft.com/oldnewthing/20240802-00/?p=110091">this resource</a> explains the concept further.</p>
+
+<h2 id="key-characteristics">Key characteristics of undefined behavior</h2>
+<ul>
+  <li><strong>Runtime occurrence:</strong> UB happens only when faulty code executes. <a href="https://devblogs.microsoft.com/oldnewthing/20240802-00/?p=110091">Read more about runtime behavior</a>.</li>
+  <li><strong>Retroactive effects:</strong> UB can invalidate earlier program operations, making debugging difficult. <a href="https://devblogs.microsoft.com/oldnewthing/20240802-00/?p=110091">Learn more here</a>.</li>
+  <li><strong>Compiler optimizations:</strong> Compilers may assume UB never occurs, leading to aggressive optimizations and unpredictable bugs. <a href="https://en.wikipedia.org/wiki/Undefined_behavior">Explore UB's risks</a>.</li>
+  <li><strong>Portability issues:</strong> UB causes programs to behave differently across compilers or hardware platforms. See related issues in <a href="https://raphlinus.github.io/programming/rust/2018/08/17/undefined-behavior.html">this article</a>.</li>
+</ul>
+
+<h2 id="common-examples">Common examples of undefined behavior (in C and C++)</h2>
+<p>Here are frequent causes of UB in C and C++ programming:</p>
+<ul>
+  <li>Using uninitialized local variables. <a href="https://en.wikipedia.org/wiki/Undefined_behavior">source</a></li>
+  <li>Integer division by zero. <a href="https://en.wikipedia.org/wiki/Undefined_behavior">source</a></li>
+  <li>Signed integer overflow. <a href="https://en.wikipedia.org/wiki/Undefined_behavior">source</a></li>
+  <li>Array indexing outside defined bounds. <a href="https://en.wikipedia.org/wiki/Undefined_behavior">source</a></li>
+  <li>Null pointer dereferencing. <a href="https://en.wikipedia.org/wiki/Undefined_behavior">source</a></li>
+</ul>
+
+<h2 id="undefined-vs-other">Undefined behavior vs other kinds of behavior</h2>
+<p>Not all strange program actions are UB. Programming behaviors include:</p>
+<ul>
+  <li><strong>Specification-defined behavior:</strong> The language defines exactly what happens. This is the most reliable category.</li>
+  <li><strong>Implementation-defined behavior:</strong> The compiler or system decides what occurs, and it must document its choice. <a href="https://predr.ag/blog/falsehoods-programmers-believe-about-undefined-behavior/">Learn more here</a>.</li>
+  <li><strong>Undefined behavior:</strong> The language spec allows anything to happen, as no rules are defined.</li>
+</ul>
+<p>Knowing these categories ensures safer programming. Check <a href="https://predr.ag/blog/falsehoods-programmers-believe-about-undefined-behavior/">this blog</a> for examples.</p>
+
+<h2 id="javascript-undefined">What about "undefined" in JavaScript?</h2>
+<p>In JavaScript, "undefined" is a distinct, defined primitive value. It's used when variables are uninitialized or functions have no return value. This differs from UB in C and C++, as JavaScript's behavior is predictable and safe. <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined">See MDN documentation</a>.</p>
+<p>Examples:</p>
+<ul>
+  <li><code>var x; console.log(x);</code> // Outputs "undefined".</li>
+  <li><code>function f() { } console.log(f());</code> // Outputs "undefined".</li>
+</ul>
+<p>Unlike UB, JavaScript's "undefined" ensures language-wide consistency. For more insights, read how courses like the <a href="https://themetriclab.ca/hugging-face-ai-agents-course">Hugging Face AI Agents Course</a> emphasize systematic behavior.</p>
+
+<h2 id="avoiding-trouble">How to avoid the trouble of undefined behavior</h2>
+<p>Follow these steps to prevent UB in your code:</p>
+<ul>
+  <li>Always initialize variables before using them. <a href="https://en.wikipedia.org/wiki/Undefined_behavior">source</a></li>
+  <li>Check for division by zero to avoid errors. <a href="https://en.wikipedia.org/wiki/Undefined_behavior">source</a></li>
+  <li>Prevent signed integer overflow with careful checks or safer alternatives. <a href="https://en.wikipedia.org/wiki/Undefined_behavior">source</a></li>
+  <li>Ensure all array accesses are in-bounds. <a href="https://en.wikipedia.org/wiki/Undefined_behavior">source</a></li>
+  <li>Never dereference null pointers. Validate pointers first. <a href="https://en.wikipedia.org/wiki/Undefined_behavior">source</a></li>
+  <li>Understand compiler-specific behavior for implementation-defined cases. <a href="https://predr.ag/blog/falsehoods-programmers-believe-about-undefined-behavior/">source</a></li>
+  <li>Use tools like static analyzers or sanitizers to detect UB early. <a href="https://en.wikipedia.org/wiki/Undefined_behavior">source</a></li>
+</ul>
+
+<h2 id="faq">Frequently Asked Questions</h2>
+<h3>What is undefined behavior?</h3>
+<p>Undefined behavior occurs when a program executes code the language spec does not define, leading to unpredictable results.</p>
+
+<h3>Is undefined behavior always bad?</h3>
+<p>Yes, it introduces risks like crashes and security vulnerabilities, especially in low-level languages like C and C++.</p>
+
+<h3>Does JavaScript have undefined behavior?</h3>
+<p>No, JavaScript has a defined "undefined" value, which is consistent and safe to use.</p>
+
+<h3>How do compilers handle undefined behavior?</h3>
+<p>Compilers may assume undefined behavior does not happen, optimizing code aggressively and ignoring safety checks.</p>
+
+<h3>What tools can help avoid undefined behavior?</h3>
+<p>Static analyzers, sanitizers, and modern compilers can detect and prevent UB during development.</p>
+
+<h3>Why is UB a bigger concern in C and C++?</h3>
+<p>These languages prioritize performance, leaving some undefined areas that compilers can freely optimize around.</p>
+
+<h3>What makes JavaScript's "undefined" safe?</h3>
+<p>It is a predictable value specified by the language, used to indicate missing values or unreturned results.</p>
