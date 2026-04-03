@@ -198,6 +198,24 @@ export default function ContactPage() {
                       <option value="Just exploring options">Just exploring options</option>
                     </select>
                   </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">How would you like to be contacted?</label>
+                    <div className="flex flex-wrap gap-4">
+                      {["Phone", "Email", "Doesn't matter"].map((option) => (
+                        <label key={option} className="flex items-center gap-2 text-sm text-muted-foreground cursor-pointer">
+                          <input
+                            type="radio"
+                            name="contactPreference"
+                            value={option}
+                            checked={contactPreference === option}
+                            onChange={(e) => setContactPreference(e.target.value)}
+                            className="border-border bg-muted text-primary focus:ring-primary/50"
+                          />
+                          <span>{option}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
                   <GradientButton type="submit" className="w-full gap-2" disabled={loading}>
                     {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                     {loading ? "Sending..." : "Submit"}
