@@ -50,6 +50,7 @@ export default function ContactPage() {
           challenge,
           outcome,
           timeline,
+          contactPreference,
         },
       });
 
