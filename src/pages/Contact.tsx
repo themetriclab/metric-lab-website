@@ -201,7 +201,7 @@ export default function ContactPage() {
                   <div>
                     <label className="block text-sm font-medium text-foreground mb-2">How would you like to be contacted?</label>
                     <div className="flex flex-wrap gap-4">
-                      {["Phone", "Email", "Doesn't matter"].map((option) => (
+                      {["Phone", "Email", "No preference"].map((option) => (
                         <label key={option} className="flex items-center gap-2 text-sm text-muted-foreground cursor-pointer">
                           <input
                             type="radio"
