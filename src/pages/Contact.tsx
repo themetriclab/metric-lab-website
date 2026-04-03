@@ -27,6 +27,7 @@ export default function ContactPage() {
   const [challenge, setChallenge] = useState("");
   const [outcome, setOutcome] = useState("");
   const [timeline, setTimeline] = useState("");
+  const [contactPreference, setContactPreference] = useState("");
 
   const toggleAutomation = (option: string) => {
     setSelectedAutomations((prev) =>
