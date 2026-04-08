@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import React, { useState, useEffect, useRef } from "react";
 import logo from "@/assets/logo.png";
+import { GradientButton } from "@/components/ui/gradient-button";
 
 const AnimatedNavLink = ({
   to,
