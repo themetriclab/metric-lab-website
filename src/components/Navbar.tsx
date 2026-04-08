@@ -173,13 +173,9 @@ export default function Navbar() {
               ))}
             </nav>
             <div className="mt-4 flex items-center gap-3">
-              <Link
-                to="/contact"
-                onClick={() => setIsOpen(false)}
-                className="inline-flex items-center justify-center px-5 py-2 text-sm font-medium text-white bg-gradient-to-r from-purple-600 to-blue-500 rounded-full transition-all duration-300"
-              >
-                Get Started
-              </Link>
+              <GradientButton asChild>
+                <Link to="/contact" onClick={() => setIsOpen(false)}>Get Started</Link>
+              </GradientButton>
             </div>
           </div>
         </div>
