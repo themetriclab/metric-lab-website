@@ -168,46 +168,9 @@ export default function IntegrationsPage() {
           </motion.div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 max-w-6xl mx-auto">
-            {[
-              "AbelDent", "AkituOne", "Autopia", "Axxium VisionR",
-              "ClearDent", "Curve Hero",
-              "DentalVision", "Dentech", "DentiMax", "DentiTek", "Dentonovo", "Dentrix", "Dolphin Management", "Domtrak", "Dox Pedo", "DSN-Dental", "DSN-OMS", "DSN-Perio",
-              "EagleSoft", "Easy Dental", "EndoVision", "Exceldent",
-              "Genesis", "Gold",
-              "iDentalSoft",
-              "LiveDDM",
-              "MacPractice", "Maxident", "MediaDent", "Mogo",
-              "OCS-Office Partner", "OmegaPrax", "OMSVision", "OpenDental", "Opes", "Ortho2 ViewPoint", "Ortho2Edge", "OrthoTrac", "Oryx",
-              "Paradigm", "PBS Endo", "PerioVision", "PracticeWeb", "PracticeWorks", "Private Practice Software", "Progident",
-              "QSIDental Web", "Quadra",
-              "Sensei Cloud", "SoftDent", "Software of Excellence", "SuzyDental",
-              "TDO", "Total Dental", "Tracker",
-              "WinDent", "WinDentSQL", "WinOMS",
-              "XLDent",
-            ].map((name, i) => {
-              const initials = name.replace(/[^A-Z]/g, '').slice(0, 2) || name.slice(0, 2).toUpperCase();
-              const hue = (name.charCodeAt(0) * 47 + name.charCodeAt(1) * 13) % 360;
-              return (
-                <motion.div
-                  key={name}
-                  custom={i}
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 hover:border-white/20 hover:bg-white/[0.04] transition-colors"
-                >
-                  <div
-                    className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center text-xs font-bold text-white"
-                    style={{ backgroundColor: `hsl(${hue}, 50%, 35%)` }}
-                  >
-                    {initials}
-                  </div>
-                  <span className="text-sm font-medium leading-tight">{name}</span>
-                </motion.div>
-              );
-            })}
-          </div>
+            {pmsSystemsList.map((pms, i) => (
+              <PMSCard key={pms.name} pms={pms} index={i} />
+            ))}
         </div>
       </section>
 
