@@ -70,7 +70,7 @@ const fadeUp = {
 export default function IntegrationsPage() {
   return (
     <div className="min-h-screen pt-24 relative">
-      <ParticleNetworkBackground opacity={0.35} />
+      <ParticleNetworkBackground opacity={0.15} />
 
       {/* Hero */}
       <section className="py-24 relative z-10">
