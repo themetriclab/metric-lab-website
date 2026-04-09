@@ -277,9 +277,23 @@ export default function IntegrationsPage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 max-w-6xl mx-auto">
-            {pmsSystemsList.map((pms, i) => (
-              <PMSCard key={pms.name} pms={pms} index={i} />
+          <div className="max-w-6xl mx-auto space-y-8">
+            {Object.entries(
+              pmsSystemsList.reduce<Record<string, typeof pmsSystemsList>>((groups, pms) => {
+                const letter = pms.name[0].toUpperCase();
+                if (!groups[letter]) groups[letter] = [];
+                groups[letter].push(pms);
+                return groups;
+              }, {})
+            ).map(([letter, systems]) => (
+              <div key={letter}>
+                <h3 className="text-lg font-bold text-primary mb-3">{letter}</h3>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                  {systems.map((pms, i) => (
+                    <PMSCard key={pms.name} pms={pms} index={i} />
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </div>
