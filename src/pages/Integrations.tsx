@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Plug, Workflow, Zap, ShieldCheck, RefreshCw, BarChart3, Stethoscope, Calendar, Mail, MessageSquare, Database, FileText, Globe } from "lucide-react";
 import { GradientButton } from "@/components/ui/gradient-button";
-import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
+import { ParticleNetworkBackground } from "@/components/ui/particle-network-background";
 import FAQWithSpiral from "@/components/ui/faq-section";
 
 const integrationCategories = [
@@ -70,10 +70,10 @@ const fadeUp = {
 export default function IntegrationsPage() {
   return (
     <div className="min-h-screen pt-24 relative">
-      <AISwarmBackground />
+      <ParticleNetworkBackground opacity={0.35} />
 
       {/* Hero */}
-      <section className="py-24 bg-background">
+      <section className="py-24 relative z-10">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
