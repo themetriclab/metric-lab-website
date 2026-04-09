@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Plug, Workflow, Zap, ShieldCheck, RefreshCw, BarChart3, Stethoscope, Calendar, Mail, MessageSquare, Database, FileText, Globe } from "lucide-react";
@@ -57,6 +58,105 @@ const integrationCategories = [
     tools: ["Facebook", "Instagram", "LinkedIn", "X (Twitter)", "YouTube", "WordPress", "Webflow"],
   },
 ];
+
+const pmsSystemsList: { name: string; domain: string }[] = [
+  { name: "AbelDent", domain: "abeldent.com" },
+  { name: "AkituOne", domain: "akituone.com" },
+  { name: "Autopia", domain: "autopia.com" },
+  { name: "Axxium VisionR", domain: "axxium.ca" },
+  { name: "ClearDent", domain: "cleardent.com" },
+  { name: "Curve Hero", domain: "curvedental.com" },
+  { name: "DentalVision", domain: "henryscheinone.com" },
+  { name: "Dentech", domain: "dentech.com" },
+  { name: "DentiMax", domain: "dentimax.com" },
+  { name: "DentiTek", domain: "dentitek.ca" },
+  { name: "Dentonovo", domain: "dentonovo.com" },
+  { name: "Dentrix", domain: "dentrix.com" },
+  { name: "Dolphin Management", domain: "dolphinimaging.com" },
+  { name: "Domtrak", domain: "domtrak.com" },
+  { name: "Dox Pedo", domain: "doxpedo.com" },
+  { name: "DSN-Dental", domain: "dsnsoft.com" },
+  { name: "DSN-OMS", domain: "dsnsoft.com" },
+  { name: "DSN-Perio", domain: "dsnsoft.com" },
+  { name: "EagleSoft", domain: "eaglesoft.net" },
+  { name: "Easy Dental", domain: "henryscheinone.com" },
+  { name: "EndoVision", domain: "henryscheinone.com" },
+  { name: "Exceldent", domain: "exceldent.com" },
+  { name: "Genesis", domain: "genesisdental.com" },
+  { name: "Gold", domain: "golddentalsoftware.ca" },
+  { name: "iDentalSoft", domain: "identalsoft.com" },
+  { name: "LiveDDM", domain: "liveddm.com" },
+  { name: "MacPractice", domain: "macpractice.com" },
+  { name: "Maxident", domain: "maxident.com" },
+  { name: "MediaDent", domain: "mediadentusa.com" },
+  { name: "Mogo", domain: "maboreal.com" },
+  { name: "OCS-Office Partner", domain: "ocshealth.com" },
+  { name: "OmegaPrax", domain: "omegaprax.com" },
+  { name: "OMSVision", domain: "omsvision.com" },
+  { name: "OpenDental", domain: "opendental.com" },
+  { name: "Opes", domain: "opesconsulting.com" },
+  { name: "Ortho2 ViewPoint", domain: "ortho2.com" },
+  { name: "Ortho2Edge", domain: "ortho2.com" },
+  { name: "OrthoTrac", domain: "henryscheinone.com" },
+  { name: "Oryx", domain: "oryxdental.com" },
+  { name: "Paradigm", domain: "paradigmclinical.com" },
+  { name: "PBS Endo", domain: "pbsendo.com" },
+  { name: "PerioVision", domain: "henryscheinone.com" },
+  { name: "PracticeWeb", domain: "practiceweb.com" },
+  { name: "PracticeWorks", domain: "henryscheinone.com" },
+  { name: "Private Practice Software", domain: "privatepracticesoftware.com" },
+  { name: "Progident", domain: "progident.com" },
+  { name: "QSIDental Web", domain: "nextgen.com" },
+  { name: "Quadra", domain: "quadradental.com" },
+  { name: "Sensei Cloud", domain: "gosensei.com" },
+  { name: "SoftDent", domain: "caaboreal.com" },
+  { name: "Software of Excellence", domain: "softwareofexcellence.com" },
+  { name: "SuzyDental", domain: "suzydental.com" },
+  { name: "TDO", domain: "tdortho.com" },
+  { name: "Total Dental", domain: "totaldental.com" },
+  { name: "Tracker", domain: "gotracker.com" },
+  { name: "WinDent", domain: "windent.com" },
+  { name: "WinDentSQL", domain: "windent.com" },
+  { name: "WinOMS", domain: "winoms.com" },
+  { name: "XLDent", domain: "xldent.com" },
+];
+
+const PMSCard = ({ pms, index }: { pms: { name: string; domain: string }; index: number }) => {
+  const [imgError, setImgError] = useState(false);
+  const initials = pms.name.replace(/[^A-Z]/g, '').slice(0, 2) || pms.name.slice(0, 2).toUpperCase();
+  const hue = (pms.name.charCodeAt(0) * 47 + (pms.name.charCodeAt(1) || 0) * 13) % 360;
+
+  return (
+    <motion.div
+      custom={index}
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true }}
+      className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 hover:border-white/20 hover:bg-white/[0.04] transition-colors"
+    >
+      <div className="flex-shrink-0 w-9 h-9 rounded-lg overflow-hidden flex items-center justify-center bg-white/10">
+        {!imgError ? (
+          <img
+            src={`https://logo.clearbit.com/${pms.domain}`}
+            alt={pms.name}
+            className="w-9 h-9 object-contain"
+            onError={() => setImgError(true)}
+            loading="lazy"
+          />
+        ) : (
+          <div
+            className="w-9 h-9 rounded-lg flex items-center justify-center text-xs font-bold text-white"
+            style={{ backgroundColor: `hsl(${hue}, 50%, 35%)` }}
+          >
+            {initials}
+          </div>
+        )}
+      </div>
+      <span className="text-sm font-medium leading-tight">{pms.name}</span>
+    </motion.div>
+  );
+};
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -168,45 +268,9 @@ export default function IntegrationsPage() {
           </motion.div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 max-w-6xl mx-auto">
-            {[
-              "AbelDent", "AkituOne", "Autopia", "Axxium VisionR",
-              "ClearDent", "Curve Hero",
-              "DentalVision", "Dentech", "DentiMax", "DentiTek", "Dentonovo", "Dentrix", "Dolphin Management", "Domtrak", "Dox Pedo", "DSN-Dental", "DSN-OMS", "DSN-Perio",
-              "EagleSoft", "Easy Dental", "EndoVision", "Exceldent",
-              "Genesis", "Gold",
-              "iDentalSoft",
-              "LiveDDM",
-              "MacPractice", "Maxident", "MediaDent", "Mogo",
-              "OCS-Office Partner", "OmegaPrax", "OMSVision", "OpenDental", "Opes", "Ortho2 ViewPoint", "Ortho2Edge", "OrthoTrac", "Oryx",
-              "Paradigm", "PBS Endo", "PerioVision", "PracticeWeb", "PracticeWorks", "Private Practice Software", "Progident",
-              "QSIDental Web", "Quadra",
-              "Sensei Cloud", "SoftDent", "Software of Excellence", "SuzyDental",
-              "TDO", "Total Dental", "Tracker",
-              "WinDent", "WinDentSQL", "WinOMS",
-              "XLDent",
-            ].map((name, i) => {
-              const initials = name.replace(/[^A-Z]/g, '').slice(0, 2) || name.slice(0, 2).toUpperCase();
-              const hue = (name.charCodeAt(0) * 47 + name.charCodeAt(1) * 13) % 360;
-              return (
-                <motion.div
-                  key={name}
-                  custom={i}
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 hover:border-white/20 hover:bg-white/[0.04] transition-colors"
-                >
-                  <div
-                    className="flex-shrink-0 w-9 h-9 rounded-lg flex items-center justify-center text-xs font-bold text-white"
-                    style={{ backgroundColor: `hsl(${hue}, 50%, 35%)` }}
-                  >
-                    {initials}
-                  </div>
-                  <span className="text-sm font-medium leading-tight">{name}</span>
-                </motion.div>
-              );
-            })}
+            {pmsSystemsList.map((pms, i) => (
+              <PMSCard key={pms.name} pms={pms} index={i} />
+            ))}
           </div>
         </div>
       </section>
