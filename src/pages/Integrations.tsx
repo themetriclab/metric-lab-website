@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, Plug, Workflow, Zap, ShieldCheck, RefreshCw, BarChart3, Stethoscope } from "lucide-react";
+import { ArrowRight, Plug, Workflow, Zap, ShieldCheck, RefreshCw, BarChart3, Stethoscope, Calendar, Mail, MessageSquare, Database, FileText, Globe } from "lucide-react";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 import FAQWithSpiral from "@/components/ui/faq-section";
