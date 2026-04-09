@@ -122,14 +122,54 @@ const pmsSystemsList: { name: string; domain: string }[] = [
 ];
 
 // Group PMS systems by first letter
-const pmsGrouped = pmsSystemsList.reduce<Record<string, string[]>>((acc, pms) => {
+const pmsGrouped = pmsSystemsList.reduce<Record<string, { name: string; domain: string }[]>>((acc, pms) => {
   const letter = pms.name[0].toUpperCase();
   if (!acc[letter]) acc[letter] = [];
-  acc[letter].push(pms.name);
+  acc[letter].push(pms);
   return acc;
 }, {});
 
 const pmsLetters = Object.keys(pmsGrouped).sort();
+
+const getPmsLogoCandidates = (domain: string) => [
+  `https://${domain}/favicon.ico`,
+  `https://www.google.com/s2/favicons?sz=128&domain_url=https://${domain}`,
+  `https://icons.duckduckgo.com/ip3/${domain}.ico`,
+];
+
+const PMSItem = ({ pms }: { pms: { name: string; domain: string } }) => {
+  const [logoIndex, setLogoIndex] = useState(0);
+  const initials = pms.name.replace(/[^A-Z]/g, '').slice(0, 2) || pms.name.slice(0, 2).toUpperCase();
+  const hue = (pms.name.charCodeAt(0) * 47 + (pms.name.charCodeAt(1) || 0) * 13) % 360;
+  const logoCandidates = getPmsLogoCandidates(pms.domain);
+  const logoSrc = logoCandidates[logoIndex];
+  const hasLogoCandidate = logoIndex < logoCandidates.length;
+
+  return (
+    <li className="flex items-center gap-2 text-sm text-muted-foreground">
+      <div className="flex h-6 w-6 flex-shrink-0 items-center justify-center overflow-hidden rounded border border-white/10 bg-white">
+        {hasLogoCandidate ? (
+          <img
+            src={logoSrc}
+            alt={`${pms.name} logo`}
+            className="h-4 w-4 object-contain"
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setLogoIndex((c) => c + 1)}
+          />
+        ) : (
+          <div
+            className="flex h-full w-full items-center justify-center text-[8px] font-bold text-white"
+            style={{ backgroundColor: `hsl(${hue}, 50%, 35%)` }}
+          >
+            {initials}
+          </div>
+        )}
+      </div>
+      {pms.name}
+    </li>
+  );
+};
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -244,12 +284,9 @@ export default function IntegrationsPage() {
             {pmsLetters.map((letter) => (
               <div key={letter} className="break-inside-avoid mb-4">
                 <h3 className="text-lg font-bold text-foreground mb-2">{letter}</h3>
-                <ul className="space-y-1">
-                  {pmsGrouped[letter].map((name) => (
-                    <li key={name} className="text-sm text-muted-foreground flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-foreground/40 flex-shrink-0" />
-                      {name}
-                    </li>
+                <ul className="space-y-1.5">
+                  {pmsGrouped[letter].map((pms) => (
+                    <PMSItem key={pms.name} pms={pms} />
                   ))}
                 </ul>
               </div>
