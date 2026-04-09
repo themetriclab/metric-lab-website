@@ -127,6 +127,68 @@ export default function IntegrationsPage() {
         </div>
       </section>
 
+      {/* Dental CRM & PMS Integrations */}
+      <section className="py-24 bg-background relative z-10">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <span className="inline-block px-4 py-1 mb-6 text-sm font-medium border border-primary/30 rounded-full text-primary bg-primary/10">
+              <Stethoscope className="inline h-4 w-4 mr-1 -mt-0.5" /> Dental Industry
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Dental CRM & PMS Integrations
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              We connect with dental practice management and CRM systems that offer public APIs — automating patient workflows, scheduling, billing, and more via n8n.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {[
+              { name: "Open Dental", status: "full", description: "Full REST API for patients, appointments, claims, and more." },
+              { name: "Dentrix (via Henry Schein One)", status: "full", description: "API access for scheduling, patient records, and billing integration." },
+              { name: "Eaglesoft", status: "full", description: "Patterson's PMS with API support for clinical and administrative data." },
+              { name: "CareStack", status: "full", description: "Cloud-native PMS with open APIs for multi-location dental groups." },
+              { name: "Curve Dental", status: "full", description: "Cloud-based PMS with RESTful API for patient and practice data." },
+              { name: "Denticon (by Planet DDS)", status: "full", description: "Enterprise cloud PMS with comprehensive API partner integrations." },
+              { name: "tab32", status: "full", description: "Cloud PMS with API access for scheduling, imaging, and patient engagement." },
+              { name: "Dental Intelligence", status: "full", description: "Analytics platform with API for practice performance and patient data." },
+              { name: "NexHealth", status: "full", description: "Patient experience platform with robust API for scheduling and communications." },
+              { name: "Oryx", status: "readonly", description: "Dental PMS with read-only API access for data extraction and reporting." },
+              { name: "SoftDent", status: "readonly", description: "Legacy PMS with read-only API capabilities for data retrieval." },
+            ].map((system, i) => (
+              <motion.div
+                key={system.name}
+                custom={i}
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-white/20 hover:bg-white/[0.04] transition-colors"
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="text-lg font-semibold">{system.name}</h3>
+                  {system.status === "full" ? (
+                    <span className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-400 border border-green-500/20">
+                      <CheckCircle className="h-3 w-3" /> Full API
+                    </span>
+                  ) : (
+                    <span className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">
+                      <Eye className="h-3 w-3" /> Read Only
+                    </span>
+                  )}
+                </div>
+                <p className="text-sm text-muted-foreground">{system.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* FAQ Section with Spiral */}
       <section className="bg-background relative z-10">
         <FAQWithSpiral />
