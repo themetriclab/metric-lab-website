@@ -231,7 +231,7 @@ export default function IntegrationsPage() {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
             {integrationCategories.map((cat, i) => (
               <motion.div
                 key={cat.title}
@@ -240,19 +240,22 @@ export default function IntegrationsPage() {
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
-                className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-white/20 hover:bg-white/[0.04] transition-colors"
+                className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 hover:border-white/20 hover:bg-white/[0.04] transition-colors"
               >
-                <cat.icon className="h-8 w-8 text-primary mb-4" />
-                <h3 className="text-lg font-semibold mb-3">{cat.title}</h3>
-                <div className="flex flex-wrap gap-2">
+                <cat.icon className="h-6 w-6 text-primary mb-3" />
+                <h3 className="text-base font-semibold mb-3">{cat.title}</h3>
+                <div className="flex flex-wrap gap-1.5">
                   {cat.tools.map((tool) => (
                     <span
                       key={tool}
-                      className="text-xs px-3 py-1 rounded-full border border-white/10 text-muted-foreground"
+                      className="text-xs px-2.5 py-0.5 rounded-full border border-white/10 text-muted-foreground"
                     >
                       {tool}
                     </span>
                   ))}
+                  <span className="text-xs px-2.5 py-0.5 rounded-full border border-primary/30 text-primary bg-primary/10">
+                    +more
+                  </span>
                 </div>
               </motion.div>
             ))}
