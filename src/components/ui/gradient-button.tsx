@@ -7,7 +7,7 @@ const gradientButtonVariants = cva(
   [
     "gradient-button",
     "inline-flex items-center justify-center",
-    "rounded-[11px] min-w-[132px] px-9 py-4",
+    "rounded-full min-w-[132px] px-9 py-4",
     "text-base leading-[19px] font-[500] text-white",
     "font-sans font-bold",
     "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring",
@@ -33,14 +33,18 @@ export interface GradientButtonProps
 }
 
 const GradientButton = React.forwardRef<HTMLButtonElement, GradientButtonProps>(
-  ({ className, variant, asChild = false, ...props }, ref) => {
+  ({ className, variant, asChild = false, children, ...props }, ref) => {
     const Comp = asChild ? Slot : "button"
     return (
       <Comp
         className={cn(gradientButtonVariants({ variant, className }))}
         ref={ref}
         {...props}
-      />
+      >
+        <span className="shiny-inner relative z-[1] inline-flex items-center justify-center gap-2">
+          {children}
+        </span>
+      </Comp>
     )
   }
 )
