@@ -102,7 +102,7 @@ export default function IntegrationsPage() {
       </section>
 
       {/* Integration Categories */}
-      <section className="py-24 bg-background relative z-10">
+      <section className="py-24 relative z-10">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -148,7 +148,7 @@ export default function IntegrationsPage() {
       </section>
 
       {/* Dental PMS Integrations */}
-      <section className="py-24 bg-background relative z-10">
+      <section className="py-24 relative z-10">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -202,7 +202,7 @@ export default function IntegrationsPage() {
       </section>
 
       {/* FAQ Section with Spiral */}
-      <section className="bg-background relative z-10">
+      <section className="relative z-10">
         <FAQWithSpiral />
       </section>
     </div>
