@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Plug, Workflow, Zap, ShieldCheck, RefreshCw, BarChart3, Stethoscope, Calendar, Mail, MessageSquare, Database, FileText, Globe } from "lucide-react";
@@ -277,24 +277,25 @@ export default function IntegrationsPage() {
             </p>
           </motion.div>
 
-          <div className="max-w-6xl mx-auto space-y-4">
-            {Object.entries(
-              pmsSystemsList.reduce<Record<string, typeof pmsSystemsList>>((groups, pms) => {
+          <div className="max-w-6xl mx-auto flex flex-wrap gap-2 items-start">
+            {(() => {
+              let lastLetter = '';
+              return pmsSystemsList.map((pms, i) => {
                 const letter = pms.name[0].toUpperCase();
-                if (!groups[letter]) groups[letter] = [];
-                groups[letter].push(pms);
-                return groups;
-              }, {})
-            ).map(([letter, systems]) => (
-              <div key={letter} className="flex gap-4 items-start">
-                <span className="text-sm font-bold text-primary w-6 pt-3 flex-shrink-0">{letter}</span>
-                <div className="flex flex-wrap gap-2 flex-1">
-                  {systems.map((pms, i) => (
-                    <PMSCard key={pms.name} pms={pms} index={i} />
-                  ))}
-                </div>
-              </div>
-            ))}
+                const showLabel = letter !== lastLetter;
+                lastLetter = letter;
+                return (
+                  <React.Fragment key={pms.name}>
+                    {showLabel && (
+                      <span className="text-sm font-bold text-primary flex items-center px-2">
+                        {letter}
+                      </span>
+                    )}
+                    <PMSCard pms={pms} index={i} />
+                  </React.Fragment>
+                );
+              });
+            })()}
           </div>
         </div>
       </section>
