@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Plug, Workflow, Zap, ShieldCheck, RefreshCw, BarChart3, Stethoscope, Calendar, Mail, MessageSquare, Database, FileText, Globe } from "lucide-react";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { ParticleNetworkBackground } from "@/components/ui/particle-network-background";
-import FAQWithSpiral from "@/components/ui/faq-section";
+import { FAQ } from "@/components/ui/faq-tabs";
 
 const integrationCategories = [
   {
@@ -201,9 +201,44 @@ export default function IntegrationsPage() {
         </div>
       </section>
 
-      {/* FAQ Section with Spiral */}
-      <section className="relative z-10">
-        <FAQWithSpiral />
+      {/* FAQ Section */}
+      <section className="relative z-10 pb-24">
+        <FAQ
+          title="FAQ's"
+          subtitle="Frequently Asked Questions"
+          categories={{
+            "general": "General",
+            "integrations": "Integrations",
+            "ai-automation": "AI & Automation",
+            "pricing": "Pricing & Process",
+          }}
+          faqData={{
+            "general": [
+              { question: "What does The Metric Lab do?", answer: "We help businesses automate repetitive tasks, streamline workflows, and leverage AI to save time and increase efficiency. From CRM automation to AI-powered customer interactions, we build custom solutions tailored to your needs." },
+              { question: "Who is this for?", answer: "Our services are designed for small to mid-sized businesses, dental practices, service-based companies, and any organization looking to reduce manual work and scale operations with AI and automation." },
+              { question: "Do I need technical expertise to use your solutions?", answer: "Not at all. We handle the entire setup, integration, and maintenance. Our solutions are designed to be user-friendly and require no coding knowledge on your end." },
+              { question: "How long does it take to get started?", answer: "Most projects are scoped and started within 1–2 weeks. Simpler automations can be live within days, while more complex AI workflows may take 3–6 weeks depending on scope." },
+            ],
+            "integrations": [
+              { question: "What tools and platforms do you integrate with?", answer: "We integrate with 100+ tools including HubSpot, Salesforce, Google Calendar, Outlook, Slack, Twilio, Stripe, OpenAI, and many more. If it has an API, we can likely connect it." },
+              { question: "Do you work with dental practice management systems?", answer: "Yes! We specialize in dental PMS integrations and support 50+ systems including Dentrix, Open Dental, EagleSoft, Curve Hero, and many others." },
+              { question: "Can you connect tools that aren't listed?", answer: "Absolutely. We use n8n and custom API integrations to connect virtually any platform. If your tool has an API or webhook support, we can build a connection." },
+              { question: "What if my current software doesn't have an API?", answer: "We can explore alternative approaches such as browser automation, email parsing, or intermediary tools to bridge the gap. We'll find a solution that works." },
+            ],
+            "ai-automation": [
+              { question: "What kind of AI solutions do you offer?", answer: "We offer AI-powered chatbots, voice agents, document processing, lead scoring, content generation, sentiment analysis, and custom AI workflows using models from OpenAI, Google, and more." },
+              { question: "What is an AI voice agent?", answer: "An AI voice agent is an automated phone system that can answer calls, schedule appointments, answer FAQs, and route calls — all using natural language processing so callers feel like they're talking to a real person." },
+              { question: "Can AI really replace manual data entry?", answer: "Yes. AI can extract data from documents, emails, and forms, then automatically populate your CRM, spreadsheets, or database — reducing errors and freeing up your team's time." },
+              { question: "Is my data safe with AI automation?", answer: "Absolutely. We follow industry best practices for data security, use encrypted connections, and ensure compliance with relevant regulations. Your data never leaves your authorized platforms." },
+            ],
+            "pricing": [
+              { question: "How much do your services cost?", answer: "Pricing varies based on project scope and complexity. We offer both project-based pricing and monthly retainer plans. Contact us for a free consultation and custom quote." },
+              { question: "Do you offer ongoing support?", answer: "Yes. We offer maintenance and support plans to keep your automations running smoothly, make updates as your business evolves, and add new workflows as needed." },
+              { question: "What's the ROI on AI automation?", answer: "Most clients see significant time savings within the first month. Businesses typically save 10–30 hours per week on manual tasks, which translates to thousands of dollars in labor costs." },
+              { question: "Can I start small and scale up?", answer: "Absolutely. We recommend starting with one or two high-impact automations, measuring results, and then expanding. This approach minimizes risk and maximizes value." },
+            ],
+          }}
+        />
       </section>
     </div>
   );
