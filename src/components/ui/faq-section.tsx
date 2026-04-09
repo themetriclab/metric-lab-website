@@ -9,7 +9,7 @@ export default function FAQWithSpiral() {
     dotRadius: 1.8,
     duration: 3.0,
     color: "#ffffff",
-    gradient: "ocean" as const,
+    gradient: "ocean" as string,
     pulseEffect: true,
     opacityMin: 0.25,
     opacityMax: 0.9,
