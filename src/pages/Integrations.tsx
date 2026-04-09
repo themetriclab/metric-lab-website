@@ -9,32 +9,52 @@ const integrationCategories = [
   {
     icon: Plug,
     title: "CRM & Sales",
-    tools: ["HubSpot", "Salesforce", "GoHighLevel", "Pipedrive", "Close.io"],
+    tools: ["HubSpot", "Salesforce", "GoHighLevel", "Pipedrive", "Close.io", "Zoho CRM", "Freshsales", "Copper"],
+  },
+  {
+    icon: Calendar,
+    title: "Calendars & Scheduling",
+    tools: ["Google Calendar", "Outlook Calendar", "Apple Calendar", "CalDAV", "Zoho Calendar", "Amie", "Vimcal", "Microsoft Exchange", "Lark Calendar", "ICS Feed", "Cal.com", "Calendly"],
   },
   {
     icon: Workflow,
     title: "Automation Platforms",
-    tools: ["Make.com", "Zapier", "n8n", "Power Automate"],
+    tools: ["Make.com", "Zapier", "n8n", "Power Automate", "IFTTT"],
   },
   {
     icon: Zap,
     title: "Communication",
-    tools: ["Slack", "Twilio", "Vapi", "Google Workspace", "Microsoft Teams"],
+    tools: ["Slack", "Twilio", "Vapi", "Google Workspace", "Microsoft Teams", "Discord", "Telegram", "WhatsApp Business"],
+  },
+  {
+    icon: Mail,
+    title: "Email & Marketing",
+    tools: ["Mailchimp", "SendGrid", "ActiveCampaign", "Brevo", "ConvertKit", "Gmail", "Outlook"],
   },
   {
     icon: BarChart3,
     title: "Analytics & Data",
-    tools: ["Google Analytics", "Airtable", "Google Sheets", "PostgreSQL"],
+    tools: ["Google Analytics", "Airtable", "Google Sheets", "PostgreSQL", "MySQL", "MongoDB", "Notion"],
   },
   {
     icon: ShieldCheck,
     title: "AI & ML",
-    tools: ["OpenAI", "Anthropic", "Google Gemini", "ElevenLabs"],
+    tools: ["OpenAI", "Anthropic", "Google Gemini", "ElevenLabs", "Hugging Face", "Replicate"],
   },
   {
     icon: RefreshCw,
     title: "Payments & Commerce",
-    tools: ["Stripe", "Shopify", "QuickBooks", "Square"],
+    tools: ["Stripe", "Shopify", "QuickBooks", "Square", "PayPal", "WooCommerce"],
+  },
+  {
+    icon: FileText,
+    title: "Forms & Documents",
+    tools: ["Typeform", "JotForm", "Google Forms", "Google Docs", "DocuSign", "PandaDoc"],
+  },
+  {
+    icon: Globe,
+    title: "Social & Web",
+    tools: ["Facebook", "Instagram", "LinkedIn", "X (Twitter)", "YouTube", "WordPress", "Webflow"],
   },
 ];
 
