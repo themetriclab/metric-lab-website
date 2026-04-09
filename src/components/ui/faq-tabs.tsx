@@ -22,7 +22,7 @@ export const FAQ = ({
   const [selectedCategory, setSelectedCategory] = useState(categoryKeys[0]);
 
   return (
-    <div className={cn("mx-auto max-w-3xl py-16 px-4", className)}>
+    <div className={cn("mx-auto max-w-5xl py-16 px-4", className)}>
       <FAQHeader title={title} subtitle={subtitle} />
       <FAQTabs categories={categories} selected={selectedCategory} setSelected={setSelectedCategory} />
       <FAQList faqData={faqData} selected={selectedCategory} />
@@ -95,9 +95,11 @@ const FAQList = ({
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
             >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4">
               {questions.map((faq, index) => (
                 <FAQItem key={index} question={faq.question} answer={faq.answer} />
               ))}
+            </div>
             </motion.div>
           );
         }
