@@ -277,11 +277,24 @@ export default function IntegrationsPage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 max-w-6xl mx-auto">
-            {pmsSystemsList.map((pms, i) => (
-              <PMSCard key={pms.name} pms={pms} index={i} />
-            ))}
-          </div>
+          {(() => {
+            let currentLetter = '';
+            return pmsSystemsList.map((pms, i) => {
+              const firstLetter = pms.name[0].toUpperCase();
+              const showHeader = firstLetter !== currentLetter;
+              if (showHeader) currentLetter = firstLetter;
+              return (
+                <div key={pms.name} className={showHeader ? "col-span-full" : undefined}>
+                  {showHeader && (
+                    <h3 className="text-xl font-bold text-primary mb-2 mt-6 first:mt-0">{firstLetter}</h3>
+                  )}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    {/* Render in the parent grid instead */}
+                  </div>
+                </div>
+              );
+            });
+          })()}
         </div>
       </section>
 
