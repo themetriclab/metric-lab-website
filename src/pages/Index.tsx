@@ -315,8 +315,8 @@ export default function HomePage() {
               Our service is designed to help your business save time, reduce costs, and operate more efficiently using advanced AI automations. From workflow design to full system setup and ongoing optimization, we handle everything — so you can focus on running and growing your business.
             </p>
             <GradientButton asChild>
-              <Link to="/contact" className="gap-2">
-                Contact Us <ArrowRight className="w-4 h-4" />
+              <Link to="/contact" className="inline-flex items-center gap-2 whitespace-nowrap">
+                Contact Us <ArrowRight className="w-4 h-4 shrink-0" />
               </Link>
             </GradientButton>
           </motion.div>
