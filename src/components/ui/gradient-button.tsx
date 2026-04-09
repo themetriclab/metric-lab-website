@@ -41,7 +41,7 @@ const GradientButton = React.forwardRef<HTMLButtonElement, GradientButtonProps>(
         ref={ref}
         {...props}
       >
-        <span className="shiny-inner relative z-[1] inline-flex items-center justify-center gap-2">
+        <span className="shiny-inner relative z-[1] inline-flex items-center justify-center gap-2 whitespace-nowrap">
           {children}
         </span>
       </Comp>
