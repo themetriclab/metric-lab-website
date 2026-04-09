@@ -288,7 +288,7 @@ export default function IntegrationsPage() {
             ).map(([letter, systems]) => (
               <div key={letter} className="flex gap-4 items-start">
                 <span className="text-sm font-bold text-primary w-6 pt-3 flex-shrink-0">{letter}</span>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 flex-1">
+                <div className="flex flex-wrap gap-2 flex-1">
                   {systems.map((pms, i) => (
                     <PMSCard key={pms.name} pms={pms} index={i} />
                   ))}
