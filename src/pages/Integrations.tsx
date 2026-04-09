@@ -287,9 +287,9 @@ export default function IntegrationsPage() {
                 return (
                   <React.Fragment key={pms.name}>
                     {showLabel && (
-                      <div className="w-full mt-4 first:mt-0">
-                        <span className="text-sm font-bold text-primary">{letter}</span>
-                      </div>
+                      <span className="text-sm font-bold text-primary flex items-center px-2">
+                        {letter}
+                      </span>
                     )}
                     <PMSCard pms={pms} index={i} />
                   </React.Fragment>
