@@ -271,6 +271,7 @@ export default function IntegrationsPage() {
             {pmsSystemsList.map((pms, i) => (
               <PMSCard key={pms.name} pms={pms} index={i} />
             ))}
+          </div>
         </div>
       </section>
 
