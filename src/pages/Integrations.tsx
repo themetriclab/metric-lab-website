@@ -240,25 +240,20 @@ export default function IntegrationsPage() {
             </p>
           </motion.div>
 
-          <div className="max-w-6xl mx-auto flex flex-wrap gap-2 items-start">
-            {(() => {
-              let lastLetter = '';
-              return pmsSystemsList.map((pms, i) => {
-                const letter = pms.name[0].toUpperCase();
-                const showLabel = letter !== lastLetter;
-                lastLetter = letter;
-                return (
-                  <React.Fragment key={pms.name}>
-                    {showLabel && (
-                      <span className="text-sm font-bold text-primary flex items-center px-2">
-                        {letter}
-                      </span>
-                    )}
-                    <PMSCard pms={pms} index={i} />
-                  </React.Fragment>
-                );
-              });
-            })()}
+          <div className="max-w-5xl mx-auto columns-1 sm:columns-2 lg:columns-3 gap-8">
+            {pmsLetters.map((letter) => (
+              <div key={letter} className="break-inside-avoid mb-4">
+                <h3 className="text-lg font-bold text-foreground mb-2">{letter}</h3>
+                <ul className="space-y-1">
+                  {pmsGrouped[letter].map((name) => (
+                    <li key={name} className="text-sm text-muted-foreground flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-foreground/40 flex-shrink-0" />
+                      {name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
       </section>
