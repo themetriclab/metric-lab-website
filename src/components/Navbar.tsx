@@ -32,6 +32,7 @@ const AnimatedNavLink = ({
 const navItems = [
   { label: "Home", path: "/" },
   { label: "About", path: "/about" },
+  { label: "Services", path: "/services" },
   { label: "Integrations & FAQ's", path: "/integrations" },
   { label: "Blog", path: "/blog" },
   { label: "Contact", path: "/contact" },
