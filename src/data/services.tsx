@@ -33,6 +33,7 @@ export const services: ServiceData[] = [
       { title: "Appointment Booking", description: "AI books appointments directly into your calendar while qualifying leads." },
       { title: "Call Intelligence", description: "Get transcripts, sentiment analysis, and actionable summaries from every call." },
     ],
+    video: "/videos/ai-receptionist.mp4",
   },
   {
     slug: "workflow-automation",
@@ -54,6 +55,7 @@ export const services: ServiceData[] = [
       { title: "Client Onboarding", description: "Automated welcome sequences, document collection, and task assignments." },
       { title: "Smart Alerts", description: "Trigger real-time notifications to your team based on custom rules and events." },
     ],
+    video: "/videos/workflow-automation.mp4",
   },
   {
     slug: "lead-intake",
@@ -75,6 +77,7 @@ export const services: ServiceData[] = [
       { title: "Smart Forms", description: "Dynamic intake forms that adapt questions based on responses for higher completion." },
       { title: "Instant Notifications", description: "Get alerted the moment a lead comes in via SMS, email, or Slack." },
     ],
+    video: "/videos/lead-intake.mp4",
   },
   {
     slug: "custom-ai-builds",
@@ -96,6 +99,7 @@ export const services: ServiceData[] = [
       { title: "AI Agents", description: "Deploy intelligent agents that handle complex, multi-step tasks autonomously." },
       { title: "Operations Tools", description: "Internal dashboards, reporting systems, and automation tools built to your specs." },
     ],
+    video: "/videos/custom-ai-builds.mp4",
   },
   {
     slug: "ai-chatbot",
@@ -117,6 +121,7 @@ export const services: ServiceData[] = [
       { title: "Lead Capture Bot", description: "Qualify and capture leads through natural conversation — no forms needed." },
       { title: "Chat Analytics", description: "Track conversations, measure satisfaction, and identify trends across all interactions." },
     ],
+    video: "/videos/ai-chatbot.mp4",
   },
   {
     slug: "lead-outreach",
@@ -138,5 +143,6 @@ export const services: ServiceData[] = [
       { title: "SMS Campaigns", description: "Reach prospects directly with personalized text messages and automated follow-ups." },
       { title: "Lead Nurturing", description: "Automated drip campaigns that warm up leads and move them through your funnel." },
     ],
+    video: "/videos/lead-outreach.mp4",
   },
 ];
