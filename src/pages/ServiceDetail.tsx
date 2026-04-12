@@ -55,16 +55,6 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      {/* Missed Revenue Calculator — AI Receptionist only */}
-      {service.slug === "ai-receptionist" && (
-        <section className="py-16 bg-background relative z-10">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <MissedRevenueCalculator />
-            </div>
-          </div>
-        </section>
-      )}
 
 
       {/* Platforms */}
@@ -180,6 +170,12 @@ export default function ServiceDetail() {
                     )}
                   </motion.div>
 
+                  {/* Insert calculator right after "What an AI Receptionist Can Do" */}
+                  {service.slug === "ai-receptionist" && section.heading === "What an AI Receptionist Can Do" && (
+                    <div className="mt-12">
+                      <MissedRevenueCalculator />
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
