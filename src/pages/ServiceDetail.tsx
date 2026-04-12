@@ -170,6 +170,12 @@ export default function ServiceDetail() {
                     )}
                   </motion.div>
 
+                  {/* Insert calculator right after "What an AI Receptionist Can Do" */}
+                  {service.slug === "ai-receptionist" && section.heading === "What an AI Receptionist Can Do" && (
+                    <div className="mt-12">
+                      <MissedRevenueCalculator />
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
