@@ -194,7 +194,7 @@ export default function ServiceDetail() {
               transition={{ duration: 0.6 }}
               className="relative rounded-2xl border border-white/10 bg-card/50 backdrop-blur-sm p-8"
             >
-              <GlowingEffect spread={60} glow={true} disabled={false} proximity={100} borderWidth={1.5} />
+              
               <h2 className="text-2xl font-bold text-foreground mb-6">What's Included</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {service.features.map((feature) => (
