@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowLeft, CheckCircle } from "lucide-react";
+import { ArrowRight, ArrowLeft, CheckCircle, Check } from "lucide-react";
 import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
@@ -96,7 +96,7 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      {/* Benefits / Use cases */}
+      {/* Key Capabilities */}
       <section className="py-16 bg-background relative z-10">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
@@ -132,6 +132,46 @@ export default function ServiceDetail() {
         </div>
       </section>
 
+      {/* Detailed Content Sections */}
+      {service.content && service.content.length > 0 && (
+        <section className="py-16 bg-background relative z-10">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto space-y-16">
+              {service.content.map((section, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.6, delay: 0.1 }}
+                >
+                  <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+                    {section.heading}
+                  </h2>
+                  {section.body && (
+                    <p className="text-muted-foreground leading-relaxed mb-6">
+                      {section.body}
+                    </p>
+                  )}
+                  {section.bullets && section.bullets.length > 0 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {section.bullets.map((bullet, bIdx) => (
+                        <div key={bIdx} className="flex items-start gap-3">
+                          <div className="mt-1.5 w-5 h-5 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+                            <Check className="w-3 h-3 text-primary" />
+                          </div>
+                          <span className="text-muted-foreground text-sm leading-relaxed">{bullet}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* What's included */}
       <section className="py-16 bg-background relative z-10">
         <div className="container mx-auto px-4">
@@ -153,6 +193,39 @@ export default function ServiceDetail() {
                   </div>
                 ))}
               </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Businesses Choose The Metric Lab */}
+      <section className="py-16 bg-background relative z-10">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/5 via-card/80 to-card/50 backdrop-blur-sm p-8 md:p-12"
+            >
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+                Why Businesses Choose The Metric Lab
+              </h2>
+              <p className="text-muted-foreground leading-relaxed text-lg">
+                {service.slug === "ai-receptionist" &&
+                  "We do not build generic systems. We design AI receptionists around the real workflow of your business, the way your team operates, and the customer experience you want to create. A well-built AI receptionist does more than answer calls — it helps protect revenue, improve response time, reduce administrative friction, and create a more scalable front-end system."}
+                {service.slug === "workflow-automation" &&
+                  "We design workflow automation around the real operational needs of your business. Rather than layering automation on top of chaos, we help create cleaner systems that save time, improve consistency, and support growth in a more controlled way."}
+                {service.slug === "lead-intake" &&
+                  "We build lead intake automation around the actual way your business handles opportunities. The result is a cleaner, faster, more scalable intake process that helps your team stay organized and convert more of the demand you are already generating."}
+                {service.slug === "custom-ai-builds" &&
+                  "We approach automation with a business-first mindset. We focus on what is practical, what creates measurable value, and what actually fits the way your company runs. The result is a more refined, more efficient operation supported by automation that feels purposeful rather than forced."}
+                {service.slug === "ai-chatbot" &&
+                  "We build AI chatbots that are strategic, brand-aligned, and connected to your lead process. The goal is not simply to add a chatbot to your website, but to create a more effective digital experience that captures more value from the traffic you already have."}
+                {service.slug === "lead-outreach" &&
+                  "We build outreach systems that reflect how your business generates and nurtures opportunities. The goal is to create a more scalable, consistent outreach engine that works alongside your team — not replace them."}
+              </p>
             </motion.div>
           </div>
         </div>
