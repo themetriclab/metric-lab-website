@@ -55,16 +55,6 @@ export default function ServiceDetail() {
         </div>
       </section>
 
-      {/* Missed Revenue Calculator — AI Receptionist only */}
-      {service.slug === "ai-receptionist" && (
-        <section className="py-16 bg-background relative z-10">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <MissedRevenueCalculator />
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Platforms */}
       <section className="py-16 bg-background relative z-10">
@@ -150,34 +140,42 @@ export default function ServiceDetail() {
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto space-y-16">
               {service.content.map((section, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
-                >
-                  <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-                    {section.heading}
-                  </h2>
-                  {section.body && (
-                    <p className="text-muted-foreground leading-relaxed mb-6">
-                      {section.body}
-                    </p>
-                  )}
-                  {section.bullets && section.bullets.length > 0 && (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {section.bullets.map((bullet, bIdx) => (
-                        <div key={bIdx} className="flex items-start gap-3">
-                          <div className="mt-1.5 w-5 h-5 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
-                            <Check className="w-3 h-3 text-primary" />
+                <div key={idx}>
+                  <motion.div
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-50px" }}
+                    transition={{ duration: 0.6, delay: 0.1 }}
+                  >
+                    <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+                      {section.heading}
+                    </h2>
+                    {section.body && (
+                      <p className="text-muted-foreground leading-relaxed mb-6">
+                        {section.body}
+                      </p>
+                    )}
+                    {section.bullets && section.bullets.length > 0 && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {section.bullets.map((bullet, bIdx) => (
+                          <div key={bIdx} className="flex items-start gap-3">
+                            <div className="mt-1.5 w-5 h-5 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+                              <Check className="w-3 h-3 text-primary" />
+                            </div>
+                            <span className="text-muted-foreground text-sm leading-relaxed">{bullet}</span>
                           </div>
-                          <span className="text-muted-foreground text-sm leading-relaxed">{bullet}</span>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
+                    )}
+                  </motion.div>
+
+                  {/* Insert calculator right after "Example of Missed Revenue" */}
+                  {service.slug === "ai-receptionist" && section.heading === "Example of Missed Revenue" && (
+                    <div className="mt-12">
+                      <MissedRevenueCalculator />
                     </div>
                   )}
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
