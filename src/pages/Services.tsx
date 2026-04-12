@@ -164,7 +164,7 @@ export default function ServicesPage() {
       {/* Services list */}
       <section className="py-20 bg-background relative z-10">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-[90rem] mx-auto">
+          <div className="space-y-10 max-w-6xl mx-auto">
             {services.map((service, i) => (
               <ServiceShowcaseCard key={service.slug} service={service} index={i} />
             ))}
