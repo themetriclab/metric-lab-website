@@ -27,7 +27,7 @@ function ServiceShowcaseCard({ service, index }: { service: typeof services[0]; 
       viewport={{ once: true, margin: "-50px" }}
     >
       <Link to={`/services/${service.slug}`} className="group block">
-        <div className="relative rounded-3xl border border-white/[0.08] bg-[hsl(220,20%,7%)] overflow-hidden transition-all duration-500 hover:border-primary/30 hover:shadow-[0_0_60px_-15px_hsl(var(--primary)/0.2)]">
+        <div className="relative rounded-2xl border border-white/[0.08] bg-[hsl(220,20%,7%)] overflow-hidden transition-all duration-500 hover:border-primary/30 hover:shadow-[0_0_60px_-15px_hsl(var(--primary)/0.2)]">
           {/* Video background - low opacity */}
           <video
             autoPlay
@@ -39,89 +39,56 @@ function ServiceShowcaseCard({ service, index }: { service: typeof services[0]; 
             <source src={service.video} type="video/mp4" />
           </video>
 
-          {/* Dark overlay on top of video */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[hsl(220,20%,7%)]/90 via-[hsl(220,20%,7%)]/70 to-transparent" />
+          {/* Dark overlay */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[hsl(220,20%,7%)]/80 to-[hsl(220,20%,7%)]/95" />
 
-          <div className="relative z-10 flex flex-col lg:flex-row">
-            {/* Left side - Main content */}
-            <div className="relative flex-1 p-8 md:p-12 overflow-hidden">
-              {/* Decorative arcs */}
-              <svg className="absolute left-0 bottom-0 w-[320px] h-[320px] opacity-[0.06] pointer-events-none" viewBox="0 0 320 320" fill="none">
-                <circle cx="80" cy="240" r="60" stroke="hsl(var(--primary))" strokeWidth="1"/>
-                <circle cx="80" cy="240" r="120" stroke="hsl(var(--primary))" strokeWidth="1"/>
-                <circle cx="80" cy="240" r="180" stroke="hsl(var(--primary))" strokeWidth="1"/>
-                <circle cx="80" cy="240" r="240" stroke="hsl(var(--primary))" strokeWidth="1"/>
-              </svg>
-
-              {/* Service icon with glow ring */}
-              <div className="relative w-16 h-16 mb-6">
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/30 to-primary/5 blur-md" />
-                <div className="relative w-16 h-16 rounded-full border-2 border-primary/40 bg-background/80 flex items-center justify-center">
-                  <Icon className="w-7 h-7 text-primary" />
-                </div>
+          <div className="relative z-10 p-6 md:p-8">
+            {/* Service icon */}
+            <div className="relative w-12 h-12 mb-4">
+              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/30 to-primary/5 blur-md" />
+              <div className="relative w-12 h-12 rounded-full border-2 border-primary/40 bg-background/80 flex items-center justify-center">
+                <Icon className="w-5 h-5 text-primary" />
               </div>
-
-              {/* Visible title */}
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-                {service.title}
-              </h2>
-
-              {/* Platform logos grid */}
-              <div className="grid grid-cols-4 gap-3 my-6 max-w-[320px]">
-                {service.platforms.slice(0, 7).map((platform) => (
-                  <div
-                    key={platform}
-                    className="aspect-square rounded-xl border border-white/[0.08] bg-white/[0.03] flex items-center justify-center hover:border-white/20 hover:bg-white/[0.06] transition-all duration-300"
-                  >
-                    <PlatformLogoIcon name={platform} className="w-8 h-8" />
-                  </div>
-                ))}
-                <div className="aspect-square rounded-xl border border-dashed border-primary/20 bg-primary/[0.03] flex items-center justify-center">
-                  <span className="text-xs font-medium text-primary">+more</span>
-                </div>
-              </div>
-
-              {/* Tagline & description */}
-              <h3 className="text-lg font-semibold text-primary/90 mb-2">
-                {service.tagline}
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed max-w-md">
-                {service.description}
-              </p>
             </div>
 
-            {/* Right side - Video preview panel */}
-            <div className="relative lg:w-[340px] xl:w-[380px] shrink-0 p-4 lg:p-6">
-              <div className="relative h-full min-h-[280px] rounded-2xl overflow-hidden border border-white/[0.06]">
-                {/* Video in the panel */}
-                <video
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="absolute inset-0 w-full h-full object-cover opacity-40"
+            {/* Title */}
+            <h2 className="text-xl md:text-2xl font-bold text-foreground mb-2">
+              {service.title}
+            </h2>
+
+            {/* Description */}
+            <p className="text-muted-foreground text-sm leading-relaxed mb-5 line-clamp-3">
+              {service.description}
+            </p>
+
+            {/* Platform logos grid */}
+            <div className="grid grid-cols-4 gap-2 mb-5">
+              {service.platforms.slice(0, 7).map((platform) => (
+                <div
+                  key={platform}
+                  className="aspect-square rounded-lg border border-white/[0.08] bg-white/[0.03] flex items-center justify-center hover:border-white/20 transition-all duration-300"
                 >
-                  <source src={service.video} type="video/mp4" />
-                </video>
-
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
-
-                {/* Content overlay */}
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <h3 className="text-lg md:text-xl font-bold text-foreground mb-3 leading-tight">
-                    {service.title}
-                  </h3>
-                  <div className="flex items-center gap-3">
-                    <div className="flex gap-0.5">
-                      {[...Array(5)].map((_, si) => (
-                        <Star key={si} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                    <span className="text-xs text-muted-foreground">Trusted by businesses</span>
-                  </div>
+                  <PlatformLogoIcon name={platform} className="w-6 h-6" />
                 </div>
+              ))}
+              <div className="aspect-square rounded-lg border border-dashed border-primary/20 bg-primary/[0.03] flex items-center justify-center">
+                <span className="text-[10px] font-medium text-primary">+more</span>
               </div>
+            </div>
+
+            {/* Rating & CTA */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="flex gap-0.5">
+                  {[...Array(5)].map((_, si) => (
+                    <Star key={si} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                  ))}
+                </div>
+                <span className="text-xs text-muted-foreground">Trusted</span>
+              </div>
+              <span className="text-xs font-medium text-primary group-hover:translate-x-1 transition-transform">
+                Learn more →
+              </span>
             </div>
           </div>
         </div>
