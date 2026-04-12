@@ -76,7 +76,7 @@ export default function MissedRevenueCalculator() {
               value={[avgJobValue]}
               onValueChange={(v) => setAvgJobValue(v[0])}
               min={0}
-              max={50000}
+              max={20000}
               step={50}
               showTooltip
               tooltipContent={(v) => `$${v.toLocaleString()}`}
