@@ -31,7 +31,7 @@ export default function ServiceDetail() {
       </div>
 
       {/* Hero */}
-      <section className="py-20 bg-background relative z-10">
+      <section className="py-20 relative z-10">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -58,7 +58,7 @@ export default function ServiceDetail() {
 
 
       {/* Platforms */}
-      <section className="py-16 bg-background relative z-10">
+      <section className="py-16 relative z-10">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -100,7 +100,7 @@ export default function ServiceDetail() {
       </section>
 
       {/* Key Capabilities */}
-      <section className="py-16 bg-background relative z-10">
+      <section className="py-16 relative z-10">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <motion.div
@@ -137,7 +137,7 @@ export default function ServiceDetail() {
 
       {/* Detailed Content Sections */}
       {service.content && service.content.length > 0 && (
-        <section className="py-16 bg-background relative z-10">
+        <section className="py-16 relative z-10">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto space-y-16">
               {service.content.map((section, idx) => (
@@ -184,7 +184,7 @@ export default function ServiceDetail() {
       )}
 
       {/* What's included */}
-      <section className="py-16 bg-background relative z-10">
+      <section className="py-16 relative z-10">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <motion.div
@@ -210,7 +210,7 @@ export default function ServiceDetail() {
       </section>
 
       {/* Why Businesses Choose The Metric Lab */}
-      <section className="py-16 bg-background relative z-10">
+      <section className="py-16 relative z-10">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <motion.div
@@ -243,7 +243,7 @@ export default function ServiceDetail() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 bg-background relative z-10">
+      <section className="py-24 relative z-10">
         <div className="container mx-auto px-4 text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
