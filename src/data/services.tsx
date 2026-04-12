@@ -56,6 +56,10 @@ export const services: ServiceData[] = [
         ],
       },
       {
+        heading: "Example of Missed Revenue",
+        body: "Say Jeff's Plumbing Business misses an average of 2.5 calls per day. That's 12.5 missed calls per week, or about 50 per month. With an average job value of $200 and 60% being real service opportunities, that's 30 real opportunities missed — roughly $6,000 per month in potential revenue simply from unanswered calls. Even when a caller is not ready to book immediately, a well-built AI receptionist can still answer questions, create a better first impression, and help turn more inquiries into real opportunities.",
+      },
+      {
         heading: "Custom Built Around Your Business",
         body: "Every AI receptionist we build begins with a discovery call. This is where we learn how your business works, how your team currently handles calls, what types of questions customers ask, and what outcomes you want from the system.",
         bullets: [
@@ -94,10 +98,6 @@ export const services: ServiceData[] = [
           "Creating more consistent customer handling",
           "Helping businesses scale call coverage more efficiently",
         ],
-      },
-      {
-        heading: "Example of Missed Revenue",
-        body: "Say Jeff's Plumbing Business misses an average of 2.5 calls per day. That's 12.5 missed calls per week, or about 50 per month. With an average job value of $200 and 60% being real service opportunities, that's 30 real opportunities missed — roughly $6,000 per month in potential revenue simply from unanswered calls. Even when a caller is not ready to book immediately, a well-built AI receptionist can still answer questions, create a better first impression, and help turn more inquiries into real opportunities.",
       },
       {
         heading: "AI Receptionist Pricing",
