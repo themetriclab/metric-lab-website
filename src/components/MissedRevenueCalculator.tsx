@@ -83,7 +83,7 @@ export default function MissedRevenueCalculator() {
             />
             <div className="flex justify-between text-xs text-muted-foreground mt-1.5">
               <span>$0</span>
-              <span>$50,000</span>
+              <span>$20,000</span>
             </div>
           </div>
 
