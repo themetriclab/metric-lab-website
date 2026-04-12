@@ -6,6 +6,7 @@ import { GradientButton } from "@/components/ui/gradient-button";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
 import { PlatformLogoIcon } from "@/components/PlatformLogos";
 import { services } from "@/data/services";
+import MissedRevenueCalculator from "@/components/MissedRevenueCalculator";
 
 export default function ServiceDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -53,6 +54,17 @@ export default function ServiceDetail() {
           </motion.div>
         </div>
       </section>
+
+      {/* Missed Revenue Calculator — AI Receptionist only */}
+      {service.slug === "ai-receptionist" && (
+        <section className="py-16 bg-background relative z-10">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto">
+              <MissedRevenueCalculator />
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Platforms */}
       <section className="py-16 bg-background relative z-10">
