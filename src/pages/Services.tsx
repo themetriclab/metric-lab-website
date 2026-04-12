@@ -28,7 +28,21 @@ function ServiceShowcaseCard({ service, index }: { service: typeof services[0]; 
     >
       <Link to={`/services/${service.slug}`} className="group block">
         <div className="relative rounded-3xl border border-white/[0.08] bg-[hsl(220,20%,7%)] overflow-hidden transition-all duration-500 hover:border-primary/30 hover:shadow-[0_0_60px_-15px_hsl(var(--primary)/0.2)]">
-          <div className="flex flex-col lg:flex-row">
+          {/* Video background - low opacity */}
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover opacity-[0.07] pointer-events-none"
+          >
+            <source src={service.video} type="video/mp4" />
+          </video>
+
+          {/* Dark overlay on top of video */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[hsl(220,20%,7%)]/90 via-[hsl(220,20%,7%)]/70 to-transparent" />
+
+          <div className="relative z-10 flex flex-col lg:flex-row">
             {/* Left side - Main content */}
             <div className="relative flex-1 p-8 md:p-12 overflow-hidden">
               {/* Decorative arcs */}
@@ -40,15 +54,20 @@ function ServiceShowcaseCard({ service, index }: { service: typeof services[0]; 
               </svg>
 
               {/* Service icon with glow ring */}
-              <div className="relative w-16 h-16 mb-8">
+              <div className="relative w-16 h-16 mb-6">
                 <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/30 to-primary/5 blur-md" />
                 <div className="relative w-16 h-16 rounded-full border-2 border-primary/40 bg-background/80 flex items-center justify-center">
                   <Icon className="w-7 h-7 text-primary" />
                 </div>
               </div>
 
+              {/* Visible title */}
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+                {service.title}
+              </h2>
+
               {/* Platform logos grid */}
-              <div className="grid grid-cols-4 gap-3 mb-8 max-w-[320px]">
+              <div className="grid grid-cols-4 gap-3 my-6 max-w-[320px]">
                 {service.platforms.slice(0, 7).map((platform) => (
                   <div
                     key={platform}
@@ -57,33 +76,36 @@ function ServiceShowcaseCard({ service, index }: { service: typeof services[0]; 
                     <PlatformLogoIcon name={platform} className="w-8 h-8" />
                   </div>
                 ))}
-                {/* +more cell */}
                 <div className="aspect-square rounded-xl border border-dashed border-primary/20 bg-primary/[0.03] flex items-center justify-center">
                   <span className="text-xs font-medium text-primary">+more</span>
                 </div>
               </div>
 
-              {/* Title & description */}
-              <h2 className="text-xl md:text-2xl font-bold text-primary/90 mb-3 group-hover:text-primary transition-colors duration-300">
+              {/* Tagline & description */}
+              <h3 className="text-lg font-semibold text-primary/90 mb-2">
                 {service.tagline}
-              </h2>
+              </h3>
               <p className="text-muted-foreground text-sm leading-relaxed max-w-md">
                 {service.description}
               </p>
             </div>
 
-            {/* Right side - Visual panel */}
+            {/* Right side - Video preview panel */}
             <div className="relative lg:w-[340px] xl:w-[380px] shrink-0 p-4 lg:p-6">
-              <div className="relative h-full min-h-[280px] rounded-2xl overflow-hidden bg-gradient-to-br from-primary/20 via-primary/10 to-cyan-500/10 border border-white/[0.06]">
+              <div className="relative h-full min-h-[280px] rounded-2xl overflow-hidden border border-white/[0.06]">
+                {/* Video in the panel */}
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="absolute inset-0 w-full h-full object-cover opacity-40"
+                >
+                  <source src={service.video} type="video/mp4" />
+                </video>
+
                 {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                
-                {/* Abstract visual - mesh gradient */}
-                <div className="absolute inset-0">
-                  <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-primary/20 rounded-full blur-3xl" />
-                  <div className="absolute bottom-1/3 right-1/4 w-24 h-24 bg-cyan-400/15 rounded-full blur-2xl" />
-                  <div className="absolute top-1/2 right-1/3 w-20 h-20 bg-blue-500/10 rounded-full blur-2xl" />
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10" />
 
                 {/* Content overlay */}
                 <div className="absolute bottom-0 left-0 right-0 p-6">
@@ -91,10 +113,9 @@ function ServiceShowcaseCard({ service, index }: { service: typeof services[0]; 
                     {service.title}
                   </h3>
                   <div className="flex items-center gap-3">
-                    {/* Star rating */}
                     <div className="flex gap-0.5">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
+                      {[...Array(5)].map((_, si) => (
+                        <Star key={si} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
                       ))}
                     </div>
                     <span className="text-xs text-muted-foreground">Trusted by businesses</span>
