@@ -9,6 +9,7 @@ export interface ServiceData {
   platforms: string[];
   features: string[];
   benefits: { title: string; description: string }[];
+  video: string;
 }
 
 export const services: ServiceData[] = [
