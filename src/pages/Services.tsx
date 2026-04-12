@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { PlatformLogoIcon } from "@/components/PlatformLogos";
@@ -11,9 +11,103 @@ const fadeUp = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.1, duration: 0.6, ease: "easeOut" as const },
+    transition: { delay: i * 0.12, duration: 0.7, ease: "easeOut" as const },
   }),
 };
+
+function ServiceShowcaseCard({ service, index }: { service: typeof services[0]; index: number }) {
+  const Icon = service.icon;
+
+  return (
+    <motion.div
+      custom={index}
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-50px" }}
+    >
+      <Link to={`/services/${service.slug}`} className="group block">
+        <div className="relative rounded-3xl border border-white/[0.08] bg-[hsl(220,20%,7%)] overflow-hidden transition-all duration-500 hover:border-primary/30 hover:shadow-[0_0_60px_-15px_hsl(var(--primary)/0.2)]">
+          <div className="flex flex-col lg:flex-row">
+            {/* Left side - Main content */}
+            <div className="relative flex-1 p-8 md:p-12 overflow-hidden">
+              {/* Decorative arcs */}
+              <svg className="absolute left-0 bottom-0 w-[320px] h-[320px] opacity-[0.06] pointer-events-none" viewBox="0 0 320 320" fill="none">
+                <circle cx="80" cy="240" r="60" stroke="hsl(var(--primary))" strokeWidth="1"/>
+                <circle cx="80" cy="240" r="120" stroke="hsl(var(--primary))" strokeWidth="1"/>
+                <circle cx="80" cy="240" r="180" stroke="hsl(var(--primary))" strokeWidth="1"/>
+                <circle cx="80" cy="240" r="240" stroke="hsl(var(--primary))" strokeWidth="1"/>
+              </svg>
+
+              {/* Service icon with glow ring */}
+              <div className="relative w-16 h-16 mb-8">
+                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/30 to-primary/5 blur-md" />
+                <div className="relative w-16 h-16 rounded-full border-2 border-primary/40 bg-background/80 flex items-center justify-center">
+                  <Icon className="w-7 h-7 text-primary" />
+                </div>
+              </div>
+
+              {/* Platform logos grid */}
+              <div className="grid grid-cols-4 gap-3 mb-8 max-w-[320px]">
+                {service.platforms.slice(0, 7).map((platform) => (
+                  <div
+                    key={platform}
+                    className="aspect-square rounded-xl border border-white/[0.08] bg-white/[0.03] flex items-center justify-center hover:border-white/20 hover:bg-white/[0.06] transition-all duration-300"
+                  >
+                    <PlatformLogoIcon name={platform} className="w-8 h-8" />
+                  </div>
+                ))}
+                {/* +more cell */}
+                <div className="aspect-square rounded-xl border border-dashed border-primary/20 bg-primary/[0.03] flex items-center justify-center">
+                  <span className="text-xs font-medium text-primary">+more</span>
+                </div>
+              </div>
+
+              {/* Title & description */}
+              <h2 className="text-xl md:text-2xl font-bold text-primary/90 mb-3 group-hover:text-primary transition-colors duration-300">
+                {service.tagline}
+              </h2>
+              <p className="text-muted-foreground text-sm leading-relaxed max-w-md">
+                {service.description}
+              </p>
+            </div>
+
+            {/* Right side - Visual panel */}
+            <div className="relative lg:w-[340px] xl:w-[380px] shrink-0 p-4 lg:p-6">
+              <div className="relative h-full min-h-[280px] rounded-2xl overflow-hidden bg-gradient-to-br from-primary/20 via-primary/10 to-cyan-500/10 border border-white/[0.06]">
+                {/* Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                
+                {/* Abstract visual - mesh gradient */}
+                <div className="absolute inset-0">
+                  <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-primary/20 rounded-full blur-3xl" />
+                  <div className="absolute bottom-1/3 right-1/4 w-24 h-24 bg-cyan-400/15 rounded-full blur-2xl" />
+                  <div className="absolute top-1/2 right-1/3 w-20 h-20 bg-blue-500/10 rounded-full blur-2xl" />
+                </div>
+
+                {/* Content overlay */}
+                <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <h3 className="text-lg md:text-xl font-bold text-foreground mb-3 leading-tight">
+                    {service.title}
+                  </h3>
+                  <div className="flex items-center gap-3">
+                    {/* Star rating */}
+                    <div className="flex gap-0.5">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
+                      ))}
+                    </div>
+                    <span className="text-xs text-muted-foreground">Trusted by businesses</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Link>
+    </motion.div>
+  );
+}
 
 export default function ServicesPage() {
   return (
@@ -46,82 +140,13 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Services Grid */}
+      {/* Services list */}
       <section className="py-20 bg-background relative z-10">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, i) => {
-              const Icon = service.icon;
-              return (
-                <motion.div
-                  key={service.slug}
-                  custom={i}
-                  variants={fadeUp}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "-50px" }}
-                >
-                  <Link
-                    to={`/services/${service.slug}`}
-                    className="group block h-full"
-                  >
-                    <div className="relative h-full rounded-2xl border border-white/10 bg-card/60 backdrop-blur-md overflow-hidden transition-all duration-500 hover:border-primary/40 hover:shadow-[0_0_40px_-10px_hsl(var(--primary)/0.3)]">
-                      {/* Fancy gradient background */}
-                      <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-transparent to-cyan-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                      <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-primary/10 to-transparent rounded-full blur-3xl -translate-y-10 translate-x-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-
-                      <div className="relative z-10 p-8 flex flex-col h-full">
-                        {/* Icon */}
-                        <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors duration-300">
-                          <Icon className="w-7 h-7 text-primary" />
-                        </div>
-
-                        {/* Title & tagline */}
-                        <h2 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors duration-300">
-                          {service.title}
-                        </h2>
-                        <p className="text-sm text-primary/70 font-medium mb-4">
-                          {service.tagline}
-                        </p>
-
-                        {/* Description */}
-                        <p className="text-muted-foreground text-sm leading-relaxed mb-8 flex-1">
-                          {service.description}
-                        </p>
-
-                        {/* Platform logos */}
-                        <div className="space-y-3 mb-6">
-                          <p className="text-xs font-medium text-muted-foreground/60 uppercase tracking-wider">
-                            Integrates with
-                          </p>
-                          <div className="flex flex-wrap gap-2">
-                            {service.platforms.slice(0, 5).map((platform) => (
-                              <div
-                                key={platform}
-                                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-background/60 border border-white/5 text-xs text-muted-foreground"
-                              >
-                                <PlatformLogoIcon name={platform} className="w-4 h-4" />
-                                <span>{platform}</span>
-                              </div>
-                            ))}
-                            {service.platforms.length > 5 && (
-                              <div className="flex items-center px-2.5 py-1.5 rounded-lg bg-primary/5 border border-primary/10 text-xs text-primary font-medium">
-                                +{service.platforms.length - 5} more
-                              </div>
-                            )}
-                          </div>
-                        </div>
-
-                        {/* CTA arrow */}
-                        <div className="flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all duration-300">
-                          Learn more <ArrowRight className="w-4 h-4 shrink-0" />
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                </motion.div>
-              );
-            })}
+          <div className="space-y-10 max-w-6xl mx-auto">
+            {services.map((service, i) => (
+              <ServiceShowcaseCard key={service.slug} service={service} index={i} />
+            ))}
           </div>
         </div>
       </section>
