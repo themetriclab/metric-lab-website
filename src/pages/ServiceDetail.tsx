@@ -17,8 +17,8 @@ export default function ServiceDetail() {
   const Icon = service.icon;
 
   return (
-    <div className="min-h-screen pt-24 relative">
-      <AISwarmBackground />
+    <div className="min-h-screen pt-24 relative [background:radial-gradient(125%_125%_at_50%_10%,#000_40%,#1e3a8a_100%)]">
+      <div className="absolute inset-0 -z-0 h-full w-full bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:6rem_4rem]" />
 
       {/* Back link */}
       <div className="container mx-auto px-4 pt-8 relative z-10">
