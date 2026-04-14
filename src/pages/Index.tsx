@@ -126,7 +126,7 @@ export default function HomePage() {
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <GradientButton asChild>
-                  <Link to="/contact" className="inline-flex items-center gap-2 whitespace-nowrap">
+                  <Link to="/services" className="inline-flex items-center gap-2 whitespace-nowrap">
                     Explore AI Solutions <ArrowRight className="w-4 h-4 shrink-0" />
                   </Link>
                 </GradientButton>
