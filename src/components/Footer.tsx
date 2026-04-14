@@ -96,9 +96,14 @@ export default function Footer() {
           <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} The Metric Lab. All rights reserved.
           </p>
-          <p className="text-xs text-muted-foreground">
-            themetriclab@gmail.com
-          </p>
+          <div className="flex items-center gap-4">
+            <Link to="/privacy" className="text-xs text-muted-foreground hover:text-primary transition-colors">
+              Privacy Policy
+            </Link>
+            <p className="text-xs text-muted-foreground">
+              themetriclab@gmail.com
+            </p>
+          </div>
         </div>
       </div>
 
