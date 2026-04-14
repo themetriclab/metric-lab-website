@@ -15,6 +15,7 @@ import NotFound from "./pages/NotFound";
 import Integrations from "./pages/Integrations";
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 
 const queryClient = new QueryClient();
 
@@ -35,6 +36,7 @@ const App = () => (
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/integrations" element={<Integrations />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />
