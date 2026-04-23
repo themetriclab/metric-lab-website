@@ -12,7 +12,6 @@ const automationOptions = [
   "Email & text automation",
   "Workflow automation (bookings, reminders, follow-ups)",
   "Lead intake automation",
-  "AI website chatbot",
   "Something custom",
 ];
 

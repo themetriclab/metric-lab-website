@@ -21,7 +21,6 @@ export default function Footer() {
         { label: "Workflow Automation", href: "/contact" },
         { label: "Lead Intake", href: "/contact" },
         { label: "Custom AI Builds", href: "/contact" },
-        { label: "AI Chatbot", href: "/contact" },
         { label: "Lead Outreach", href: "/contact" },
       ],
     },

@@ -407,14 +407,6 @@ const serviceFlows = [
     viewBox: "0 0 1200 340",
   },
   {
-    id: "chatbot",
-    label: "AI Chatbot",
-    icon: <MessageSquare size={14} />,
-    nodes: chatbotNodes,
-    edges: chatbotEdges,
-    viewBox: "-10 -20 1280 430",
-  },
-  {
     id: "outreach",
     label: "Lead Outreach",
     icon: <Mail size={14} />,

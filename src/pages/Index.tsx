@@ -60,12 +60,6 @@ const services = [
     cta: "Build Something Custom",
   },
   {
-    icon: MessageSquare,
-    title: "AI Website Chatbot",
-    description: "Give your website a smart 24/7 AI chatbot that instantly answers questions, guides visitors, qualifies leads, books appointments, and connects to your real data — fully custom and integrated with your tools.",
-    cta: "Add a Chatbot",
-  },
-  {
     icon: Mail,
     title: "AI-Powered Lead Outreach",
     description: "Automate your email and text outreach using AI-driven messages that contact prospects instantly, personalize every interaction, and follow up automatically — nurturing warm leads without manual effort.",
