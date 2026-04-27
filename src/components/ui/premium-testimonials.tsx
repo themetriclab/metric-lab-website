@@ -27,7 +27,7 @@ const testimonials = [
     company: "Cooper Roofing & Exteriors",
     initials: "DC",
     rating: 5,
-    text: "I wasn't sure about AI at first, but it's been brilliant. The chatbot handles enquiries while we're up on a roof, and the scheduling just takes care of itself. Best decision I've made for the business. Any trades company looking to save time needs this.",
+    text: "I wasn't sure about AI at first, but it's been brilliant. The AI receptionist handles enquiries while we're up on a roof, and the scheduling just takes care of itself. Best decision I've made for the business. Any trades company looking to save time needs this.",
     results: ["Saves hours weekly", "Captures every enquiry", "Game changer"]
   },
   {
