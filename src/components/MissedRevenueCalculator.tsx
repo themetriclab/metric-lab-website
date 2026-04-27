@@ -76,14 +76,14 @@ export default function MissedRevenueCalculator() {
               value={[avgJobValue]}
               onValueChange={(v) => setAvgJobValue(v[0])}
               min={0}
-              max={20000}
+              max={10000}
               step={50}
               showTooltip
               tooltipContent={(v) => `$${v.toLocaleString()}`}
             />
             <div className="flex justify-between text-xs text-muted-foreground mt-1.5">
               <span>$0</span>
-              <span>$20,000</span>
+              <span>$10,000</span>
             </div>
           </div>
 
