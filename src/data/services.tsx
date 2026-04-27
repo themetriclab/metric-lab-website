@@ -246,7 +246,7 @@ export const services: ServiceData[] = [
       },
       {
         heading: "How It Works",
-        body: "A lead can come in through a phone call, website form, chatbot, contact page, or marketing campaign. Once that happens, the automation captures the information and sends it where it needs to go — logging the lead into your CRM, sending a summary to your team, assigning the inquiry internally, tagging by service type, and triggering follow-up automatically.",
+        body: "A lead can come in through a phone call, website form, contact page, or marketing campaign. Once that happens, the automation captures the information and sends it where it needs to go — logging the lead into your CRM, sending a summary to your team, assigning the inquiry internally, tagging by service type, and triggering follow-up automatically.",
       },
       {
         heading: "Custom Built Around Your Sales Flow",
@@ -322,7 +322,6 @@ export const services: ServiceData[] = [
         bullets: [
           "AI receptionists and AI voice agents",
           "Lead intake systems and workflow automation",
-          "Chatbot automation and follow-up systems",
           "CRM automations and booking/scheduling workflows",
           "Internal alerts and notifications",
           "Cross-platform data syncing",
@@ -409,7 +408,7 @@ export const services: ServiceData[] = [
       },
       {
         heading: "How It Works",
-        body: "Once a lead enters your system — whether from a form, chatbot, call, or referral — the outreach automation kicks in. AI-driven messages are sent across email and SMS channels, personalized to the lead's details and interests. Follow-ups are scheduled automatically based on engagement, and your team is notified when a lead is ready for direct contact.",
+        body: "Once a lead enters your system — whether from a form, call, or referral — the outreach automation kicks in. AI-driven messages are sent across email and SMS channels, personalized to the lead's details and interests. Follow-ups are scheduled automatically based on engagement, and your team is notified when a lead is ready for direct contact.",
       },
       {
         heading: "Custom Built Around Your Outreach Strategy",

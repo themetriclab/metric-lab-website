@@ -232,8 +232,6 @@ export default function ServiceDetail() {
                   "We build lead intake automation around the actual way your business handles opportunities. The result is a cleaner, faster, more scalable intake process that helps your team stay organized and convert more of the demand you are already generating."}
                 {service.slug === "custom-ai-builds" &&
                   "We approach automation with a business-first mindset. We focus on what is practical, what creates measurable value, and what actually fits the way your company runs. The result is a more refined, more efficient operation supported by automation that feels purposeful rather than forced."}
-                {service.slug === "ai-chatbot" &&
-                  "We build AI chatbots that are strategic, brand-aligned, and connected to your lead process. The goal is not simply to add a chatbot to your website, but to create a more effective digital experience that captures more value from the traffic you already have."}
                 {service.slug === "lead-outreach" &&
                   "We build outreach systems that reflect how your business generates and nurtures opportunities. The goal is to create a more scalable, consistent outreach engine that works alongside your team — not replace them."}
               </p>
