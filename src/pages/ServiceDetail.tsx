@@ -34,6 +34,7 @@ export default function ServiceDetail() {
           "@type": "Organization",
           name: "The Metric Lab",
           url: "https://themetriclab.ca",
+          logo: "https://themetriclab.ca/logo-512.png",
         },
         areaServed: { "@type": "Country", name: "Canada" },
       }}
