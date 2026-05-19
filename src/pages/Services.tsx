@@ -5,6 +5,7 @@ import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { PlatformLogoIcon } from "@/components/PlatformLogos";
 import { services } from "@/data/services";
+import SEO from "@/components/SEO";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -132,6 +133,12 @@ function ServiceShowcaseCard({ service, index }: { service: typeof services[0]; 
 
 export default function ServicesPage() {
   return (
+    <>
+    <SEO
+      title="AI Services — Receptionists, Voice Agents & Automation"
+      description="Explore our AI services: AI receptionists, voice agents, lead intake, email and text automation, and fully custom workflow automation for your business."
+      path="/services"
+    />
     <div className="min-h-screen pt-24 relative">
       <AISwarmBackground />
 
@@ -197,5 +204,6 @@ export default function ServicesPage() {
         </div>
       </section>
     </div>
+    </>
   );
 }

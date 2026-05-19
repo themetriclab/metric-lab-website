@@ -1,5 +1,13 @@
+import SEO from "@/components/SEO";
+
 export default function PrivacyPolicy() {
   return (
+    <>
+    <SEO
+      title="Privacy Policy | The Metric Lab"
+      description="How The Metric Lab collects, uses, and protects the personal information you share through our website, forms, calls, and messages."
+      path="/privacy"
+    />
     <main className="min-h-screen bg-background pt-24 pb-16">
       <div className="container mx-auto px-4 max-w-3xl prose prose-invert prose-headings:font-heading">
         <h1 className="text-3xl font-bold text-foreground mb-2">Privacy Policy</h1>
@@ -82,5 +90,6 @@ export default function PrivacyPolicy() {
         </p>
       </div>
     </main>
+    </>
   );
 }

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Target, Lightbulb, Users, Award, ArrowRight, Clock, Zap, Shield } from "lucide-react";
 import { GradientButton } from "@/components/ui/gradient-button";
 import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
+import SEO from "@/components/SEO";
 
 const values = [
   { icon: Clock, title: "24/7 Availability", description: "Our AI solutions work around the clock — answering calls, capturing leads, and running workflows while you sleep." },
@@ -21,6 +22,12 @@ const fadeUp = {
 
 export default function AboutPage() {
   return (
+    <>
+    <SEO
+      title="About The Metric Lab — Custom AI Automation Team"
+      description="Meet The Metric Lab: a team building custom AI agents and automated workflows that save service businesses hours every week and capture more revenue."
+      path="/about"
+    />
     <div className="min-h-screen pt-24 relative">
       <AISwarmBackground />
       {/* Hero */}
@@ -140,5 +147,6 @@ export default function AboutPage() {
         </div>
       </section>
     </div>
+    </>
   );
 }
