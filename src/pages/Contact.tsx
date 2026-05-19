@@ -72,6 +72,25 @@ export default function ContactPage() {
       title="Contact The Metric Lab — Book a Free AI Consultation"
       description="Tell us about your business and the workflows you want to automate. Book a free consultation with The Metric Lab to scope your custom AI solution."
       path="/contact"
+      jsonLd={[
+        {
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: "Contact The Metric Lab",
+          url: "https://themetriclab.ca/contact",
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: "The Metric Lab",
+          url: "https://themetriclab.ca",
+          email: "themetriclab@gmail.com",
+          image: "https://themetriclab.ca/favicon.ico",
+          areaServed: { "@type": "Country", name: "Canada" },
+          address: { "@type": "PostalAddress", addressCountry: "CA" },
+          priceRange: "$$",
+        },
+      ]}
     />
     <div className="min-h-screen pt-24 relative">
       <AISwarmBackground />
