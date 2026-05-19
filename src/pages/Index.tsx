@@ -1,10 +1,9 @@
 import { motion, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import { Phone, Workflow, UserCheck, Wrench, MessageSquare, Mail, ArrowRight, Sparkles, Shield, TrendingUp } from "lucide-react";
 import { PremiumTestimonials } from "@/components/ui/premium-testimonials";
 import { LogoMarquee } from "@/components/LogoMarquee";
-import { TubesBackground } from "@/components/ui/neon-flow";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
 import AutomationShowcase from "@/components/automations/AutomationShowcase";
 import { AuroraBackground } from "@/components/ui/aurora-background";
@@ -12,6 +11,21 @@ import { GradientButton } from "@/components/ui/gradient-button";
 import AIAdoptionChart from "@/components/AIAdoptionChart";
 import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 import SEO from "@/components/SEO";
+
+// Lazy-load the Three.js hero background so the initial paint isn't
+// blocked by ~600KB of WebGL/shader code. The fallback keeps the hero
+// content interactive immediately; the WebGL layer fades in once loaded.
+const TubesBackground = lazy(() =>
+  import("@/components/ui/neon-flow").then((m) => ({ default: m.TubesBackground })),
+);
+
+function HeroBackgroundFallback({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-card/40">
+      {children}
+    </div>
+  );
+}
 
 function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -97,7 +111,14 @@ export default function HomePage() {
       <AuroraBackground />
       {/* Hero */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden z-10">
-        <TubesBackground className="absolute inset-0" enableClickInteraction>
+        <Suspense fallback={<HeroBackgroundFallback>{heroContent}</HeroBackgroundFallback>}>
+          <TubesBackground className="absolute inset-0" enableClickInteraction>
+            {heroContent}
+          </TubesBackground>
+        </Suspense>
+      </section>
+
+      {/* Logo Marquee */}
           <div className="flex items-center justify-center h-full px-4">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
