@@ -3,25 +3,14 @@ import { motion } from "framer-motion";
 import ShineBorder from "../components/ui/shine-border";
 import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 import SEO from "@/components/SEO";
+import manifest from "@/content/blog/manifest.json";
 
-const postModules = import.meta.glob("../content/blog/*.html", { as: "raw", eager: true });
-
-const posts = Object.entries(postModules).map(([path, html]) => {
-  const slug = path.split("/").pop()?.replace(".html", "") ?? "post";
-
-  const h1 = (html.match(/<h1[^>]*>(.*?)<\/h1>/i) || [])[1] || slug.replace(/-/g, " ");
-  const title = h1.replace(/<[^>]+>/g, "").trim();
-
-  const p1 = (html.match(/<p[^>]*>(.*?)<\/p>/i) || [])[1] || "";
-  const excerpt = p1.replace(/<[^>]+>/g, "").trim();
-
-  return {
-    slug,
-    title,
-    excerpt,
-    category: "Blog",
-  };
-});
+const posts = (manifest as Array<{
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: string;
+}>);
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -77,6 +66,15 @@ export default function BlogPage() {
                       <h2 className="text-2xl font-heading font-semibold text-foreground mb-2">
                         {post.title}
                       </h2>
+                      <p className="text-xs text-muted-foreground mb-2">
+                        <time dateTime={post.date}>
+                          {new Date(post.date).toLocaleDateString("en-CA", {
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric",
+                          })}
+                        </time>
+                      </p>
 
                       {post.excerpt && (
                         <p className="text-muted-foreground">{post.excerpt}</p>
