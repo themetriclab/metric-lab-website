@@ -272,5 +272,6 @@ export default function ServiceDetail() {
         </div>
       </section>
     </div>
+    </>
   );
 }
