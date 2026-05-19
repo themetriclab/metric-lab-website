@@ -1,22 +1,21 @@
 # The Metric Lab
 
-## About
-The Metric Lab is an AI automation company that helps businesses save time, reduce costs, and operate more efficiently using custom-built AI systems.
+> AI automation company building custom AI receptionists, voice agents, and workflow automations for service businesses.
 
-## Services
-- AI Receptionist & Call Handling: 24/7 AI-powered call answering, appointment booking, lead qualification, and spam blocking.
-- Workflow Automation: Automated scheduling, reminders, follow-ups, payments, onboarding, and internal alerts.
-- Lead Intake Automation: Instant lead capture with automated intake sent to CRM, email, phone, or booking systems.
-- Custom AI Builds: Fully tailored AI systems for internal operations, client communication, and complex multi-step processes.
-- AI-Powered Lead Outreach: Automated email and text outreach with personalized AI-driven messaging.
-
-## Contact
-- Email: themetriclab@gmail.com
-- Website: https://themetriclab.ca
-- Contact Form: https://themetriclab.ca/contact
+The Metric Lab helps businesses save time, reduce costs, and operate more efficiently using custom-built AI systems — AI receptionists, lead intake, workflow automation, and tailored AI builds.
 
 ## Pages
-- Home: https://themetriclab.ca/
-- About: https://themetriclab.ca/about
-- Blog: https://themetriclab.ca/blog
-- Contact: https://themetriclab.ca/contact
+- [Home](/): AI automation and workflow solutions overview.
+- [About](/about): Who we are and how we work.
+- [Services](/services): All AI automation services we offer.
+- [AI Receptionist](/services/ai-receptionist): 24/7 AI call handling, booking, and lead qualification.
+- [Workflow Automation](/services/workflow-automation): Automated scheduling, reminders, follow-ups, and internal alerts.
+- [Lead Intake Automation](/services/lead-intake): Instant lead capture routed to CRM, email, phone, or booking.
+- [Custom AI Builds](/services/custom-ai-builds): Tailored AI systems for operations and complex processes.
+- [AI-Powered Lead Outreach](/services/lead-outreach): Automated email and text outreach with AI personalization.
+- [Integrations](/integrations): Tools and platforms we connect with, plus FAQ.
+- [Blog](/blog): Articles on AI automation and workflow optimization.
+- [Contact](/contact): Book a discovery call.
+
+## Optional
+- [Privacy Policy](/privacy): How we handle data.
