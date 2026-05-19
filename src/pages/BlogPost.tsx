@@ -40,6 +40,20 @@ export default function BlogPostPage() {
     .slice(0, 160) ||
     "Insights on AI automation and workflow optimization from The Metric Lab.";
 
+  // First image in the post (used for og:image + Article schema)
+  const imgMatch = raw?.match(/<img[^>]+src=["']([^"']+)["']/i);
+  const heroImage = imgMatch?.[1];
+
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://themetriclab.ca/" },
+      { "@type": "ListItem", position: 2, name: "Blog", item: "https://themetriclab.ca/blog" },
+      { "@type": "ListItem", position: 3, name: pageTitle, item: `https://themetriclab.ca/blog/${slug}` },
+    ],
+  };
+
   if (!html) {
     return (
       <>
@@ -68,22 +82,27 @@ export default function BlogPostPage() {
       description={excerpt}
       path={`/blog/${slug}`}
       type="article"
-      jsonLd={{
-        "@context": "https://schema.org",
-        "@type": "Article",
-        headline: pageTitle,
-        description: excerpt,
-        mainEntityOfPage: `https://themetriclab.ca/blog/${slug}`,
-        author: { "@type": "Organization", name: "The Metric Lab" },
-        publisher: {
-          "@type": "Organization",
-          name: "The Metric Lab",
-          logo: {
-            "@type": "ImageObject",
-            url: "https://themetriclab.ca/favicon.ico",
+      image={heroImage}
+      jsonLd={[
+        {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: pageTitle,
+          description: excerpt,
+          image: heroImage ? [heroImage] : undefined,
+          mainEntityOfPage: `https://themetriclab.ca/blog/${slug}`,
+          author: { "@type": "Organization", name: "The Metric Lab", url: "https://themetriclab.ca" },
+          publisher: {
+            "@type": "Organization",
+            name: "The Metric Lab",
+            logo: {
+              "@type": "ImageObject",
+              url: "https://themetriclab.ca/favicon.ico",
+            },
           },
         },
-      }}
+        breadcrumb,
+      ]}
     />
     <div className="min-h-screen pt-24">
       <div className="container mx-auto px-4 py-16 max-w-3xl">
