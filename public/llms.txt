@@ -17,5 +17,20 @@ The Metric Lab helps businesses save time, reduce costs, and operate more effici
 - [Blog](/blog): Articles on AI automation and workflow optimization.
 - [Contact](/contact): Book a discovery call.
 
+## Blog posts
+- [AI Automation ROI: Key Metrics & Tangible Benefits of AI Automation for Small Business](/blog/ai-automation-roi-small-business)
+- [AI Financial Services: Transforming Service Businesses with Efficiency and Automation](/blog/ai-financial-services-service-businesses)
+- [AI Receptionist vs Hiring Receptionist: The Ultimate Cost, Service-Quality & Scalability Showdown for Small Businesses](/blog/ai-receptionist-vs-hiring-receptionist)
+- [AI Services Company: How They Can Transform Service Business Operations](/blog/ai-services-company-guide-for-businesses)
+- [Generative AI Services: Practical Uses for Service-Based Businesses in 2026](/blog/generative-ai-services-2026-uses)
+- [How AI Automation for Small Business Transforms Customer Service, Sales, Marketing & Beyond](/blog/ai-automation-small-business-transformation)
+- [How Generative AI Services Are Transforming Enterprise Operations and Service-Based Businesses in 2026](/blog/generative-ai-services-for-businesses)
+- [Hugging Face AI Agents Course](/blog/hugging-face-ai-agents-course)
+- [Intelligent Agent in AI: How Intelligent Agents Work, Real-World Examples, Benefits & Future Trends](/blog/intelligent-agent-in-ai-explained)
+- [Multi Agent Systems: How to Prepare Your Business for Wide-Scale Adoption of AI Agents—From Human-in-the-Loop to Fully Autonomous Processes](/blog/multi-agent-systems-business-preparation)
+- [Top Coding Bootcamps](/blog/top-coding-bootcamps-2026)
+- [What Is AI Automation? How It Works, Key Differences From Traditional Automation, and Real-World Business Examples](/blog/what-is-ai-automation-overview)
+- [what is the purpose of an orchestrator agent?](/blog/purpose-of-orchestrator-agent)
+
 ## Optional
 - [Privacy Policy](/privacy): How we handle data.

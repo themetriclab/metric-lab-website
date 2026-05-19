@@ -138,6 +138,16 @@ export default function ServicesPage() {
       title="AI Services — Receptionists, Voice Agents & Automation"
       description="Explore our AI services: AI receptionists, voice agents, lead intake, email and text automation, and fully custom workflow automation for your business."
       path="/services"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        itemListElement: services.map((s, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: `https://themetriclab.ca/services/${s.slug}`,
+          name: s.title,
+        })),
+      }}
     />
     <div className="min-h-screen pt-24 relative">
       <AISwarmBackground />

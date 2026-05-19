@@ -27,6 +27,19 @@ export default function AboutPage() {
       title="About The Metric Lab — Custom AI Automation Team"
       description="Meet The Metric Lab: a team building custom AI agents and automated workflows that save service businesses hours every week and capture more revenue."
       path="/about"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        name: "About The Metric Lab",
+        url: "https://themetriclab.ca/about",
+        mainEntity: {
+          "@type": "Organization",
+          name: "The Metric Lab",
+          url: "https://themetriclab.ca",
+          email: "themetriclab@gmail.com",
+          areaServed: "Canada",
+        },
+      }}
     />
     <div className="min-h-screen pt-24 relative">
       <AISwarmBackground />
