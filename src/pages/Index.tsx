@@ -1,10 +1,9 @@
 import { motion, useInView } from "framer-motion";
 import { Link } from "react-router-dom";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import { Phone, Workflow, UserCheck, Wrench, MessageSquare, Mail, ArrowRight, Sparkles, Shield, TrendingUp } from "lucide-react";
 import { PremiumTestimonials } from "@/components/ui/premium-testimonials";
 import { LogoMarquee } from "@/components/LogoMarquee";
-import { TubesBackground } from "@/components/ui/neon-flow";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
 import AutomationShowcase from "@/components/automations/AutomationShowcase";
 import { AuroraBackground } from "@/components/ui/aurora-background";
@@ -12,6 +11,21 @@ import { GradientButton } from "@/components/ui/gradient-button";
 import AIAdoptionChart from "@/components/AIAdoptionChart";
 import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 import SEO from "@/components/SEO";
+
+// Lazy-load the Three.js hero background so the initial paint isn't
+// blocked by ~600KB of WebGL/shader code. The fallback keeps the hero
+// content interactive immediately; the WebGL layer fades in once loaded.
+const TubesBackground = lazy(() =>
+  import("@/components/ui/neon-flow").then((m) => ({ default: m.TubesBackground })),
+);
+
+function HeroBackgroundFallback({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-card/40">
+      {children}
+    </div>
+  );
+}
 
 function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -86,6 +100,50 @@ const fadeUp = {
 };
 
 export default function HomePage() {
+  const heroContent = (
+    <div className="flex items-center justify-center h-full px-4">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="text-center max-w-4xl"
+      >
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.2, duration: 0.5 }}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8"
+        >
+          <Sparkles className="w-4 h-4 text-primary" />
+          <span className="text-sm text-muted-foreground">AI-Powered Automation</span>
+        </motion.div>
+
+        <h1 className="text-5xl md:text-7xl font-heading font-bold text-foreground mb-6 leading-tight animate-float">
+          AI Automations That
+          <br />
+          <span className="gradient-text">Work While You Sleep</span>
+        </h1>
+
+        <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto animate-float-delayed">
+          The Metric Lab builds custom AI automation and workflow systems that help businesses save time, reduce costs, and operate more efficiently.
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <GradientButton asChild>
+            <Link to="/services" className="inline-flex items-center gap-2 whitespace-nowrap">
+              Explore AI Solutions <ArrowRight className="w-4 h-4 shrink-0" />
+            </Link>
+          </GradientButton>
+          <GradientButton variant="variant" asChild>
+            <Link to="/about" className="gap-2">
+              Learn More
+            </Link>
+          </GradientButton>
+        </div>
+      </motion.div>
+    </div>
+  );
+
   return (
     <>
     <SEO
@@ -97,49 +155,11 @@ export default function HomePage() {
       <AuroraBackground />
       {/* Hero */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden z-10">
-        <TubesBackground className="absolute inset-0" enableClickInteraction>
-          <div className="flex items-center justify-center h-full px-4">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="text-center max-w-4xl"
-            >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.2, duration: 0.5 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card mb-8"
-              >
-                <Sparkles className="w-4 h-4 text-primary" />
-                <span className="text-sm text-muted-foreground">AI-Powered Automation</span>
-              </motion.div>
-
-              <h1 className="text-5xl md:text-7xl font-heading font-bold text-foreground mb-6 leading-tight animate-float">
-                AI Automations That
-                <br />
-                <span className="gradient-text">Work While You Sleep</span>
-              </h1>
-
-              <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto animate-float-delayed">
-                The Metric Lab builds custom AI automation and workflow systems that help businesses save time, reduce costs, and operate more efficiently.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <GradientButton asChild>
-                  <Link to="/services" className="inline-flex items-center gap-2 whitespace-nowrap">
-                    Explore AI Solutions <ArrowRight className="w-4 h-4 shrink-0" />
-                  </Link>
-                </GradientButton>
-                <GradientButton variant="variant" asChild>
-                  <Link to="/about" className="gap-2">
-                    Learn More
-                  </Link>
-                </GradientButton>
-              </div>
-            </motion.div>
-          </div>
-        </TubesBackground>
+        <Suspense fallback={<HeroBackgroundFallback>{heroContent}</HeroBackgroundFallback>}>
+          <TubesBackground className="absolute inset-0" enableClickInteraction>
+            {heroContent}
+          </TubesBackground>
+        </Suspense>
       </section>
 
       {/* Logo Marquee */}
