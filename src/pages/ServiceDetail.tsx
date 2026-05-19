@@ -7,6 +7,7 @@ import { GlowingEffect } from "@/components/ui/glowing-effect";
 import { PlatformLogoIcon } from "@/components/PlatformLogos";
 import { services } from "@/data/services";
 import MissedRevenueCalculator from "@/components/MissedRevenueCalculator";
+import SEO from "@/components/SEO";
 
 export default function ServiceDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -17,6 +18,12 @@ export default function ServiceDetail() {
   const Icon = service.icon;
 
   return (
+    <>
+    <SEO
+      title={`${service.title} | The Metric Lab`}
+      description={service.description.slice(0, 160)}
+      path={`/services/${service.slug}`}
+    />
     <div className="min-h-screen pt-24 relative [background:radial-gradient(125%_125%_at_50%_10%,#000_40%,#1e3a8a_100%)]">
       <div className="absolute inset-0 z-0 h-full w-full bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:6rem_4rem] pointer-events-none" />
 
@@ -265,5 +272,6 @@ export default function ServiceDetail() {
         </div>
       </section>
     </div>
+    </>
   );
 }

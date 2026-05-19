@@ -11,6 +11,7 @@ import { AuroraBackground } from "@/components/ui/aurora-background";
 import { GradientButton } from "@/components/ui/gradient-button";
 import AIAdoptionChart from "@/components/AIAdoptionChart";
 import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
+import SEO from "@/components/SEO";
 
 function AnimatedCounter({ end, suffix = "", duration = 2000 }: { end: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -86,6 +87,12 @@ const fadeUp = {
 
 export default function HomePage() {
   return (
+    <>
+    <SEO
+      title="The Metric Lab — AI Receptionist & Workflow Automation"
+      description="Custom AI receptionists, voice agents, and workflow automation that capture more leads, book more jobs, and save your team hours every week."
+      path="/"
+    />
     <div className="min-h-screen relative">
       <AuroraBackground />
       {/* Hero */}
@@ -317,5 +324,6 @@ export default function HomePage() {
         </div>
       </section>
     </div>
+    </>
   );
 }

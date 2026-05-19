@@ -5,6 +5,7 @@ import { ArrowRight, Plug, Workflow, Zap, ShieldCheck, RefreshCw, BarChart3, Ste
 import { GradientButton } from "@/components/ui/gradient-button";
 import { ParticleNetworkBackground } from "@/components/ui/particle-network-background";
 import { FAQ } from "@/components/ui/faq-tabs";
+import SEO from "@/components/SEO";
 
 const integrationCategories = [
   {
@@ -182,6 +183,12 @@ const fadeUp = {
 
 export default function IntegrationsPage() {
   return (
+    <>
+    <SEO
+      title="Integrations — Connect Your Tools | The Metric Lab"
+      description="The Metric Lab connects to the tools you already use — CRMs, calendars, communication, automation platforms, and more — to power custom AI workflows."
+      path="/integrations"
+    />
     <div className="min-h-screen pt-24 relative">
       <ParticleNetworkBackground opacity={0.15} />
 
@@ -362,5 +369,6 @@ export default function IntegrationsPage() {
         />
       </section>
     </div>
+    </>
   );
 }

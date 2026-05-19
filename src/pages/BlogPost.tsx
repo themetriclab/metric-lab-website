@@ -1,5 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import SEO from "@/components/SEO";
 
 const postModules = import.meta.glob("../content/blog/*.html", { as: "raw", eager: true });
 
@@ -27,8 +28,27 @@ export default function BlogPostPage() {
         .replace(/\sclass='[^']*'/gi, "")
     : "";
 
+  const titleMatch = raw?.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  const pageTitle = titleMatch
+    ? titleMatch[1].replace(/<[^>]+>/g, "").trim()
+    : (slug ?? "Blog post").replace(/-/g, " ");
+  const excerptMatch = raw?.match(/<p[^>]*>([\s\S]*?)<\/p>/i);
+  const excerpt = (excerptMatch?.[1] || "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 160) ||
+    "Insights on AI automation and workflow optimization from The Metric Lab.";
+
   if (!html) {
     return (
+      <>
+      <SEO
+        title="Post not found | The Metric Lab"
+        description="The blog post you're looking for doesn't exist."
+        path={`/blog/${slug ?? ""}`}
+        noindex
+      />
       <div className="min-h-screen pt-24">
         <div className="container mx-auto px-4 py-16 max-w-3xl">
           <p className="text-muted-foreground mb-6">Post not found.</p>
@@ -37,10 +57,18 @@ export default function BlogPostPage() {
           </Link>
         </div>
       </div>
+      </>
     );
   }
 
   return (
+    <>
+    <SEO
+      title={`${pageTitle} | The Metric Lab`}
+      description={excerpt}
+      path={`/blog/${slug}`}
+      type="article"
+    />
     <div className="min-h-screen pt-24">
       <div className="container mx-auto px-4 py-16 max-w-3xl">
         <Link to="/blog" className="text-sm underline text-muted-foreground">
@@ -66,5 +94,6 @@ export default function BlogPostPage() {
         />
       </div>
     </div>
+    </>
   );
 }

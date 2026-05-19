@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import ShineBorder from "../components/ui/shine-border";
 import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
+import SEO from "@/components/SEO";
 
 const postModules = import.meta.glob("../content/blog/*.html", { as: "raw", eager: true });
 
@@ -33,6 +34,12 @@ const fadeUp = {
 
 export default function BlogPage() {
   return (
+    <>
+    <SEO
+      title="Blog — AI Automation Insights | The Metric Lab"
+      description="Insights on AI automation, AI receptionists, workflow optimization, and practical strategies to help service businesses grow with AI."
+      path="/blog"
+    />
     <div className="min-h-screen pt-24 relative">
       <AISwarmBackground />
       <section className="py-24 bg-background">
@@ -83,5 +90,6 @@ export default function BlogPage() {
         </div>
       </section>
     </div>
+    </>
   );
 }
