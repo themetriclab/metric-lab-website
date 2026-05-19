@@ -182,12 +182,72 @@ const fadeUp = {
 };
 
 export default function IntegrationsPage() {
+  const faqData: Record<string, Array<{ question: string; answer: string }>> = {
+    "general": [
+      { question: "What does The Metric Lab do?", answer: "We help businesses automate repetitive tasks, streamline workflows, and use AI to save time, reduce missed opportunities, and improve day-to-day operations." },
+      { question: "Who is this for?", answer: "Our solutions are built for service businesses, dental practices, clinics, offices, and growing companies that want to reduce manual work and improve how they handle leads, calls, scheduling, and follow-up." },
+      { question: "Do I need technical expertise to use your solutions?", answer: "No. We handle the setup, workflow design, integrations, testing, and ongoing management so your team can focus on running the business." },
+      { question: "Are your automations custom or prebuilt templates?", answer: "Every automation is customized to your business, your workflow, and the systems you already use. We build around how your team operates." },
+      { question: "What types of problems can you help solve?", answer: "We help with missed calls, manual admin work, slow lead follow-up, appointment handling, intake processes, internal workflow bottlenecks, and repetitive tasks that take time away from your team." },
+      { question: "What industries do you work with?", answer: "We work across multiple industries, especially service-based businesses and businesses with high volumes of calls, bookings, follow-ups, and admin tasks." },
+      { question: "Can your solutions help us save time?", answer: "Yes. The goal of automation is to reduce repetitive work, speed up response times, and make sure important tasks are handled consistently." },
+      { question: "Can your automations help us capture more leads or revenue?", answer: "Yes. Faster response times, better call handling, and stronger follow-up systems can help reduce missed opportunities and improve conversion." },
+      { question: "Do you offer one service or multiple types of automations?", answer: "We do more than one thing. We build a range of custom automations including AI receptionists, workflow automations, system integrations, lead handling, scheduling flows, and other operational solutions." },
+      { question: "How do I know if my business is a good fit?", answer: "If your business deals with repetitive tasks, missed calls, scheduling, lead management, or manual processes that slow your team down, there's a good chance we can help." },
+    ],
+    "integrations": [
+      { question: "What tools and platforms do you integrate with?", answer: "We work with a wide range of CRMs, calendars, phone systems, email tools, forms, spreadsheets, practice management systems, and other business software." },
+      { question: "Can you integrate with the systems we already use?", answer: "In many cases, yes. We first review your current software stack and then determine the best way to connect everything together." },
+      { question: "Do you work with dental practice management systems?", answer: "Yes. We can work with many dental CRMs and PMS platforms. In some systems we may be able to read data but not fully write back, depending on the software's limitations." },
+      { question: "Can you connect tools that are not listed on your site?", answer: "Yes. If your platform supports APIs, webhooks, or a workable connection method, we can usually explore a custom integration." },
+      { question: "What if my current software does not have an API?", answer: "We research alternative options such as intermediary platforms, secure workflow tools, browser-based processes, or other methods to make the workflow function where possible." },
+      { question: "Do you integrate calendars and scheduling systems?", answer: "Yes. We can work with calendars and booking workflows to help with availability checks, scheduling, confirmations, and related automation steps." },
+      { question: "Can you integrate phone systems and communication tools?", answer: "Yes. We can connect workflows involving phone calls, lead routing, notifications, follow-up messaging, and customer communication processes." },
+      { question: "Will you research our systems before building anything?", answer: "Yes. We go into the details of your current software and workflow before building so we understand what is possible, what limitations exist, and what approach makes the most sense." },
+      { question: "What happens if a system cannot be fully integrated?", answer: "If direct integration is not possible, we look for the best practical workaround. We are upfront about limitations and focus on building the most effective solution possible with the tools available." },
+      { question: "Do you only connect software, or do you also connect workflows?", answer: "We do both. The goal is not just to connect tools, but to make the full process work smoothly from start to finish." },
+    ],
+    "ai-automation": [
+      { question: "What kind of AI and automation solutions do you offer?", answer: "We build custom AI and automation systems that help businesses handle calls, reduce admin work, improve follow-up, automate tasks, and streamline operations." },
+      { question: "What is an AI receptionist?", answer: "An AI receptionist is a phone-based system that can answer calls, respond to common questions, collect information, route inquiries, and support booking or follow-up workflows." },
+      { question: "Can AI help answer missed or after-hours calls?", answer: "Yes. AI receptionists can help make sure calls are still handled when your team is busy, unavailable, or closed." },
+      { question: "Can AI replace manual data entry?", answer: "In many workflows, yes. Automation can reduce repetitive data entry by collecting information and moving it into the right systems automatically." },
+      { question: "Can AI help with appointment booking or scheduling?", answer: "Yes. Depending on the systems involved, AI can support scheduling workflows, availability checks, booking-related actions, and confirmation processes." },
+      { question: "Will the automation sound robotic or generic?", answer: "No. We design automations around your business and workflow so they feel natural, useful, and aligned with how your team communicates." },
+      { question: "Can AI follow our existing business rules and workflow?", answer: "Yes. That's one of the main goals. We build around your process so the automation behaves the way your business needs it to." },
+      { question: "What kinds of tasks can be automated?", answer: "Tasks like call handling, lead capture, routing, internal notifications, intake, follow-ups, reminders, data movement between systems, and other repetitive operational steps." },
+      { question: "Is AI only for large companies?", answer: "No. Small and mid-sized businesses often benefit the most because automation can help them do more without adding as much manual work." },
+      { question: "Is my data safe with AI automation?", answer: "We build workflows carefully and prioritize secure handling of business data while using trusted platforms and structured processes." },
+    ],
+    "pricing": [
+      { question: "How does the process start?", answer: "We begin with a discovery and onboarding call where we go through your workflow, current systems, goals, and what you want the automation to do." },
+      { question: "What happens during onboarding?", answer: "We review your business process, identify the tools you use, map how the workflow should function, and determine the best path for the build." },
+      { question: "Is every project fully customized?", answer: "Yes. Every build is tailored to your business, your workflow, and your systems rather than using a one-size-fits-all approach." },
+      { question: "How much do your services cost?", answer: "Pricing varies depending on the complexity of the workflow, the systems involved, the number of integrations, and the level of support required." },
+      { question: "Is there a setup fee?", answer: "Typically, yes. Most projects involve a one-time setup fee that covers onboarding, planning, research, development, and implementation." },
+      { question: "Is there an ongoing monthly fee?", answer: "In many cases, yes. Ongoing monthly pricing depends on the automation, the amount of management required, platform costs, support, and updates." },
+      { question: "Why does pricing vary from one project to another?", answer: "Every automation is different. Some builds are simple, while others require deeper system research, more complex integrations, custom logic, and continued management." },
+      { question: "How long does it take to get started?", answer: "Timing depends on the workflow and integration complexity. Simpler systems can move faster, while more advanced builds may take longer if the integration is not straightforward." },
+      { question: "Do you provide support after launch?", answer: "Yes. We manage the automations, handle updates, maintain the workflows, and support changes as your business evolves." },
+      { question: "What if my workflow changes after the automation is live?", answer: "That's normal. Automations can be adjusted over time as your business grows, your process changes, or new systems are added." },
+    ],
+  };
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: Object.values(faqData).flat().map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
   return (
     <>
     <SEO
       title="Integrations — Connect Your Tools | The Metric Lab"
       description="The Metric Lab connects to the tools you already use — CRMs, calendars, communication, automation platforms, and more — to power custom AI workflows."
       path="/integrations"
+      jsonLd={faqJsonLd}
     />
     <div className="min-h-screen pt-24 relative">
       <ParticleNetworkBackground opacity={0.15} />
