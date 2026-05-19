@@ -68,6 +68,22 @@ export default function BlogPostPage() {
       description={excerpt}
       path={`/blog/${slug}`}
       type="article"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: pageTitle,
+        description: excerpt,
+        mainEntityOfPage: `https://themetriclab.ca/blog/${slug}`,
+        author: { "@type": "Organization", name: "The Metric Lab" },
+        publisher: {
+          "@type": "Organization",
+          name: "The Metric Lab",
+          logo: {
+            "@type": "ImageObject",
+            url: "https://themetriclab.ca/favicon.ico",
+          },
+        },
+      }}
     />
     <div className="min-h-screen pt-24">
       <div className="container mx-auto px-4 py-16 max-w-3xl">
