@@ -20,6 +20,8 @@ The Metric Lab helps businesses save time, reduce costs, and operate more effici
 ## Blog posts
 - [AI Automation ROI: Key Metrics & Tangible Benefits of AI Automation for Small Business](/blog/ai-automation-roi-small-business)
 - [AI Financial Services: Transforming Service Businesses with Efficiency and Automation](/blog/ai-financial-services-service-businesses)
+- [AI Receptionist for Small Business: Enhance Your Customer Service with 24/7 AI Phone Answering Service](/blog/ai-receptionist-small-business)
+- [AI Receptionist for Small Business: What It Is, How It Works, and Why It Matters](/blog/ai-receptionist-small-business-guide)
 - [AI Receptionist vs Hiring Receptionist: The Ultimate Cost, Service-Quality & Scalability Showdown for Small Businesses](/blog/ai-receptionist-vs-hiring-receptionist)
 - [AI Services Company: How They Can Transform Service Business Operations](/blog/ai-services-company-guide-for-businesses)
 - [Generative AI Services: Practical Uses for Service-Based Businesses in 2026](/blog/generative-ai-services-2026-uses)
