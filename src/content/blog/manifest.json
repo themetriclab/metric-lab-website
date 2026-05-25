@@ -1,107 +1,122 @@
 [
   {
-    "slug": "what-is-ai-automation-overview",
-    "title": "What Is AI Automation? How It Works, Key Differences From Traditional Automation, and Real-World Business Examples",
-    "excerpt": "Estimated reading time: 10 minutes",
-    "image": "https://cdn.prod.website-files.com/64412ffddd39557ab2db1cc6/679784fdf657999c3b2d9872_679784f64b9e32a3ff0efbbb_image-1.webp",
-    "date": "2026-05-25"
-  },
-  {
-    "slug": "top-coding-bootcamps-2026",
-    "title": "Top Coding Bootcamps",
-    "excerpt": "Estimated reading time: 12 minutes",
-    "image": "https://coursereport-s3-production.global.ssl.fastly.net/rich/rich_files/rich_files/5807/original/online-coding-b-44198941.png",
-    "date": "2026-05-25"
-  },
-  {
-    "slug": "purpose-of-orchestrator-agent",
-    "title": "what is the purpose of an orchestrator agent?",
-    "excerpt": "Estimated reading time: 10 minutes",
-    "image": "https://www.huronconsultinggroup.com/-/media/Resource-Media-Content/Digital/Images/digital-agent-orchestration-graphic.ashx",
-    "date": "2026-05-25"
-  },
-  {
-    "slug": "multi-agent-systems-business-preparation",
-    "title": "Multi Agent Systems: How to Prepare Your Business for Wide-Scale Adoption of AI Agents—From Human-in-the-Loop to Fully Autonomous Processes",
-    "excerpt": "Estimated reading time: 12 minutes",
-    "image": "https://tecknoworks.com/wp-content/uploads/2025/04/Multi-Agent-System-in-Artificial-Intelligence-683x1024.webp",
-    "date": "2026-05-25"
-  },
-  {
-    "slug": "intelligent-agent-in-ai-explained",
-    "title": "Intelligent Agent in AI: How Intelligent Agents Work, Real-World Examples, Benefits & Future Trends",
-    "excerpt": "Estimated reading time: 8 minutes",
-    "image": "https://www.aitude.com/wp-content/uploads/2026/02/las.jpeg",
-    "date": "2026-05-25"
-  },
-  {
-    "slug": "hugging-face-ai-agents-course",
-    "title": "Hugging Face AI Agents Course",
-    "excerpt": "Estimated reading time: 10 minutes",
-    "image": "https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/certificate-example.jpg",
-    "date": "2026-05-25"
-  },
-  {
-    "slug": "generative-ai-services-for-businesses",
-    "title": "How Generative AI Services Are Transforming Enterprise Operations and Service-Based Businesses in 2026",
-    "excerpt": "Estimated reading time: X minutes",
-    "image": "https://briskwinit.com/wp-content/uploads/2023/08/Generative_AI-infographics_1-scaled.jpg",
-    "date": "2026-05-25"
-  },
-  {
-    "slug": "generative-ai-services-2026-uses",
-    "title": "Generative AI Services: Practical Uses for Service-Based Businesses in 2026",
-    "excerpt": "Estimated reading time: 12 minutes",
-    "image": "https://briskwinit.com/wp-content/uploads/2023/08/Generative_AI-infographics_1-scaled.jpg",
-    "date": "2026-05-25"
-  },
-  {
-    "slug": "ai-services-company-guide-for-businesses",
-    "title": "AI Services Company: How They Can Transform Service Business Operations",
-    "excerpt": "Estimated reading time: 15 minutes",
-    "image": "https://www.topbots.com/wp-content/uploads/2020/09/cover-Enterprise-AI-landscape-2020-updated.jpg",
-    "date": "2026-05-25"
-  },
-  {
-    "slug": "ai-receptionist-vs-hiring-receptionist",
-    "title": "AI Receptionist vs Hiring Receptionist: The Ultimate Cost, Service-Quality & Scalability Showdown for Small Businesses",
-    "excerpt": "Estimated reading time: 8 minutes",
-    "image": "https://www.vendasta.com/blog/wp-content/uploads/sites/6/2025/08/ai-receptionist-for-small-business-ai-receptionist-vs-virtual-receptionist-vendasta.webp",
-    "date": "2026-05-25"
-  },
-  {
     "slug": "ai-receptionist-small-business",
     "title": "AI Receptionist for Small Business: Enhance Your Customer Service with 24/7 AI Phone Answering Service",
     "excerpt": "Estimated reading time: 15 minutes",
     "image": "https://i.ytimg.com/vi/F97lfV_a864/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBSxgqpBOBqrnTwW6i9kewXgF71bw",
-    "date": "2026-05-25"
+    "date": "2026-05-25",
+    "topic": "AI Receptionists"
   },
   {
     "slug": "ai-receptionist-small-business-guide",
     "title": "AI Receptionist for Small Business: What It Is, How It Works, and Why It Matters",
     "excerpt": "Estimated reading time: 15 minutes",
     "image": "https://www.nextiva.com/cdn-cgi/image/width=850,height=567,fit=cover,gravity=auto,format=auto/blog/wp-content/uploads/sites/10/2025/09/how-ai-receptionist-works.webp?resize=850,567",
-    "date": "2026-05-25"
+    "date": "2026-05-24",
+    "topic": "AI Receptionists"
   },
   {
     "slug": "ai-financial-services-service-businesses",
     "title": "AI Financial Services: Transforming Service Businesses with Efficiency and Automation",
     "excerpt": "Estimated reading time: 14 minutes",
     "image": "https://jelvix.com/wp-content/uploads/2020/09/ai-in-finance-services.jpg",
-    "date": "2026-05-25"
+    "date": "2026-04-07",
+    "topic": "AI for Business"
+  },
+  {
+    "slug": "ai-receptionist-vs-hiring-receptionist",
+    "title": "AI Receptionist vs Hiring Receptionist: The Ultimate Cost, Service-Quality & Scalability Showdown for Small Businesses",
+    "excerpt": "Estimated reading time: 8 minutes",
+    "image": "https://www.vendasta.com/blog/wp-content/uploads/sites/6/2025/08/ai-receptionist-for-small-business-ai-receptionist-vs-virtual-receptionist-vendasta.webp",
+    "date": "2026-03-31",
+    "topic": "AI Receptionists"
+  },
+  {
+    "slug": "ai-services-company-guide-for-businesses",
+    "title": "AI Services Company: How They Can Transform Service Business Operations",
+    "excerpt": "Estimated reading time: 15 minutes",
+    "image": "https://www.topbots.com/wp-content/uploads/2020/09/cover-Enterprise-AI-landscape-2020-updated.jpg",
+    "date": "2026-03-26",
+    "topic": "AI for Business"
+  },
+  {
+    "slug": "generative-ai-services-for-businesses",
+    "title": "How Generative AI Services Are Transforming Enterprise Operations and Service-Based Businesses in 2026",
+    "excerpt": "Estimated reading time: X minutes",
+    "image": "https://briskwinit.com/wp-content/uploads/2023/08/Generative_AI-infographics_1-scaled.jpg",
+    "date": "2026-03-24",
+    "topic": "Generative AI"
+  },
+  {
+    "slug": "generative-ai-services-2026-uses",
+    "title": "Generative AI Services: Practical Uses for Service-Based Businesses in 2026",
+    "excerpt": "Estimated reading time: 12 minutes",
+    "image": "https://briskwinit.com/wp-content/uploads/2023/08/Generative_AI-infographics_1-scaled.jpg",
+    "date": "2026-03-24",
+    "topic": "Generative AI"
   },
   {
     "slug": "ai-automation-small-business-transformation",
     "title": "How AI Automation for Small Business Transforms Customer Service, Sales, Marketing & Beyond",
     "excerpt": "Estimated reading time: 12 minutes",
     "image": "https://images.ctfassets.net/lzny33ho1g45/3EnmaTTTl1tTCFKRruVpXR/1d9f8b8a51144a48b3f495d318a24f19/ai-in-customer-service-automation.png",
-    "date": "2026-05-25"
+    "date": "2026-03-24",
+    "topic": "AI Automation"
   },
   {
     "slug": "ai-automation-roi-small-business",
     "title": "AI Automation ROI: Key Metrics & Tangible Benefits of AI Automation for Small Business",
     "excerpt": "Estimated reading time: 10 minutes",
     "image": "https://vegamaicms.blob.core.windows.net/vegam-prod-cms/548366eb-a6fc-4157-a444-4baa3cb285f9.webp",
-    "date": "2026-05-25"
+    "date": "2026-03-17",
+    "topic": "AI Automation"
+  },
+  {
+    "slug": "purpose-of-orchestrator-agent",
+    "title": "what is the purpose of an orchestrator agent?",
+    "excerpt": "Estimated reading time: 10 minutes",
+    "image": "https://www.huronconsultinggroup.com/-/media/Resource-Media-Content/Digital/Images/digital-agent-orchestration-graphic.ashx",
+    "date": "2026-03-12",
+    "topic": "AI Agents"
+  },
+  {
+    "slug": "what-is-ai-automation-overview",
+    "title": "What Is AI Automation? How It Works, Key Differences From Traditional Automation, and Real-World Business Examples",
+    "excerpt": "Estimated reading time: 10 minutes",
+    "image": "https://cdn.prod.website-files.com/64412ffddd39557ab2db1cc6/679784fdf657999c3b2d9872_679784f64b9e32a3ff0efbbb_image-1.webp",
+    "date": "2026-03-10",
+    "topic": "AI Automation"
+  },
+  {
+    "slug": "hugging-face-ai-agents-course",
+    "title": "Hugging Face AI Agents Course",
+    "excerpt": "Estimated reading time: 10 minutes",
+    "image": "https://huggingface.co/datasets/agents-course/course-images/resolve/main/en/unit1/certificate-example.jpg",
+    "date": "2026-03-05",
+    "topic": "AI Agents"
+  },
+  {
+    "slug": "multi-agent-systems-business-preparation",
+    "title": "Multi Agent Systems: How to Prepare Your Business for Wide-Scale Adoption of AI Agents—From Human-in-the-Loop to Fully Autonomous Processes",
+    "excerpt": "Estimated reading time: 12 minutes",
+    "image": "https://tecknoworks.com/wp-content/uploads/2025/04/Multi-Agent-System-in-Artificial-Intelligence-683x1024.webp",
+    "date": "2026-03-03",
+    "topic": "AI Agents"
+  },
+  {
+    "slug": "top-coding-bootcamps-2026",
+    "title": "Top Coding Bootcamps",
+    "excerpt": "Estimated reading time: 12 minutes",
+    "image": "https://coursereport-s3-production.global.ssl.fastly.net/rich/rich_files/rich_files/5807/original/online-coding-b-44198941.png",
+    "date": "2026-03-02",
+    "topic": "Learning & Resources"
+  },
+  {
+    "slug": "intelligent-agent-in-ai-explained",
+    "title": "Intelligent Agent in AI: How Intelligent Agents Work, Real-World Examples, Benefits & Future Trends",
+    "excerpt": "Estimated reading time: 8 minutes",
+    "image": "https://www.aitude.com/wp-content/uploads/2026/02/las.jpeg",
+    "date": "2026-03-02",
+    "topic": "AI Agents"
   }
 ]
