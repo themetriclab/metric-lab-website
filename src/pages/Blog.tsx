@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
+import { useState } from "react";
 import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 import SEO from "@/components/SEO";
 import manifest from "@/content/blog/manifest.json";
@@ -32,24 +33,42 @@ const readingTime = (excerpt: string) => {
 
 function PostCard({ post, featured = false }: { post: Post; featured?: boolean }) {
   const time = readingTime(post.excerpt);
+  const [imgFailed, setImgFailed] = useState(false);
+  const showImage = post.image && !imgFailed;
   return (
     <Link
       to={`/blog/${post.slug}`}
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/60 bg-card/40 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-card/70 hover:shadow-[0_20px_50px_-20px_hsl(var(--primary)/0.4)]"
     >
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
-        {post.image ? (
+        {showImage ? (
           <img
-            src={post.image}
+            src={post.image!}
             alt={post.title}
             loading="lazy"
             decoding="async"
+            referrerPolicy="no-referrer"
+            onError={() => setImgFailed(true)}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="h-full w-full bg-gradient-to-br from-primary/20 via-accent/10 to-background" />
+          <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-primary/30 via-accent/15 to-background">
+            <div
+              className="absolute inset-0 opacity-40"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle at 20% 30%, hsl(var(--primary)/0.5), transparent 45%), radial-gradient(circle at 80% 70%, hsl(var(--accent)/0.4), transparent 50%)",
+              }}
+            />
+            <div className="relative z-10 flex flex-col items-center gap-3 px-6 text-center">
+              <Sparkles className="h-8 w-8 text-primary/80" />
+              <span className="font-heading text-lg font-semibold text-foreground/90 line-clamp-2">
+                {post.topic || "The Metric Lab"}
+              </span>
+            </div>
+          </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/10 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-background/10 to-transparent" />
         {post.topic && (
           <span className="absolute left-4 top-4 rounded-full border border-primary/30 bg-background/70 px-3 py-1 text-xs font-medium uppercase tracking-wider text-primary backdrop-blur-md">
             {post.topic}
