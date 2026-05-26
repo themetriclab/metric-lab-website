@@ -15,9 +15,19 @@ interface Post {
   topic?: string;
 }
 
-const posts = (manifest as Post[])
+const sorted = (manifest as Post[])
   .slice()
   .sort((a, b) => (a.date < b.date ? 1 : -1));
+
+// Ensure no two cards share the same cover image. The newest post keeps
+// the shared URL; older duplicates fall back to the branded gradient cover.
+const seenImages = new Set<string>();
+const posts: Post[] = sorted.map((p) => {
+  if (!p.image) return p;
+  if (seenImages.has(p.image)) return { ...p, image: null };
+  seenImages.add(p.image);
+  return p;
+});
 
 const fmt = (d: string) =>
   new Date(d).toLocaleDateString("en-CA", {
