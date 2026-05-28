@@ -12,12 +12,17 @@ interface Post {
   excerpt: string;
   image: string | null;
   date: string;
+  addedAt?: string;
   topic?: string;
 }
 
 const sorted = (manifest as Post[])
   .slice()
-  .sort((a, b) => (a.date < b.date ? 1 : -1));
+  .sort((a, b) => {
+    const aTime = new Date(a.addedAt || a.date).getTime();
+    const bTime = new Date(b.addedAt || b.date).getTime();
+    return bTime - aTime || a.slug.localeCompare(b.slug);
+  });
 
 // Ensure no two cards share the same cover image. The newest post keeps
 // the shared URL; older duplicates fall back to the branded gradient cover.

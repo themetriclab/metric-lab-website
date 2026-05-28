@@ -16,6 +16,7 @@ interface BlogManifestEntry {
   excerpt: string;
   image: string | null;
   date: string; // ISO date (YYYY-MM-DD)
+  addedAt: string; // Full ISO timestamp for stable newest-first sorting
   topic: string;
 }
 
@@ -77,15 +78,19 @@ const entries: BlogManifestEntry[] = readdirSync(blogDir)
     const imgMatch = raw.match(/<img[^>]+src=["']([^"']+)["']/i);
     const image = imgMatch?.[1] ?? null;
 
-    // Prefer explicit <meta name="date"> if present, else file mtime.
+    // Use the GitHub/Git-added timestamp first so newest committed posts sort first.
     const metaDate = raw.match(/<meta\s+name=["']date["']\s+content=["']([^"']+)["']/i);
     const gitDate = gitFirstCommitDate(resolve(blogDir, file));
-    const date = (metaDate?.[1] || gitDate || stat.mtime.toISOString()).slice(0, 10);
+    const addedAt = gitDate || metaDate?.[1] || stat.mtime.toISOString();
+    const date = addedAt.slice(0, 10);
     const topic = inferTopic(slug, title);
 
-    return { slug, title, excerpt, image, date, topic };
+    return { slug, title, excerpt, image, date, addedAt, topic };
   })
-  .sort((a, b) => (a.date < b.date ? 1 : -1));
+  .sort((a, b) => {
+    const byAddedAt = new Date(b.addedAt).getTime() - new Date(a.addedAt).getTime();
+    return byAddedAt || a.slug.localeCompare(b.slug);
+  });
 
 writeFileSync(
   resolve("src/content/blog/manifest.json"),
