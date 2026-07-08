@@ -1,12 +1,24 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Slider } from "@/components/ui/slider";
 import { Calculator, TrendingDown, PhoneOff, DollarSign } from "lucide-react";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
 
+function positionToValue(position: number): number {
+  const raw =
+    position <= 75
+      ? (position / 75) * 2000
+      : 2000 + ((position - 75) / 25) * 3000;
+  return Math.round(raw / 50) * 50;
+}
+
 export default function MissedRevenueCalculator() {
   const [missedCallsPerWeek, setMissedCallsPerWeek] = useState(12);
-  const [avgJobValue, setAvgJobValue] = useState(200);
+  const [sliderPosition, setSliderPosition] = useState(7.5); // 7.5% → $200
+  const avgJobValue = useMemo(
+    () => positionToValue(sliderPosition),
+    [sliderPosition]
+  );
 
   const missedCallsPerMonth = missedCallsPerWeek * 4;
   const realOpportunities = Math.round(missedCallsPerMonth * 0.6);
@@ -72,18 +84,22 @@ export default function MissedRevenueCalculator() {
                 ${avgJobValue.toLocaleString()}
               </span>
             </div>
-            <Slider
-              value={[avgJobValue]}
-              onValueChange={(v) => setAvgJobValue(v[0])}
-              min={0}
-              max={5000}
-              step={50}
-              showTooltip
-              tooltipContent={(v) => `$${v.toLocaleString()}`}
-            />
-            <div className="flex justify-between text-xs text-muted-foreground mt-1.5">
-              <span>$0</span>
-              <span>$5,000</span>
+            <div className="relative">
+              <Slider
+                value={[sliderPosition]}
+                onValueChange={(v) => setSliderPosition(v[0])}
+                min={0}
+                max={100}
+                step={1}
+                showTooltip
+                tooltipContent={(pos) => `$${positionToValue(pos).toLocaleString()}`}
+              />
+              <div className="absolute top-1/2 left-3/4 -translate-x-1/2 -translate-y-1/2 w-px h-3 bg-muted-foreground/40 pointer-events-none" />
+            </div>
+            <div className="relative text-xs text-muted-foreground mt-1.5 h-4">
+              <span className="absolute left-0">$0</span>
+              <span className="absolute left-3/4 -translate-x-1/2">$2,000</span>
+              <span className="absolute right-0">$5,000</span>
             </div>
           </div>
 
