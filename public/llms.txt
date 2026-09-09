@@ -36,6 +36,7 @@ The Metric Lab helps businesses save time, reduce costs, and operate more effici
 - [Top Coding Bootcamps](/blog/top-coding-bootcamps-2026)
 - [What Are the Best AI Services for Service-Based Businesses?](/blog/best-ai-services-service-businesses)
 - [What Is AI Automation? How It Works, Key Differences From Traditional Automation, and Real-World Business Examples](/blog/what-is-ai-automation-overview)
+- [What Is Google AI? How Service-Based Businesses Can Benefit from Google’s Gemini and Agentic AI](/blog/google-ai-service-business-benefits)
 - [what is the purpose of an orchestrator agent?](/blog/purpose-of-orchestrator-agent)
 
 ## Optional
