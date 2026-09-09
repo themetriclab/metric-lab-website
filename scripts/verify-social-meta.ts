@@ -69,9 +69,18 @@ const ROUTES: Expectation[] = [
 
 const BASELINE: Partial<Expectation> = {};
 
+function decode(s: string): string {
+  return s
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
 function pick(html: string, regex: RegExp): string | null {
   const m = html.match(regex);
-  return m ? m[1].trim() : null;
+  return m ? decode(m[1].trim()) : null;
 }
 
 function parseHead(html: string) {
