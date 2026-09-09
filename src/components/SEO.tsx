@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { SITE_URL, DEFAULT_IMAGE } from "@/seo/routes";
 
 interface SEOProps {
   title: string;
@@ -9,10 +10,6 @@ interface SEOProps {
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
-
-const SITE_URL = "https://themetriclab.ca";
-const DEFAULT_IMAGE =
-  "https://storage.googleapis.com/gpt-engineer-file-uploads/M7MlNAPioqQUuwpG717Xmms3f8E3/social-images/social-1771610487250-ChatGPT_Image_Dec_16,_2025,_11_01_14_AM.webp";
 
 export default function SEO({
   title,

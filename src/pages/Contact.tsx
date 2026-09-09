@@ -6,6 +6,7 @@ import { GradientButton } from "@/components/ui/gradient-button";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import SEO from "@/components/SEO";
+import { seoFor } from "@/seo/routes";
 
 
 const automationOptions = [
@@ -69,9 +70,7 @@ export default function ContactPage() {
   return (
     <>
     <SEO
-      title="Contact The Metric Lab — Book a Free AI Consultation"
-      description="Tell us about your business and the workflows you want to automate. Book a free consultation with The Metric Lab to scope your custom AI solution."
-      path="/contact"
+      {...seoFor("/contact")}
       jsonLd={[
         {
           "@context": "https://schema.org",

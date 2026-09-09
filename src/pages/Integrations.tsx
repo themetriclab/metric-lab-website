@@ -6,6 +6,7 @@ import { GradientButton } from "@/components/ui/gradient-button";
 import { ParticleNetworkBackground } from "@/components/ui/particle-network-background";
 import { FAQ } from "@/components/ui/faq-tabs";
 import SEO from "@/components/SEO";
+import { seoFor } from "@/seo/routes";
 
 const integrationCategories = [
   {
@@ -243,12 +244,7 @@ export default function IntegrationsPage() {
   };
   return (
     <>
-    <SEO
-      title="Integrations — Connect Your Tools | The Metric Lab"
-      description="The Metric Lab connects to the tools you already use — CRMs, calendars, communication, automation platforms, and more — to power custom AI workflows."
-      path="/integrations"
-      jsonLd={faqJsonLd}
-    />
+    <SEO {...seoFor("/integrations")} jsonLd={faqJsonLd} />
     <div className="min-h-screen pt-24 relative">
       <ParticleNetworkBackground opacity={0.15} />
 
