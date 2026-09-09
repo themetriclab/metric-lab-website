@@ -11,6 +11,7 @@ import { GradientButton } from "@/components/ui/gradient-button";
 import AIAdoptionChart from "@/components/AIAdoptionChart";
 import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 import SEO from "@/components/SEO";
+import { seoFor } from "@/seo/routes";
 
 // Lazy-load the Three.js hero background so the initial paint isn't
 // blocked by ~600KB of WebGL/shader code. The fallback keeps the hero
@@ -146,11 +147,7 @@ export default function HomePage() {
 
   return (
     <>
-    <SEO
-      title="The Metric Lab — AI Receptionist & Workflow Automation"
-      description="Custom AI receptionists, voice agents, and workflow automation that capture more leads, book more jobs, and save your team hours every week."
-      path="/"
-    />
+    <SEO {...seoFor("/")} />
     <div className="min-h-screen relative">
       <AuroraBackground />
       {/* Hero */}

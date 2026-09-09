@@ -4,6 +4,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { AISwarmBackground } from "@/components/ui/ai-swarm-visualization";
 import SEO from "@/components/SEO";
+import { seoFor } from "@/seo/routes";
 import manifest from "@/content/blog/manifest.json";
 
 interface Post {
@@ -156,11 +157,7 @@ export default function BlogPage() {
 
   return (
     <>
-      <SEO
-        title="Blog — AI Automation Insights | The Metric Lab"
-        description="Insights on AI automation, AI receptionists, workflow optimization, and practical strategies to help service businesses grow with AI."
-        path="/blog"
-      />
+      <SEO {...seoFor("/blog")} />
       <div className="relative min-h-screen pt-24">
         <AISwarmBackground />
         <section className="py-20 md:py-24">

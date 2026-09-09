@@ -8,6 +8,7 @@ import { PlatformLogoIcon } from "@/components/PlatformLogos";
 import { services } from "@/data/services";
 import MissedRevenueCalculator from "@/components/MissedRevenueCalculator";
 import SEO from "@/components/SEO";
+import { serviceSeo, serviceJsonLd } from "@/seo/routes";
 
 export default function ServiceDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -19,26 +20,7 @@ export default function ServiceDetail() {
 
   return (
     <>
-    <SEO
-      title={`${service.title} | The Metric Lab`}
-      description={service.description.slice(0, 160)}
-      path={`/services/${service.slug}`}
-      jsonLd={{
-        "@context": "https://schema.org",
-        "@type": "Service",
-        name: service.title,
-        description: service.description,
-        serviceType: service.tagline,
-        url: `https://themetriclab.ca/services/${service.slug}`,
-        provider: {
-          "@type": "Organization",
-          name: "The Metric Lab",
-          url: "https://themetriclab.ca",
-          logo: "https://themetriclab.ca/logo-512.png",
-        },
-        areaServed: { "@type": "Country", name: "Canada" },
-      }}
-    />
+    <SEO {...serviceSeo(service)} jsonLd={serviceJsonLd(service)} />
     <div className="min-h-screen pt-24 relative [background:radial-gradient(125%_125%_at_50%_10%,#000_40%,#1e3a8a_100%)]">
       <div className="absolute inset-0 z-0 h-full w-full bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:6rem_4rem] pointer-events-none" />
 
