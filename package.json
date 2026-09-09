@@ -8,6 +8,7 @@
     "prebuild": "bun run scripts/generate-blog-manifest.ts && bun run scripts/generate-sitemap.ts && bun run scripts/generate-llms-txt.ts",
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "bun run scripts/prerender-meta.ts",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
