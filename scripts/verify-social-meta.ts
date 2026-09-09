@@ -7,13 +7,16 @@
  *
  * Exit code 0 = all routes pass, 1 = at least one failure.
  *
- * NOTE: This site is a client-rendered SPA. Crawlers that don't execute JS
- * (Facebook, X, LinkedIn) only see the static index.html head, so every
- * route currently returns the same OG/Twitter values. This script verifies
- * those baseline tags are present and correct.
+ * Each route is prerendered at build time (scripts/prerender-meta.ts) with its
+ * own title/description/canonical/og/twitter tags, so this script asserts the
+ * PER-ROUTE values, not a shared baseline.
  */
 
-const DEFAULT_BASE = "https://themetriclab.ca";
+import { SITE_URL, staticRoutePaths, seoFor, serviceSeo } from "../src/seo/routes";
+import { services } from "../src/data/services";
+import manifest from "../src/content/blog/manifest.json";
+
+const DEFAULT_BASE = SITE_URL;
 const args = process.argv.slice(2);
 const baseIdx = args.indexOf("--base");
 const BASE = baseIdx >= 0 ? args[baseIdx + 1] : DEFAULT_BASE;
@@ -34,32 +37,37 @@ type Expectation = {
   canonical?: string | null;
 };
 
-// Expected values reflect the static index.html baseline.
-// Update per-route expectations here once SSR/prerendering ships.
+function expectationFor(meta: { title: string; description: string; path: string; type?: string }): Expectation {
+  return {
+    path: meta.path,
+    title: meta.title,
+    description: meta.description.slice(0, 60),
+    ogTitle: meta.title,
+    ogDescription: meta.description.slice(0, 60),
+    ogImage: "https://",
+    ogType: meta.type ?? "website",
+    twitterCard: "summary_large_image",
+    twitterTitle: meta.title,
+    twitterDescription: meta.description.slice(0, 60),
+    twitterImage: "https://",
+    canonical: `${SITE_URL}${meta.path}`,
+  };
+}
+
 const ROUTES: Expectation[] = [
-  { path: "/" },
-  { path: "/about" },
-  { path: "/services" },
-  { path: "/blog" },
-  { path: "/contact" },
-  { path: "/integrations" },
-  { path: "/privacy" },
-  { path: "/blog/ai-receptionist-vs-hiring-receptionist" },
+  ...staticRoutePaths.map((p) => expectationFor(seoFor(p))),
+  ...services.map((s) => expectationFor(serviceSeo(s))),
+  ...(manifest as { slug: string; title: string }[]).slice(0, 3).map((post) =>
+    expectationFor({
+      title: `${post.title} | The Metric Lab`,
+      description: "",
+      path: `/blog/${post.slug}`,
+      type: "article",
+    })
+  ),
 ];
 
-const BASELINE: Required<Omit<Expectation, "path">> = {
-  title: "The Metric Lab",
-  description: "AI receptionist",
-  ogTitle: "The Metric Lab",
-  ogDescription: "AI receptionist",
-  ogImage: "https://",
-  ogType: "website",
-  twitterCard: "summary_large_image",
-  twitterTitle: "The Metric Lab",
-  twitterDescription: "AI receptionist",
-  twitterImage: "https://",
-  canonical: null, // canonical is set by Helmet per-route; not in static head
-};
+const BASELINE: Partial<Expectation> = {};
 
 function pick(html: string, regex: RegExp): string | null {
   const m = html.match(regex);
