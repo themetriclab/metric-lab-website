@@ -81,10 +81,6 @@ export default function PrivacyPolicy() {
           <strong className="text-foreground">Email:</strong>{" "}
           <a href="mailto:erik@themetriclab.ca" className="text-primary hover:underline">erik@themetriclab.ca</a>
         </p>
-        <p className="text-muted-foreground">
-          <strong className="text-foreground">Phone:</strong>{" "}
-          <a href="tel:+17057838414" className="text-primary hover:underline">+1-705-783-8414</a>
-        </p>
       </div>
     </main>
     </>
