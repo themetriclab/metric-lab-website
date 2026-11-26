@@ -35,7 +35,7 @@ export default function AboutPage() {
           "@type": "Organization",
           name: "The Metric Lab",
           url: "https://themetriclab.ca",
-          email: "themetriclab@gmail.com",
+          email: "erik@themetriclab.ca",
           areaServed: "Canada",
         },
       }}

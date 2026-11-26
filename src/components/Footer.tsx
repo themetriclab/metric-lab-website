@@ -29,8 +29,8 @@ export default function Footer() {
   const contactInfo = [
     {
       icon: <Mail size={18} className="text-primary" />,
-      text: "themetriclab@gmail.com",
-      href: "mailto:themetriclab@gmail.com",
+      text: "erik@themetriclab.ca",
+      href: "mailto:erik@themetriclab.ca",
     },
     {
       icon: <MapPin size={18} className="text-primary" />,
@@ -100,7 +100,7 @@ export default function Footer() {
               Privacy Policy
             </Link>
             <p className="text-xs text-muted-foreground">
-              themetriclab@gmail.com
+              erik@themetriclab.ca
             </p>
           </div>
         </div>

@@ -70,7 +70,7 @@ for (const p of staticRoutePaths) {
         "@type": "Organization",
         name: "The Metric Lab",
         url: SITE_URL,
-        email: "themetriclab@gmail.com",
+        email: "erik@themetriclab.ca",
         areaServed: "Canada",
       },
     });
@@ -100,7 +100,7 @@ for (const p of staticRoutePaths) {
         "@type": "LocalBusiness",
         name: "The Metric Lab",
         url: SITE_URL,
-        email: "themetriclab@gmail.com",
+        email: "erik@themetriclab.ca",
         image: `${SITE_URL}/logo-512.png`,
         areaServed: { "@type": "Country", name: "Canada" },
         address: { "@type": "PostalAddress", addressCountry: "CA" },

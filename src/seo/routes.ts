@@ -76,7 +76,7 @@ export function organizationJsonLd() {
     name: "The Metric Lab",
     url: SITE_URL,
     logo: `${SITE_URL}/logo-512.png`,
-    email: "themetriclab@gmail.com",
+    email: "erik@themetriclab.ca",
   };
 }
 
