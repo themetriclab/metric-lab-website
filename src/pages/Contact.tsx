@@ -83,7 +83,7 @@ export default function ContactPage() {
           "@type": "LocalBusiness",
           name: "The Metric Lab",
           url: "https://themetriclab.ca",
-          email: "themetriclab@gmail.com",
+          email: "erik@themetriclab.ca",
           image: "https://themetriclab.ca/favicon.ico",
           areaServed: { "@type": "Country", name: "Canada" },
           address: { "@type": "PostalAddress", addressCountry: "CA" },
@@ -256,7 +256,7 @@ export default function ContactPage() {
               className="space-y-6"
             >
               {[
-                { icon: Mail, title: "Email", value: "themetriclab@gmail.com" },
+                { icon: Mail, title: "Email", value: "erik@themetriclab.ca" },
               ].map((item) => (
                 <div key={item.title} className="glass-card rounded-xl p-6 flex items-start gap-4">
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
